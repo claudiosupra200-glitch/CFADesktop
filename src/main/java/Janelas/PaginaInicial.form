@@ -293,7 +293,7 @@
                                   </Group>
                                   <Group type="102" attributes="0">
                                       <Component id="jLCompras1" min="-2" pref="88" max="-2" attributes="0"/>
-                                      <EmptySpace max="32767" attributes="0"/>
+                                      <EmptySpace max="-2" attributes="0"/>
                                       <Component id="jTpesquisarCompras1" min="-2" pref="592" max="-2" attributes="0"/>
                                   </Group>
                                   <Component id="jSCompras1" min="-2" pref="744" max="-2" attributes="0"/>
@@ -394,7 +394,7 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
                               <Component id="jLCompras2" min="-2" pref="88" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="64" max="-2" attributes="0"/>
+                              <EmptySpace max="-2" attributes="0"/>
                               <Component id="jTpesquisarCompras2" min="-2" pref="592" max="-2" attributes="0"/>
                           </Group>
                           <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
