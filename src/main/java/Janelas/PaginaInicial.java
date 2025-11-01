@@ -30,6 +30,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
         jSMedicamentos = new javax.swing.JScrollPane();
+        jTMedicamentos = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
         jTPesquisarMed = new javax.swing.JTextField();
         jBCadastrarMed = new javax.swing.JButton();
@@ -40,6 +41,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         jTPesquisarFor = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         jSFornecedores = new javax.swing.JScrollPane();
+        jTFornecedores = new javax.swing.JTable();
         jBCadastrarFor = new javax.swing.JButton();
         jBDeletarFor = new javax.swing.JButton();
         jBAtualizarFor = new javax.swing.JButton();
@@ -48,6 +50,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         jTPesquisarCli = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
         jSClientes = new javax.swing.JScrollPane();
+        jTClientes = new javax.swing.JTable();
         jBCadastrarCli = new javax.swing.JButton();
         jBDeletarCli = new javax.swing.JButton();
         jBAtualizarCli = new javax.swing.JButton();
@@ -56,6 +59,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         jTPesquisarCom = new javax.swing.JTextField();
         jLabel9 = new javax.swing.JLabel();
         jSCompras = new javax.swing.JScrollPane();
+        jTCompras = new javax.swing.JTable();
         jBCadastrarCom = new javax.swing.JButton();
         jBDeletarCom = new javax.swing.JButton();
         jBAtualizarCom = new javax.swing.JButton();
@@ -64,6 +68,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         jTPesquisarVen = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
         jSVendas = new javax.swing.JScrollPane();
+        jTVendas = new javax.swing.JTable();
         jBCadastrarVen = new javax.swing.JButton();
         jBDeletarVen = new javax.swing.JButton();
         jBAtualizarVen = new javax.swing.JButton();
@@ -76,6 +81,19 @@ public class PaginaInicial extends javax.swing.JFrame {
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setText("Medicamentos");
         jLabel2.setToolTipText("");
+
+        jTMedicamentos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jSMedicamentos.setViewportView(jTMedicamentos);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setText("Pesquisar:");
@@ -113,14 +131,15 @@ public class PaginaInicial extends javax.swing.JFrame {
                     .addComponent(jSMedicamentos, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(109, 109, 109))
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(234, 234, 234)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jTPesquisarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(352, 352, 352)
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(234, 234, 234)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jTPesquisarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(352, 352, 352)
+                        .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -157,6 +176,19 @@ public class PaginaInicial extends javax.swing.JFrame {
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel4.setText("Pesquisar:");
+
+        jTFornecedores.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jSFornecedores.setViewportView(jTFornecedores);
 
         jBCadastrarFor.setText("Cadastrar Fornecedor");
 
@@ -231,6 +263,19 @@ public class PaginaInicial extends javax.swing.JFrame {
         jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setText("Pesquisar:");
 
+        jTClientes.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jSClientes.setViewportView(jTClientes);
+
         jBCadastrarCli.setText("Cadastrar Cliente");
 
         jBDeletarCli.setText("Deletar Cliente");
@@ -304,6 +349,19 @@ public class PaginaInicial extends javax.swing.JFrame {
         jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel9.setText("Pesquisar:");
 
+        jTCompras.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jSCompras.setViewportView(jTCompras);
+
         jBCadastrarCom.setText("Cadastrar Compra");
 
         jBDeletarCom.setText("Cancelar Compra");
@@ -376,6 +434,25 @@ public class PaginaInicial extends javax.swing.JFrame {
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel11.setText("Pesquisar:");
+
+        jSVendas.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jSVendasMouseClicked(evt);
+            }
+        });
+
+        jTVendas.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jSVendas.setViewportView(jTVendas);
 
         jBCadastrarVen.setText("Cadastrar Venda");
 
@@ -519,6 +596,12 @@ public class PaginaInicial extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTPesquisarVenActionPerformed
 
+    private void jSVendasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jSVendasMouseClicked
+        if (jTVendas.getSelectedRow() != -1){
+            
+        }
+    }//GEN-LAST:event_jSVendasMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -592,11 +675,16 @@ public class PaginaInicial extends javax.swing.JFrame {
     private javax.swing.JScrollPane jSFornecedores;
     private javax.swing.JScrollPane jSMedicamentos;
     private javax.swing.JScrollPane jSVendas;
+    private javax.swing.JTable jTClientes;
+    private javax.swing.JTable jTCompras;
+    private javax.swing.JTable jTFornecedores;
+    private javax.swing.JTable jTMedicamentos;
     private javax.swing.JTextField jTPesquisarCli;
     private javax.swing.JTextField jTPesquisarCom;
     private javax.swing.JTextField jTPesquisarFor;
     private javax.swing.JTextField jTPesquisarMed;
     private javax.swing.JTextField jTPesquisarVen;
+    private javax.swing.JTable jTVendas;
     private javax.swing.JTabbedPane jTabbedPane1;
     // End of variables declaration//GEN-END:variables
 }
