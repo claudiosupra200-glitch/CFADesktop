@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Model;
-
+import DAO.MedicamentoDAO;
 import Objeto.Medicamento;
 import java.util.ArrayList;
 import java.util.List;
@@ -15,8 +15,8 @@ import javax.swing.table.AbstractTableModel;
  */
 public class MedicamentoTableModel extends AbstractTableModel {
 
-    private List<Medicamento> dados = new ArrayList();
-    private String[] colunas = {"Id_Medicamento", "Descrição", "Data_Ultima_Compra", "Valor_Custo", "Valor_Venda"};
+    private List<Medicamento> dados = new ArrayList<>();
+    private String[] colunas = {"IdMedicamento", "Descrição", "DataUltimaCompra", "ValorCusto", "ValorVenda"};
 
     @Override
     public String getColumnName(int column) {
@@ -37,7 +37,7 @@ public class MedicamentoTableModel extends AbstractTableModel {
     public Object getValueAt(int linha, int coluna) {
         switch (coluna) {
             case 0:
-                return dados.get(linha).getidMedicamento();
+                return dados.get(linha).getIdMedicamento();
 
             case 1:
                 return dados.get(linha).getDescricao();
@@ -51,9 +51,9 @@ public class MedicamentoTableModel extends AbstractTableModel {
                 return dados.get(linha).getValorVenda();
         }
         return null;
-
+    }
         @Override
-        public void setValueAt (Object valor, int linha, int coluna){
+        public void setValueAt(Object valor, int linha, int coluna){
     switch (coluna) {
 
                 case 0:
@@ -73,10 +73,10 @@ public class MedicamentoTableModel extends AbstractTableModel {
                 case 5:
                     dados.get(linha).setValorVenda(Double.parseDouble((String) valor));
                     break;
-
             }
             this.fireTableRowsUpdated(linha, linha);
         }
+        
         public void addLinha(Medicamento m) {
         this.dados.add(m);
         this.fireTableDataChanged();
@@ -93,8 +93,8 @@ public class MedicamentoTableModel extends AbstractTableModel {
     private void lerDados(){
         MedicamentoDAO mdao = new MedicamentoDAO();
         
-        for (Produto p : pdao.read()){
-            this.addLinha(p);
+        for (Medicamento m : mdao.read()){
+            this.addLinha(m);
             
         }
         this.fireTableDataChanged();
@@ -107,5 +107,3 @@ public class MedicamentoTableModel extends AbstractTableModel {
     }
 
     }
-
-}

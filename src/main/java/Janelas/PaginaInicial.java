@@ -3,18 +3,29 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Janelas;
+import BD.Conexao;
+import javax.swing.JOptionPane;
+import Model.MedicamentoTableModel;
+import Objeto.Medicamento;
 
 /**
  *
  * @author claudio.ncjunior
  */
 public class PaginaInicial extends javax.swing.JFrame {
-
+     MedicamentoTableModel modelo = new MedicamentoTableModel();
     /**
      * Creates new form PaginaInicial
      */
     public PaginaInicial() {
         initComponents();
+        if (Conexao.getConnection() != null){
+            JOptionPane.showMessageDialog(rootPane, "Conexão realizada!");
+        } else {
+            JOptionPane.showMessageDialog(rootPane, "Falha na Conexão!!!");
+        }
+        jTMedicamentos.setModel(modelo);
+        modelo.recarregaTabela();
     }
 
     /**
@@ -105,6 +116,11 @@ public class PaginaInicial extends javax.swing.JFrame {
         });
 
         jBCadastrarMed.setText("Cadastrar Medicamento");
+        jBCadastrarMed.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBCadastrarMedActionPerformed(evt);
+            }
+        });
 
         jBDeletarMed.setText("Deletar Medicamento");
 
@@ -435,12 +451,6 @@ public class PaginaInicial extends javax.swing.JFrame {
         jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel11.setText("Pesquisar:");
 
-        jSVendas.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jSVendasMouseClicked(evt);
-            }
-        });
-
         jTVendas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -601,6 +611,10 @@ public class PaginaInicial extends javax.swing.JFrame {
             
         }
     }//GEN-LAST:event_jSVendasMouseClicked
+
+    private void jBCadastrarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarMedActionPerformed
+        
+    }//GEN-LAST:event_jBCadastrarMedActionPerformed
 
     /**
      * @param args the command line arguments

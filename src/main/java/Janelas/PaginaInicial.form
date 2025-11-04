@@ -169,6 +169,9 @@
               <Properties>
                 <Property name="text" type="java.lang.String" value="Cadastrar Medicamento"/>
               </Properties>
+              <Events>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jBCadastrarMedActionPerformed"/>
+              </Events>
             </Component>
             <Component class="javax.swing.JButton" name="jBDeletarMed">
               <Properties>
@@ -660,9 +663,6 @@
               </Properties>
             </Component>
             <Container class="javax.swing.JScrollPane" name="jSVendas">
-              <Events>
-                <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="jSVendasMouseClicked"/>
-              </Events>
 
               <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
               <SubComponents>
