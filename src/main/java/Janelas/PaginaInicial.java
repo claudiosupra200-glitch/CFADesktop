@@ -8,6 +8,7 @@ import javax.swing.JOptionPane;
 import Model.MedicamentoTableModel;
 import Objeto.Medicamento;
 
+
 /**
  *
  * @author claudio.ncjunior
@@ -123,6 +124,11 @@ public class PaginaInicial extends javax.swing.JFrame {
         });
 
         jBDeletarMed.setText("Deletar Medicamento");
+        jBDeletarMed.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBDeletarMedActionPerformed(evt);
+            }
+        });
 
         jBAtualizarMed.setText("Atualizar Informações");
         jBAtualizarMed.addActionListener(new java.awt.event.ActionListener() {
@@ -591,7 +597,9 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jTPesquisarForActionPerformed
 
     private void jBAtualizarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAtualizarMedActionPerformed
-        // TODO add your handling code here:
+        JanelaMedicamento cad = new JanelaMedicamento(modelo);
+        cad.setVisible(true);
+        cad.setLocation(null);
     }//GEN-LAST:event_jBAtualizarMedActionPerformed
 
     private void jTPesquisarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTPesquisarMedActionPerformed
@@ -613,8 +621,16 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jSVendasMouseClicked
 
     private void jBCadastrarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarMedActionPerformed
+        JanelaMedicamento cad = new JanelaMedicamento(modelo);
+        cad.setVisible(true);
+        cad.setLocation(null);
+        
         
     }//GEN-LAST:event_jBCadastrarMedActionPerformed
+
+    private void jBDeletarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBDeletarMedActionPerformed
+      
+    }//GEN-LAST:event_jBDeletarMedActionPerformed
 
     /**
      * @param args the command line arguments

@@ -53,7 +53,7 @@ public class MedicamentoDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("INSERT INTO tbl_medicamento (descricao, dataUltimaCompra, quantidadeEstoque, valorCusto, valorVenda) VALUES (?,?,?)");
+            stmt = con.prepareStatement("INSERT INTO tbl_medicamento (descricao, dataUltimaCompra, quantidadeEstoque, valorCusto, valorVenda) VALUES (?,?,?,?,?)");
             stmt.setString(1, m.getDescricao());
             stmt.setString(2, m.getDataUltimaCompra());
             stmt.setInt(3, m.getQuantidadeEstoque());
