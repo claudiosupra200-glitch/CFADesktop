@@ -223,4 +223,8 @@ public class JanelaMedicamento extends javax.swing.JFrame {
     private javax.swing.JTextField jTValorCompraMed;
     private javax.swing.JTextField jTValorVendaMed;
     // End of variables declaration//GEN-END:variables
+
+    public void preencherCampos(Medicamento medicamento) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }

@@ -75,7 +75,7 @@ public class MedicamentoDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("UPDATE tbl_medicamento set descricao = ?, dataUltimaCompra = ?, quantidadeEstoque = ?, valorCusto = ?, valorVenda = ? where id = ?");
+            stmt = con.prepareStatement("UPDATE tbl_medicamento set descricao = ?, dataUltimaCompra = ?, quantidadeEstoque = ?, valorCusto = ?, valorVenda = ? where idMedicamento = ?");
             stmt.setString(1, m.getDescricao());
             stmt.setString(2, m.getDataUltimaCompra());
             stmt.setInt(3, m.getQuantidadeEstoque());
@@ -97,7 +97,7 @@ public class MedicamentoDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("DELETE FROM tbl_medicamento where id = ?");
+            stmt = con.prepareStatement("DELETE FROM tbl_medicamento where idMedicamento = ?");
             stmt.setInt(1, m.getIdMedicamento());
 
             stmt.execute();

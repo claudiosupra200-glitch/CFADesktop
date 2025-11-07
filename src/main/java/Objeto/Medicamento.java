@@ -5,6 +5,8 @@
 package Objeto;
 
 import java.util.Date;
+import javax.swing.JFrame;
+import javax.swing.JTextField;
 
 /**
  *
@@ -101,6 +103,14 @@ public class Medicamento {
      */
     public void setQuantidadeEstoque(int quantidadeEstoque) {
         this.quantidadeEstoque = quantidadeEstoque;
+    }
+
+    private Object getQuantidade() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    private Object getDataCompra() {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
 }

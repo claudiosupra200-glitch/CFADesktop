@@ -4,6 +4,7 @@
  */
 package Janelas;
 import BD.Conexao;
+import DAO.MedicamentoDAO;
 import javax.swing.JOptionPane;
 import Model.MedicamentoTableModel;
 import Objeto.Medicamento;
@@ -597,9 +598,11 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jTPesquisarForActionPerformed
 
     private void jBAtualizarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAtualizarMedActionPerformed
-        JanelaMedicamento cad = new JanelaMedicamento(modelo);
+        JanelaMedicamento cad = new JanelaMedicamento(modelo);          
         cad.setVisible(true);
         cad.setLocation(null);
+        
+        
     }//GEN-LAST:event_jBAtualizarMedActionPerformed
 
     private void jTPesquisarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTPesquisarMedActionPerformed
@@ -629,7 +632,12 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jBCadastrarMedActionPerformed
 
     private void jBDeletarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBDeletarMedActionPerformed
-      
+            if (jTMedicamentos.getSelectedRow() != -1) {
+                Medicamento m = modelo.pegaDadosLinha(jTMedicamentos.getSelectedRow());
+                MedicamentoDAO dao = new MedicamentoDAO();
+                dao.delete(m);
+                modelo.recarregaTabela();
+            }
     }//GEN-LAST:event_jBDeletarMedActionPerformed
 
     /**

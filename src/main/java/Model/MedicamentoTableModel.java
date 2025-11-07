@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Model;
+
 import DAO.MedicamentoDAO;
 import Objeto.Medicamento;
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ import javax.swing.table.AbstractTableModel;
 public class MedicamentoTableModel extends AbstractTableModel {
 
     private List<Medicamento> dados = new ArrayList<>();
-    private String[] colunas = {"IdMedicamento", "Descrição", "DataUltimaCompra", "ValorCusto", "ValorVenda"};
+    private String[] colunas = {"Descrição", "DataUltimaCompra", "ValorCusto", "ValorVenda"};
 
     @Override
     public String getColumnName(int column) {
@@ -36,48 +37,44 @@ public class MedicamentoTableModel extends AbstractTableModel {
     @Override
     public Object getValueAt(int linha, int coluna) {
         switch (coluna) {
-            case 0:
-                return dados.get(linha).getIdMedicamento();
 
-            case 1:
+            case 0:
                 return dados.get(linha).getDescricao();
-            case 2:
+            case 1:
                 return dados.get(linha).getDataUltimaCompra();
-            case 3:
+            case 2:
                 return dados.get(linha).getQuantidadeEstoque();
-            case 4:
+            case 3:
                 return dados.get(linha).getValorCusto();
-            case 5:
+            case 4:
                 return dados.get(linha).getValorVenda();
         }
         return null;
     }
-        @Override
-        public void setValueAt(Object valor, int linha, int coluna){
-    switch (coluna) {
 
-                case 0:
-                    dados.get(linha).setIdMedicamento(Integer.parseInt((String) valor));
-                    break;
-                case 1:
-                    dados.get(linha).setDescricao((String) valor);
-                case 2:
-                    dados.get(linha).setDataUltimaCompra((String) valor);
-                    break;
-                case 3:
-                    dados.get(linha).setQuantidadeEstoque(Integer.parseInt((String) valor));
-                    break;
-                case 4:
-                    dados.get(linha).setValorCusto(Double.parseDouble((String) valor));
-                    break;
-                case 5:
-                    dados.get(linha).setValorVenda(Double.parseDouble((String) valor));
-                    break;
-            }
-            this.fireTableRowsUpdated(linha, linha);
+    @Override
+    public void setValueAt(Object valor, int linha, int coluna) {
+        switch (coluna) {
+
+            case 1:
+                dados.get(linha).setDescricao((String) valor);
+            case 2:
+                dados.get(linha).setDataUltimaCompra((String) valor);
+                break;
+            case 3:
+                dados.get(linha).setQuantidadeEstoque(Integer.parseInt((String) valor));
+                break;
+            case 4:
+                dados.get(linha).setValorCusto(Double.parseDouble((String) valor));
+                break;
+            case 5:
+                dados.get(linha).setValorVenda(Double.parseDouble((String) valor));
+                break;
         }
-        
-        public void addLinha(Medicamento m) {
+        this.fireTableRowsUpdated(linha, linha);
+    }
+
+    public void addLinha(Medicamento m) {
         this.dados.add(m);
         this.fireTableDataChanged();
     }
@@ -90,20 +87,21 @@ public class MedicamentoTableModel extends AbstractTableModel {
     public Medicamento pegaDadosLinha(int linha) {
         return dados.get(linha);
     }
-    private void lerDados(){
+
+    private void lerDados() {
         MedicamentoDAO mdao = new MedicamentoDAO();
-        
-        for (Medicamento m : mdao.read()){
+
+        for (Medicamento m : mdao.read()) {
             this.addLinha(m);
-            
+
         }
         this.fireTableDataChanged();
     }
-    
-    public void recarregaTabela(){
+
+    public void recarregaTabela() {
         this.dados.clear();
         lerDados();
         this.fireTableDataChanged();
     }
 
-    }
+}
