@@ -1,0 +1,119 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package DAO;
+
+import BD.Conexao;
+import Objeto.Drogaria;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+
+
+/**
+ *
+ * @author arthur.mpenteado
+ */
+public class DrogariaDAO {
+    public List<Drogaria> read() {
+        Connection con = Conexao.getConnection();
+        PreparedStatement stmt = null;
+        ResultSet rs = null;
+        List<Drogaria> drogarias = new ArrayList<>();
+
+        try {
+            stmt = con.prepareStatement("SELECT * FROM tbl_drogara");
+            rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                Drogaria d = new Drogaria();
+                d.setId(rs.getInt("idDrogaria"));
+                d.setNomeDrogaria(rs.getString("nome"));
+                d.setCnpj(rs.getString("cnpj"));
+                d.setRua(rs.getString("rua"));
+                d.setNumero(rs.getInt("numero"));
+                d.setComplemento(rs.getString("complemento"));
+                d.setBairro(rs.getString("bairro"));
+                d.setCep(rs.getString("cep"));
+                d.setCidade(rs.getString("cidade"));
+                d.setEstado(rs.getString("estado"));
+            }
+        } catch (SQLException e) {
+            JOptionPane.showConfirmDialog(null, "Falha ao obter dados: " + e);
+        } finally {
+            Conexao.closeConnection(con, stmt, rs);
+        }
+        return drogarias;
+    }
+
+    public void create(Drogaria d) {
+        Connection con = Conexao.getConnection();
+        PreparedStatement stmt = null;
+
+        try {
+            stmt = con.prepareStatement("INSERT INTO tbl_medicamento (nomeDrogaria, cnpj, rua, numero, complemento, bairro, cep, cidade, estado) VALUES (?,?,?,?,?,?,?,?)");
+            stmt.setString(1, d.getNomeDrogaria());
+            stmt.setString(2, d.getCnpj());
+            stmt.setString(3, d.getRua());
+            stmt.setInt(4, d.getNumero());
+            stmt.setString(5, d.getComplemento());
+            stmt.setSting(6, d.getBairro());
+
+            stmt.execute();
+            JOptionPane.showMessageDialog(null, "Drogaria cadastrado com sucesso!");
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Falha ao cadastrar: " + e);
+        } finally {
+            Conexao.closeConnection(con, stmt);
+        }
+    }
+
+    public void updtae(Medicamento m) {
+        Connection con = Conexao.getConnection();
+        PreparedStatement stmt = null;
+
+        try {
+            stmt = con.prepareStatement("UPDATE tbl_medicamento set descricao = ?, dataUltimaCompra = ?, quantidadeEstoque = ?, valorCusto = ?, valorVenda = ? where idMedicamento = ?");
+            stmt.setString(1, m.getDescricao());
+            stmt.setString(2, m.getDataUltimaCompra());
+            stmt.setInt(3, m.getQuantidadeEstoque());
+            stmt.setDouble(4, m.getValorCusto());
+            stmt.setDouble(5, m.getValorVenda());
+
+            stmt.execute();
+            JOptionPane.showMessageDialog(null, "Medicamento atualizado com sucesso!");
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Falha ao atualizar: " + e);
+        } finally {
+            Conexao.closeConnection(con, stmt);
+        }
+    }
+
+    public void delete(Medicamento m) {
+        Connection con = Conexao.getConnection();
+        PreparedStatement stmt = null;
+
+        try {
+            stmt = con.prepareStatement("DELETE FROM tbl_medicamento where idMedicamento = ?");
+            stmt.setInt(1, m.getIdMedicamento());
+
+            stmt.execute();
+            JOptionPane.showMessageDialog(null, "Medicamento removido com sucesso!");
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Falha ao remover: " + e);
+        } finally {
+            Conexao.closeConnection(con, stmt);
+        }
+    }
+
+    
+    
+}
