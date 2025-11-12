@@ -3,31 +3,40 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Janelas;
+
 import BD.Conexao;
+import DAO.FornecedorDAO;
 import DAO.MedicamentoDAO;
+import Model.FornecedorTableModel;
 import javax.swing.JOptionPane;
 import Model.MedicamentoTableModel;
+import Objeto.Fornecedor;
 import Objeto.Medicamento;
-
 
 /**
  *
  * @author claudio.ncjunior
  */
 public class PaginaInicial extends javax.swing.JFrame {
-     MedicamentoTableModel modelo = new MedicamentoTableModel();
+
+    MedicamentoTableModel modeloM = new MedicamentoTableModel();
+    FornecedorTableModel modeloF = new FornecedorTableModel();
+
     /**
      * Creates new form PaginaInicial
      */
     public PaginaInicial() {
         initComponents();
-        if (Conexao.getConnection() != null){
-            JOptionPane.showMessageDialog(rootPane, "Conexão realizada!");
-        } else {
-            JOptionPane.showMessageDialog(rootPane, "Falha na Conexão!!!");
-        }
-        jTMedicamentos.setModel(modelo);
-        modelo.recarregaTabela();
+//        if (Conexao.getConnection() != null) {
+//            JOptionPane.showMessageDialog(rootPane, "Conexão realizada!");
+//        } else {
+//            JOptionPane.showMessageDialog(rootPane, "Falha na Conexão!!!");
+//        }
+        jTFornecedores.setModel(modeloF);
+        modeloF.recarregaTabela();
+        jTMedicamentos.setModel(modeloM);
+        modeloM.recarregaTabela();
+
     }
 
     /**
@@ -89,6 +98,12 @@ public class PaginaInicial extends javax.swing.JFrame {
         jLNomeUsuario = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jTabbedPane1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTabbedPane1MouseClicked(evt);
+            }
+        });
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -214,8 +229,18 @@ public class PaginaInicial extends javax.swing.JFrame {
         jSFornecedores.setViewportView(jTFornecedores);
 
         jBCadastrarFor.setText("Cadastrar Fornecedor");
+        jBCadastrarFor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBCadastrarForActionPerformed(evt);
+            }
+        });
 
         jBDeletarFor.setText("Deletar Fornecedor");
+        jBDeletarFor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBDeletarForActionPerformed(evt);
+            }
+        });
 
         jBAtualizarFor.setText("Atualizar Informações");
         jBAtualizarFor.addActionListener(new java.awt.event.ActionListener() {
@@ -543,16 +568,16 @@ public class PaginaInicial extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 954, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addGap(27, 27, 27)
                 .addComponent(jLNomeUsuario)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jBLogout)
                 .addGap(23, 23, 23))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jTabbedPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 954, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -590,7 +615,10 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jTPesquisarCliActionPerformed
 
     private void jBAtualizarForActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAtualizarForActionPerformed
-        // TODO add your handling code here:
+        JanelaFornecedor jf = new JanelaFornecedor(modeloF);
+        jf.setVisible(true);
+       
+
     }//GEN-LAST:event_jBAtualizarForActionPerformed
 
     private void jTPesquisarForActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTPesquisarForActionPerformed
@@ -598,11 +626,11 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jTPesquisarForActionPerformed
 
     private void jBAtualizarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAtualizarMedActionPerformed
-        JanelaMedicamento cad = new JanelaMedicamento(modelo);          
+        JanelaMedicamento cad = new JanelaMedicamento(modeloM);
         cad.setVisible(true);
-        cad.setLocation(null);
         
-        
+
+
     }//GEN-LAST:event_jBAtualizarMedActionPerformed
 
     private void jTPesquisarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTPesquisarMedActionPerformed
@@ -618,27 +646,46 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jTPesquisarVenActionPerformed
 
     private void jSVendasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jSVendasMouseClicked
-        if (jTVendas.getSelectedRow() != -1){
-            
+        if (jTVendas.getSelectedRow() != -1) {
+
         }
     }//GEN-LAST:event_jSVendasMouseClicked
 
     private void jBCadastrarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarMedActionPerformed
-        JanelaMedicamento cad = new JanelaMedicamento(modelo);
+        JanelaMedicamento cad = new JanelaMedicamento(modeloM);
         cad.setVisible(true);
-        cad.setLocation(null);
         
-        
+
+
     }//GEN-LAST:event_jBCadastrarMedActionPerformed
 
     private void jBDeletarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBDeletarMedActionPerformed
-            if (jTMedicamentos.getSelectedRow() != -1) {
-                Medicamento m = modelo.pegaDadosLinha(jTMedicamentos.getSelectedRow());
-                MedicamentoDAO dao = new MedicamentoDAO();
-                dao.delete(m);
-                modelo.recarregaTabela();
-            }
+        if (jTMedicamentos.getSelectedRow() != -1) {
+            Medicamento m = modeloM.pegaDadosLinha(jTMedicamentos.getSelectedRow());
+            MedicamentoDAO dao = new MedicamentoDAO();
+            dao.delete(m);
+            modeloM.recarregaTabela();
+        }
     }//GEN-LAST:event_jBDeletarMedActionPerformed
+
+    private void jBDeletarForActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBDeletarForActionPerformed
+        if (jTFornecedores.getSelectedRow() != -1) {
+            Fornecedor f = modeloF.pegaDadosLinha(jTFornecedores.getSelectedRow());
+            FornecedorDAO dao = new FornecedorDAO();
+            dao.delete(f);
+            modeloF.recarregaTabela();
+        }
+    }//GEN-LAST:event_jBDeletarForActionPerformed
+
+    private void jBCadastrarForActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarForActionPerformed
+        JanelaFornecedor jf = new JanelaFornecedor(modeloF);
+        jf.setVisible(true);
+
+    }//GEN-LAST:event_jBCadastrarForActionPerformed
+
+    private void jTabbedPane1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTabbedPane1MouseClicked
+
+    }//GEN-LAST:event_jTabbedPane1MouseClicked
 
     /**
      * @param args the command line arguments

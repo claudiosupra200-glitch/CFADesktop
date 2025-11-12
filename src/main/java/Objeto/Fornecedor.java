@@ -9,40 +9,45 @@ package Objeto;
  * @author arthur.mpenteado
  */
 public class Fornecedor {
-    private int id;
-    private String nome;
+
+    private int idfornecedor;
+    private String nomefornecedor;
     private String cnpj;
-    private String inscricaoEstadual;
-    private String endereço;
+    private int inscricaoEstadual;
+    private String rua;
+    private int numero;
+    private String complemento;
+    private String bairro;
+    private String cep;
     private String cidade;
     private String estado;
 
     /**
      * @return the id
      */
-    public int getId() {
-        return id;
+    public int getIdFornecedor() {
+        return idfornecedor;
     }
 
     /**
      * @param id the id to set
      */
-    public void setId(int id) {
-        this.id = id;
+    public void setIdFornecedor(int idfornecedor) {
+        this.idfornecedor = idfornecedor;
     }
 
     /**
      * @return the nome
      */
-    public String getNome() {
-        return nome;
+    public String getNomeFornecedor() {
+        return nomefornecedor;
     }
 
     /**
      * @param nome the nome to set
      */
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void setNomeFornecedor(String nomefornecedor) {
+        this.nomefornecedor = nomefornecedor;
     }
 
     /**
@@ -62,29 +67,15 @@ public class Fornecedor {
     /**
      * @return the inscricaoEstadual
      */
-    public String getInscricaoEstadual() {
+    public int getInscricaoEstadual() {
         return inscricaoEstadual;
     }
 
     /**
      * @param inscricaoEstadual the inscricaoEstadual to set
      */
-    public void setInscricaoEstadual(String inscricaoEstadual) {
+    public void setInscricaoEstadual(int inscricaoEstadual) {
         this.inscricaoEstadual = inscricaoEstadual;
-    }
-
-    /**
-     * @return the endereço
-     */
-    public String getEndereço() {
-        return endereço;
-    }
-
-    /**
-     * @param endereço the endereço to set
-     */
-    public void setEndereço(String endereço) {
-        this.endereço = endereço;
     }
 
     /**
@@ -114,7 +105,75 @@ public class Fornecedor {
     public void setEstado(String estado) {
         this.estado = estado;
     }
-    
-    
-    
+
+    /**
+     * @return the rua
+     */
+    public String getRua() {
+        return rua;
+    }
+
+    /**
+     * @param rua the rua to set
+     */
+    public void setRua(String rua) {
+        this.rua = rua;
+    }
+
+    /**
+     * @return the numero
+     */
+    public int getNumero() {
+        return numero;
+    }
+
+    /**
+     * @param numero the numero to set
+     */
+    public void setNumero(int numero) {
+        this.numero = numero;
+    }
+
+    /**
+     * @return the complemento
+     */
+    public String getComplemento() {
+        return complemento;
+    }
+
+    /**
+     * @param complemento the complemento to set
+     */
+    public void setComplemento(String complemento) {
+        this.complemento = complemento;
+    }
+
+    /**
+     * @return the bairro
+     */
+    public String getBairro() {
+        return bairro;
+    }
+
+    /**
+     * @param bairro the bairro to set
+     */
+    public void setBairro(String bairro) {
+        this.bairro = bairro;
+    }
+
+    /**
+     * @return the cep
+     */
+    public String getCep() {
+        return cep;
+    }
+
+    /**
+     * @param cep the cep to set
+     */
+    public void setCep(String cep) {
+        this.cep = cep;
+    }
+
 }
