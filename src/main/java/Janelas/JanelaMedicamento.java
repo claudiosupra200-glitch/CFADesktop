@@ -32,7 +32,21 @@ public class JanelaMedicamento extends javax.swing.JFrame {
       this.modelo = modelo;
       modelo.recarregaTabela();
       
+    }
+    
+    public JanelaMedicamento(MedicamentoTableModel modelo, Medicamento medicamento){
         
+        initComponents();
+        this.modelo = modelo;
+        
+        jTDescricaoMed.setText(medicamento.getDescricao());
+        jTDataCompraMed.setText(medicamento.getDataUltimaCompra());
+        jTQuantidadeMed.setText(String.valueOf(medicamento.getQuantidadeEstoque()));
+        jTValorCompraMed.setText(String.valueOf(medicamento.getValorCusto()));
+        jTValorVendaMed.setText(String.valueOf(medicamento.getValorVenda()));
+        
+               
+                
     }
 
     /**
@@ -55,7 +69,7 @@ public class JanelaMedicamento extends javax.swing.JFrame {
         jTDataCompraMed = new javax.swing.JTextField();
         jTValorVendaMed = new javax.swing.JTextField();
         jTValorCompraMed = new javax.swing.JTextField();
-        jBCadastrarMed2 = new javax.swing.JButton();
+        jBSalvarMed = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -84,11 +98,11 @@ public class JanelaMedicamento extends javax.swing.JFrame {
             }
         });
 
-        jBCadastrarMed2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jBCadastrarMed2.setText("Cadastrar");
-        jBCadastrarMed2.addActionListener(new java.awt.event.ActionListener() {
+        jBSalvarMed.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jBSalvarMed.setText("Salvar");
+        jBSalvarMed.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBCadastrarMed2ActionPerformed(evt);
+                jBSalvarMedActionPerformed(evt);
             }
         });
 
@@ -123,7 +137,7 @@ public class JanelaMedicamento extends javax.swing.JFrame {
                 .addContainerGap())
             .addGroup(layout.createSequentialGroup()
                 .addGap(174, 174, 174)
-                .addComponent(jBCadastrarMed2)
+                .addComponent(jBSalvarMed)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -148,7 +162,7 @@ public class JanelaMedicamento extends javax.swing.JFrame {
                     .addComponent(jTValorVendaMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTValorCompraMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(52, 52, 52)
-                .addComponent(jBCadastrarMed2)
+                .addComponent(jBSalvarMed)
                 .addContainerGap(81, Short.MAX_VALUE))
         );
 
@@ -159,7 +173,7 @@ public class JanelaMedicamento extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTDescricaoMedActionPerformed
 
-    private void jBCadastrarMed2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarMed2ActionPerformed
+    private void jBSalvarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBSalvarMedActionPerformed
         Medicamento m = new Medicamento();
         MedicamentoDAO dao = new MedicamentoDAO();
         
@@ -173,7 +187,7 @@ public class JanelaMedicamento extends javax.swing.JFrame {
         modelo.recarregaTabela();
         this.dispose();
         
-    }//GEN-LAST:event_jBCadastrarMed2ActionPerformed
+    }//GEN-LAST:event_jBSalvarMedActionPerformed
 
     /**
      * @param args the command line arguments
@@ -212,7 +226,7 @@ public class JanelaMedicamento extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jBCadastrarMed2;
+    private javax.swing.JButton jBSalvarMed;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

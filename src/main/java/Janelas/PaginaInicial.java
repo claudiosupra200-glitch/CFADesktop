@@ -615,9 +615,14 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jTPesquisarCliActionPerformed
 
     private void jBAtualizarForActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAtualizarForActionPerformed
-        JanelaFornecedor jf = new JanelaFornecedor(modeloF);
-        jf.setVisible(true);
-       
+        int linhaSelecionada = jTFornecedores.getSelectedRow();
+        if (linhaSelecionada != -1) {
+            Fornecedor fornecedorSelecionado = modeloF.pegaDadosLinha(linhaSelecionada);
+            JanelaFornecedor jf = new JanelaFornecedor(modeloF, fornecedorSelecionado);
+            jf.setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecione um fornecedor para atualizar.");
+        }
 
     }//GEN-LAST:event_jBAtualizarForActionPerformed
 
@@ -626,8 +631,14 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jTPesquisarForActionPerformed
 
     private void jBAtualizarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAtualizarMedActionPerformed
-        JanelaMedicamento cad = new JanelaMedicamento(modeloM);
-        cad.setVisible(true);
+        int linhaSelecionada = jTMedicamentos.getSelectedRow();
+        if (linhaSelecionada != -1) {
+            Medicamento medicamentoSelecionado = modeloM.pegaDadosLinha(linhaSelecionada);
+            JanelaAtualizaMedicamento jm = new JanelaAtualizaMedicamento(modeloM, medicamentoSelecionado);
+             jm.setVisible(true);
+        } else{
+            JOptionPane.showMessageDialog(this, "Selecione um medicamento");
+        }
         
 
 
@@ -654,7 +665,6 @@ public class PaginaInicial extends javax.swing.JFrame {
     private void jBCadastrarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarMedActionPerformed
         JanelaMedicamento cad = new JanelaMedicamento(modeloM);
         cad.setVisible(true);
-        
 
 
     }//GEN-LAST:event_jBCadastrarMedActionPerformed

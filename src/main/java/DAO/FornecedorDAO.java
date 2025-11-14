@@ -130,4 +130,35 @@ public class FornecedorDAO {
         }
     }
 
+    public List<Fornecedor> listarTodos() {
+        
+         List<Fornecedor> lista = new ArrayList<>();
+    String sql = "SELECT * FROM fornecedor";
+
+    try (Connection conn = Conexao.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql);
+         ResultSet rs = stmt.executeQuery()) {
+
+        while (rs.next()) {
+            Fornecedor f = new Fornecedor();
+            f.setIdFornecedor(rs.getInt("id"));
+            f.setNomeFornecedor(rs.getString("nome"));
+            f.setCnpj(rs.getString("cnpj"));
+            f.setInscricaoEstadual(rs.getInt("inscricao_estadual"));
+            f.setRua(rs.getString("rua"));
+            f.setNumero(rs.getInt("numero"));
+            f.setComplemento(rs.getString("complemento"));
+            f.setBairro(rs.getString("bairro"));
+            f.setCep(rs.getString("cep"));
+            f.setCidade(rs.getString("cidade"));
+            f.setEstado(rs.getString("estado"));
+            lista.add(f);
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return lista;
 }
+       
+    }

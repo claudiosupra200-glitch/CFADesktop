@@ -1,5 +1,6 @@
 DAO\MedicamentoDAO.class
 Janelas\PaginaInicial.class
+Janelas\JanelaAtualizaMedicamento$2.class
 Janelas\JanelaDrogaria$1.class
 Janelas\PaginaInicial$13.class
 Janelas\PaginaInicial$7.class
@@ -22,6 +23,9 @@ Janelas\PaginaInicial$15.class
 Janelas\PaginaInicial$10.class
 Janelas\PaginaInicial$14.class
 Janelas\PaginaInicial$6.class
+Janelas\JanelaAtualizaMedicamento$3.class
+Janelas\JanelaAtualizaMedicamento.class
+Janelas\JanelaAtualizaMedicamento$1.class
 Janelas\JanelaAbertura$1.class
 Janelas\PaginaInicial$16.class
 Janelas\JanelaFornecedor$3.class

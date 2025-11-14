@@ -70,7 +70,7 @@ public class MedicamentoDAO {
         }
     }
 
-    public void updtae(Medicamento m) {
+    public void update(Medicamento m) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
 
@@ -81,9 +81,9 @@ public class MedicamentoDAO {
             stmt.setInt(3, m.getQuantidadeEstoque());
             stmt.setDouble(4, m.getValorCusto());
             stmt.setDouble(5, m.getValorVenda());
+            stmt.setInt(6, m.getIdMedicamento());
 
             stmt.execute();
-            JOptionPane.showMessageDialog(null, "Medicamento atualizado com sucesso!");
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Falha ao atualizar: " + e);

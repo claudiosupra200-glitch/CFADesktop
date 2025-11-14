@@ -58,7 +58,7 @@
           </Group>
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace min="-2" pref="174" max="-2" attributes="0"/>
-              <Component id="jBCadastrarMed2" min="-2" max="-2" attributes="0"/>
+              <Component id="jBSalvarMed" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="32767" attributes="0"/>
           </Group>
       </Group>
@@ -88,7 +88,7 @@
                   <Component id="jTValorCompraMed" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="52" max="-2" attributes="0"/>
-              <Component id="jBCadastrarMed2" min="-2" max="-2" attributes="0"/>
+              <Component id="jBSalvarMed" min="-2" max="-2" attributes="0"/>
               <EmptySpace pref="81" max="32767" attributes="0"/>
           </Group>
       </Group>
@@ -157,15 +157,15 @@
     </Component>
     <Component class="javax.swing.JTextField" name="jTValorCompraMed">
     </Component>
-    <Component class="javax.swing.JButton" name="jBCadastrarMed2">
+    <Component class="javax.swing.JButton" name="jBSalvarMed">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Segoe UI" size="14" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Cadastrar"/>
+        <Property name="text" type="java.lang.String" value="Salvar"/>
       </Properties>
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jBCadastrarMed2ActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jBSalvarMedActionPerformed"/>
       </Events>
     </Component>
   </SubComponents>
