@@ -62,8 +62,10 @@ public class DrogariaDAO {
             stmt.setString(3, d.getRua());
             stmt.setInt(4, d.getNumero());
             stmt.setString(5, d.getComplemento());
-            stmt.setSting(6, d.getBairro());
-
+            stmt.setString(6, d.getBairro());
+            stmt.setString(7, d.getCep());
+            stmt.setString(8, d.getCidade());
+            stmt.setString(9, d.getEstado());
             stmt.execute();
             JOptionPane.showMessageDialog(null, "Drogaria cadastrado com sucesso!");
 
@@ -74,17 +76,21 @@ public class DrogariaDAO {
         }
     }
 
-    public void updtae(Medicamento m) {
+    public void updtae(Drogaria d) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("UPDATE tbl_medicamento set descricao = ?, dataUltimaCompra = ?, quantidadeEstoque = ?, valorCusto = ?, valorVenda = ? where idMedicamento = ?");
-            stmt.setString(1, m.getDescricao());
-            stmt.setString(2, m.getDataUltimaCompra());
-            stmt.setInt(3, m.getQuantidadeEstoque());
-            stmt.setDouble(4, m.getValorCusto());
-            stmt.setDouble(5, m.getValorVenda());
+            stmt = con.prepareStatement("UPDATE tbl_drogaria set nomeDrogaria = ?, cnpj = ?, rua = ?, numero = ?, complemento = ?, bairro = ?, cep = ?, cidade = ?, estado = ? where idDrogaria = ?");
+            stmt.setString(1, d.getNomeDrogaria());
+            stmt.setString(2, d.getCnpj());
+            stmt.setString(3, d.getRua());
+            stmt.setInt(4, d.getNumero());
+            stmt.setString(5, d.getComplemento());
+            stmt.setString(6, d.getBairro());
+            stmt.setString(7, d.getCep());
+            stmt.setString(8, d.getCidade());
+            stmt.setString(9, d.getEstado());
 
             stmt.execute();
             JOptionPane.showMessageDialog(null, "Medicamento atualizado com sucesso!");
@@ -96,13 +102,13 @@ public class DrogariaDAO {
         }
     }
 
-    public void delete(Medicamento m) {
+    public void delete(Drogaria d) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("DELETE FROM tbl_medicamento where idMedicamento = ?");
-            stmt.setInt(1, m.getIdMedicamento());
+            stmt = con.prepareStatement("DELETE FROM tbl_medicamento where iddrogaria = ?");
+            stmt.setInt(1, d.getId());
 
             stmt.execute();
             JOptionPane.showMessageDialog(null, "Medicamento removido com sucesso!");

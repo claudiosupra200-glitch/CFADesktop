@@ -4,7 +4,7 @@
  */
 package Model;
 
-import DAO.MedicamentoDAO;
+import DAO.DrogariaDAO;
 import Objeto.Drogaria;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,20 +34,48 @@ public class DrogariaTableModel extends AbstractTableModel {
         return colunas.length;
     }
 
+    /**
+     *
+     * @param rowIndex
+     * @param columnIndex
+     * @return
+     */
     @Override
-    public Object getValueAt(int rowIndex, int columnIndex) {
-        switch (colunas) {
+    public Object getValueAt(int linha, int coluna) {
+        switch (coluna) {
 
-            case 0:
-                return dados.get(linha).getDrogaria();
-            case 1:
-                return dados.get(linha).getDataUltimaCompra();
+            case 0: 
+                return dados.get(linha).getNomeDrogaria();
+            
+            
+            case 1: 
+                return dados.get(linha).getCnpj();
+            
+            
             case 2:
-                return dados.get(linha).getQuantidadeEstoque();
+                return dados.get(linha).getRua();
+            
+            
             case 3:
-                return dados.get(linha).getValorCusto();
+                return dados.get(linha).getNumero();
+            
+            
             case 4:
-                return dados.get(linha).getValorVenda();
+                return dados.get(linha).getComplemento();
+            
+            case 5:
+                return dados.get(linha).getBairro();
+                
+            case 6:
+                return dados.get(linha).getCep();
+                 
+            case 7:
+                return dados.get(linha).getCidade();
+                 
+            case 8:
+                return dados.get(linha).getEstado();
+            
+            
         }
         return null;
     }
@@ -57,25 +85,37 @@ public class DrogariaTableModel extends AbstractTableModel {
         switch (coluna) {
 
             case 1:
-                dados.get(linha).setDescricao((String) valor);
+                dados.get(linha).setNomeDrogaria((String) valor);
             case 2:
-                dados.get(linha).setDataUltimaCompra((String) valor);
+                dados.get(linha).setCnpj((String) valor);
                 break;
             case 3:
-                dados.get(linha).setQuantidadeEstoque(Integer.parseInt((String) valor));
+                dados.get(linha).setRua ((String) valor);
                 break;
             case 4:
-                dados.get(linha).setValorCusto(Double.parseDouble((String) valor));
+                dados.get(linha).setNumero(Integer.parseInt((String) valor));
                 break;
             case 5:
-                dados.get(linha).setValorVenda(Double.parseDouble((String) valor));
+                dados.get(linha).setComplemento((String) valor);
+                break;
+            case 6:
+                dados.get(linha).setBairro((String) valor);
+                break;
+            case 7:
+                dados.get(linha).setCep((String) valor);
+                break;
+            case 8:
+                dados.get(linha).setCidade((String) valor);
+                break;
+            case 9:
+                dados.get(linha).setEstado((String) valor);
                 break;
         }
         this.fireTableRowsUpdated(linha, linha);
     }
 
-    public void addLinha(Medicamento m) {
-        this.dados.add(m);
+    public void addLinha(Drogaria d) {
+        this.dados.add(d);
         this.fireTableDataChanged();
     }
 
@@ -84,15 +124,15 @@ public class DrogariaTableModel extends AbstractTableModel {
         this.fireTableRowsDeleted(linha, linha);
     }
 
-    public Medicamento pegaDadosLinha(int linha) {
+    public Drogaria pegaDadosLinha(int linha) {
         return dados.get(linha);
     }
 
     private void lerDados() {
-        MedicamentoDAO mdao = new MedicamentoDAO();
+        DrogariaDAO ddao = new DrogariaDAO();
 
-        for (Medicamento m : mdao.read()) {
-            this.addLinha(m);
+        for (Drogaria d : ddao.read()) {
+            this.addLinha(d);
 
         }
         this.fireTableDataChanged();
