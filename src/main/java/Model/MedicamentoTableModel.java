@@ -16,7 +16,7 @@ import javax.swing.table.AbstractTableModel;
  */
 public class MedicamentoTableModel extends AbstractTableModel {
 
-    private List<Medicamento> dados = new ArrayList<>();
+    public List<Medicamento> dados = new ArrayList<>();
     private String[] colunas = {"Descrição", "DataUltimaCompra", "ValorCusto", "ValorVenda"};
 
     @Override

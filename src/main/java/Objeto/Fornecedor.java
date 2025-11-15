@@ -22,6 +22,8 @@ public class Fornecedor {
     private String cidade;
     private String estado;
 
+
+
     /**
      * @return the id
      */

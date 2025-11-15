@@ -8,6 +8,9 @@ import DAO.MedicamentoDAO;
 import Objeto.Medicamento;
 import Model.MedicamentoTableModel;
 import Janelas.PaginaInicial;
+import Janelas.JanelaFornecedor;
+import Objeto.Fornecedor;
+import Model.FornecedorTableModel;
 
 /**
  *
@@ -15,7 +18,7 @@ import Janelas.PaginaInicial;
  */
 public class JanelaMedicamento extends javax.swing.JFrame {
         MedicamentoTableModel modelo;
-        
+        FornecedorTableModel modelof;
         
     
     /**
@@ -31,6 +34,15 @@ public class JanelaMedicamento extends javax.swing.JFrame {
         initComponents();
       this.modelo = modelo;
       modelo.recarregaTabela();
+      
+      
+      modelof.recarregaTabela();
+      jCFornecedor.removeAllItems();
+      
+      for (Fornecedor f : modelof.dados){
+          jCFornecedor.addItem(String.valueOf(f.getIdFornecedor()));
+          
+      }
       
     }
     
@@ -70,6 +82,8 @@ public class JanelaMedicamento extends javax.swing.JFrame {
         jTValorVendaMed = new javax.swing.JTextField();
         jTValorCompraMed = new javax.swing.JTextField();
         jBSalvarMed = new javax.swing.JButton();
+        jCFornecedor = new javax.swing.JComboBox<>();
+        jLabel7 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -106,6 +120,16 @@ public class JanelaMedicamento extends javax.swing.JFrame {
             }
         });
 
+        jCFornecedor.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        jCFornecedor.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jCFornecedorActionPerformed(evt);
+            }
+        });
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel7.setText("Fornecedor:");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -121,9 +145,11 @@ public class JanelaMedicamento extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel5)
-                            .addComponent(jLabel4))
+                            .addComponent(jLabel4)
+                            .addComponent(jLabel7))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jCFornecedor, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jTQuantidadeMed)
                             .addComponent(jTValorCompraMed, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
@@ -136,7 +162,7 @@ public class JanelaMedicamento extends javax.swing.JFrame {
                             .addComponent(jTValorVendaMed, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE))))
                 .addContainerGap())
             .addGroup(layout.createSequentialGroup()
-                .addGap(174, 174, 174)
+                .addGap(172, 172, 172)
                 .addComponent(jBSalvarMed)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -161,9 +187,13 @@ public class JanelaMedicamento extends javax.swing.JFrame {
                     .addComponent(jLabel6)
                     .addComponent(jTValorVendaMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTValorCompraMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(52, 52, 52)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jCFornecedor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel7))
+                .addGap(42, 42, 42)
                 .addComponent(jBSalvarMed)
-                .addContainerGap(81, Short.MAX_VALUE))
+                .addContainerGap(51, Short.MAX_VALUE))
         );
 
         pack();
@@ -188,6 +218,10 @@ public class JanelaMedicamento extends javax.swing.JFrame {
         this.dispose();
         
     }//GEN-LAST:event_jBSalvarMedActionPerformed
+
+    private void jCFornecedorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCFornecedorActionPerformed
+       
+    }//GEN-LAST:event_jCFornecedorActionPerformed
 
     /**
      * @param args the command line arguments
@@ -227,12 +261,14 @@ public class JanelaMedicamento extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jBSalvarMed;
+    private javax.swing.JComboBox<String> jCFornecedor;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JTextField jTDataCompraMed;
     private javax.swing.JTextField jTDescricaoMed;
     private javax.swing.JTextField jTQuantidadeMed;

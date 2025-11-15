@@ -20,6 +20,7 @@ public class Medicamento {
     private int quantidadeEstoque;
     private double valorCusto;
     private double valorVenda;
+    private Fornecedor fornecedor;
 
     /**
      * @return the idMedicamento

@@ -618,7 +618,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         int linhaSelecionada = jTFornecedores.getSelectedRow();
         if (linhaSelecionada != -1) {
             Fornecedor fornecedorSelecionado = modeloF.pegaDadosLinha(linhaSelecionada);
-            JanelaFornecedor jf = new JanelaFornecedor(modeloF, fornecedorSelecionado);
+            JanelaAtualizaFornecedor jf = new JanelaAtualizaFornecedor(modeloF, fornecedorSelecionado);
             jf.setVisible(true);
         } else {
             JOptionPane.showMessageDialog(this, "Selecione um fornecedor para atualizar.");

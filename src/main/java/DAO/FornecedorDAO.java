@@ -86,12 +86,12 @@ public class FornecedorDAO {
         }
     }
 
-    public void updtae(Fornecedor f) {
+    public void update(Fornecedor f) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("UPDATE tbl_fornecedor SET nomefornecedor = ?, cnpj = ?, inscricaoestadual = ?, rua = ?, numero = ?, complemento = ?, bairro = ?, cep = ?, cidade = ?, estado = ?, WHERE idfornecedor = ?)");
+            stmt = con.prepareStatement("UPDATE tbl_fornecedor SET nomefornecedor = ?, cnpj = ?, inscricaoestadual = ?, rua = ?, numero = ?, complemento = ?, bairro = ?, cep = ?, cidade = ?, estado = ? WHERE idfornecedor = ?");
             stmt.setString(1, f.getNomeFornecedor());
             stmt.setString(2, f.getCnpj());
             stmt.setInt(3, f.getInscricaoEstadual());
@@ -102,7 +102,8 @@ public class FornecedorDAO {
             stmt.setString(8, f.getCep());
             stmt.setString(9, f.getCidade());
             stmt.setString(10, f.getEstado());
-            stmt.execute();
+            stmt.setInt(11, f.getIdFornecedor());
+            stmt.executeUpdate();
             JOptionPane.showMessageDialog(null, "Fornecedor atualizado com sucesso!");
 
         } catch (SQLException e) {
