@@ -16,7 +16,7 @@ import javax.swing.table.AbstractTableModel;
  */
 public class FornecedorTableModel extends AbstractTableModel {
 
-    private List<Fornecedor> dados = new ArrayList<>();
+    public List<Fornecedor> dados = new ArrayList<>();
     private String[] colunas = {"Fornecedor", "CNPJ", "InsciçãoEstadual", "Rua", "Numero", "Complemento", "Bairro", "CEP", "Cidade", "Estado"};
 
     @Override
@@ -66,35 +66,35 @@ public class FornecedorTableModel extends AbstractTableModel {
     public void setValueAt(Object valor, int linha, int coluna) {
         switch (coluna) {
 
-            
-            case 1:
+          
+            case 0:
                 dados.get(linha).setNomeFornecedor((String) valor);
                 break;
-            case 2:
+            case 1:
                 dados.get(linha).setCnpj((String) valor);
                 break;
-            case 3:
+            case 2:
                 dados.get(linha).setInscricaoEstadual(Integer.parseInt((String) valor));
                 break;
-            case 4:
+            case 3:
                 dados.get(linha).setRua((String) valor);
                 break;
-            case 5:
+            case 4:
                 dados.get(linha).setNumero(Integer.parseInt((String) valor));
                 break;
-            case 6:
+            case 5:
                 dados.get(linha).setComplemento((String) valor);
                 break;
-            case 7:
+            case 6:
                 dados.get(linha).setBairro((String) valor);
                 break;
-            case 8:
+            case 7:
                 dados.get(linha).setCep((String) valor);
                 break;
-            case 9:
+            case 8:
                 dados.get(linha).setCidade((String) valor);
                 break;
-            case 10:
+            case 9:
                 dados.get(linha).setEstado((String) valor);
                 break;
         }
@@ -123,7 +123,7 @@ public class FornecedorTableModel extends AbstractTableModel {
             this.addLinha(f);
         }
         
-        this.fireTableDataChanged();
+        
     }
 
     public void recarregaTabela() {

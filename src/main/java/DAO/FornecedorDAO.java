@@ -47,13 +47,15 @@ public class FornecedorDAO {
                 fornecedores.add(f);
             }
             
+            return fornecedores;
+
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Falha ao obter dados" + e);
         } finally {
             Conexao.closeConnection(con, stmt, rs);
         }
            
-       return fornecedores;
+       return null;
         
     }
 
@@ -101,7 +103,7 @@ public class FornecedorDAO {
             stmt.setString(9, f.getCidade());
             stmt.setString(10, f.getEstado());
             stmt.setInt(11, f.getIdFornecedor());
-            stmt.execute();
+            stmt.executeUpdate();
             JOptionPane.showMessageDialog(null, "Fornecedor atualizado com sucesso!");
 
         } catch (SQLException e) {
@@ -128,5 +130,36 @@ public class FornecedorDAO {
             Conexao.closeConnection(con, stmt);
         }
     }
-     
+
+    public List<Fornecedor> listarTodos() {
+        
+         List<Fornecedor> lista = new ArrayList<>();
+    String sql = "SELECT * FROM fornecedor";
+
+    try (Connection conn = Conexao.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql);
+         ResultSet rs = stmt.executeQuery()) {
+
+        while (rs.next()) {
+            Fornecedor f = new Fornecedor();
+            f.setIdFornecedor(rs.getInt("id"));
+            f.setNomeFornecedor(rs.getString("nome"));
+            f.setCnpj(rs.getString("cnpj"));
+            f.setInscricaoEstadual(rs.getInt("inscricao_estadual"));
+            f.setRua(rs.getString("rua"));
+            f.setNumero(rs.getInt("numero"));
+            f.setComplemento(rs.getString("complemento"));
+            f.setBairro(rs.getString("bairro"));
+            f.setCep(rs.getString("cep"));
+            f.setCidade(rs.getString("cidade"));
+            f.setEstado(rs.getString("estado"));
+            lista.add(f);
+        }
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return lista;
+}
+       
     }

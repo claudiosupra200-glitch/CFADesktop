@@ -82,8 +82,8 @@ public class MedicamentoDAO {
             stmt.setDouble(4, m.getValorCusto());
             stmt.setDouble(5, m.getValorVenda());
             stmt.setInt(6, m.getIdMedicamento());
+
             stmt.execute();
-            JOptionPane.showMessageDialog(null, "Medicamento atualizado com sucesso!");
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Falha ao atualizar: " + e);
