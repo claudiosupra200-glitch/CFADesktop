@@ -2,8 +2,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package UsuarioDAO;
+package DAO;
 
+import BD_projeto.Conexao;
 import Objetos.Usuario;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -25,7 +26,7 @@ public class UsuarioDAO {
         List<Usuario> usuarios = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * FROM tbl_usuarios");
+            stmt = con.prepareStatement("SELECT * FROM tbl_usuario");
             rs = stmt.executeQuery();
 
             while (rs.next()) {
