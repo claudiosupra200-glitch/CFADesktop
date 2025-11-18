@@ -4,17 +4,28 @@
  */
 package Janelas;
 
+import DAO.UsuarioDAO;
+import Model.UsuarioTableModel;
+import Objeto.Usuario;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author gustavo.rpetrovich
  */
 public class JanelaUsuario extends javax.swing.JFrame {
 
+    UsuarioTableModel modelo = new UsuarioTableModel();
     /**
      * Creates new form Janela
      */
     public JanelaUsuario() {
         initComponents();
+        jTUsuario.setModel(modelo);
+        modelo.recarregaTabela();
+        jCTipo.removeAllItems();
+        jCTipo.addItem("Usuário");
+        jCTipo.addItem("Admin");
     }
 
     /**
@@ -49,9 +60,17 @@ public class JanelaUsuario extends javax.swing.JFrame {
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("CADASTRO USUÁRIO");
 
-        jLabel2.setText("Nome:");
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel2.setText("NOME:");
 
-        jLabel3.setText("Senha:");
+        jTNome.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTNomeActionPerformed(evt);
+            }
+        });
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel3.setText("SENHA:");
 
         jTUsuario.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -66,14 +85,24 @@ public class JanelaUsuario extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(jTUsuario);
 
-        jBCadastrar.setText("Cadastrar");
+        jBCadastrar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jBCadastrar.setText("CADASTRAR");
+        jBCadastrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBCadastrarActionPerformed(evt);
+            }
+        });
 
-        jBAlterar.setText("Alterar");
+        jBAlterar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jBAlterar.setText("ALTERAR");
 
-        jLabel4.setText("Login:");
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel4.setText("LOGIN:");
 
-        jBExcluir.setText("Excluir");
+        jBExcluir.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jBExcluir.setText("EXCLUIR");
 
+        jCTipo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jCTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -87,7 +116,13 @@ public class JanelaUsuario extends javax.swing.JFrame {
                         .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(22, 22, 22)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(1, 1, 1)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jCTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 363, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(0, 16, Short.MAX_VALUE))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(jLabel3)
@@ -95,20 +130,15 @@ public class JanelaUsuario extends javax.swing.JFrame {
                                     .addComponent(jLabel4))
                                 .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jPSenha)
                                     .addComponent(jTNome)
-                                    .addComponent(jTLogin)
-                                    .addComponent(jPSenha))
-                                .addGap(18, 18, 18)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jBCadastrar, javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jBExcluir, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jBAlterar, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(1, 1, 1)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jCTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 351, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                        .addGap(0, 28, Short.MAX_VALUE)))
+                                    .addComponent(jTLogin))
+                                .addGap(30, 30, 30)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jBCadastrar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jBAlterar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jBExcluir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGap(10, 10, 10)))))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -141,6 +171,31 @@ public class JanelaUsuario extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jTNomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTNomeActionPerformed
+        
+    }//GEN-LAST:event_jTNomeActionPerformed
+
+    private void jBCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarActionPerformed
+        Usuario u = new Usuario();
+        UsuarioDAO dao = new UsuarioDAO();
+        
+        try {
+            String senhaDigitada = new String(jPSenha.getPassword());
+            u.setSenhaHash(senhaDigitada);
+            u.setNome(jTNome.getText());
+            u.setLogin(jTLogin.getText());
+            u.setTipo(jCTipo.getSelectedItem().toString());
+            dao.create(u);
+            modelo.recarregaTabela();
+            
+            
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(rootPane, "Erro: verifique os dados digitados.");
+            
+        }
+    }
+    }//GEN-LAST:event_jBCadastrarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -158,15 +213,14 @@ public class JanelaUsuario extends javax.swing.JFrame {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(JanelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(janelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(JanelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(janelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(JanelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(janelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(JanelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(janelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the form */

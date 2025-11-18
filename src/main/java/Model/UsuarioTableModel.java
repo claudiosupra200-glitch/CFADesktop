@@ -5,7 +5,7 @@
 package Model;
 
 import DAO.UsuarioDAO;
-import Objetos.Usuario;
+import Objeto.Usuario;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
