@@ -4,61 +4,49 @@
  */
 package Janelas;
 
+import DAO.FornecedorDAO;
 import DAO.MedicamentoDAO;
 import Objeto.Medicamento;
 import Model.MedicamentoTableModel;
 import Janelas.PaginaInicial;
-import Janelas.JanelaFornecedor;
 import Objeto.Fornecedor;
 import Model.FornecedorTableModel;
+import javax.swing.JOptionPane;
 
 /**
  *
  * @author claudio.ncjunior
  */
 public class JanelaMedicamento extends javax.swing.JFrame {
-        MedicamentoTableModel modelo;
-        FornecedorTableModel modelof;
-        
+
+    MedicamentoTableModel modelm;
+    private PaginaInicial paginaInicial;
+    FornecedorTableModel model = new FornecedorTableModel();
+
+    private void carregaFornecedores() {
+
+        model.recarregaTabela();
+        jCFornecedor.removeAllItems();
+
+        for (Fornecedor f : model.dados) {
+            jCFornecedor.addItem(f.getNomeFornecedor());
+        }
+    }
+
     
+    public JanelaMedicamento() {
+        initComponents();
+    }
     /**
      * Creates new form CadastroMedicamento
      */
-    public JanelaMedicamento() {
+    public JanelaMedicamento(MedicamentoTableModel modelm) {
         initComponents();
-      
-        
-    }
-    
-    public JanelaMedicamento( MedicamentoTableModel modelo) {
-        initComponents();
-      this.modelo = modelo;
-      modelo.recarregaTabela();
-      
-      
-      modelof.recarregaTabela();
-      jCFornecedor.removeAllItems();
-      
-      for (Fornecedor f : modelof.dados){
-          jCFornecedor.addItem(String.valueOf(f.getIdFornecedor()));
-          
-      }
-      
-    }
-    
-    public JanelaMedicamento(MedicamentoTableModel modelo, Medicamento medicamento){
-        
-        initComponents();
-        this.modelo = modelo;
-        
-        jTDescricaoMed.setText(medicamento.getDescricao());
-        jTDataCompraMed.setText(medicamento.getDataUltimaCompra());
-        jTQuantidadeMed.setText(String.valueOf(medicamento.getQuantidadeEstoque()));
-        jTValorCompraMed.setText(String.valueOf(medicamento.getValorCusto()));
-        jTValorVendaMed.setText(String.valueOf(medicamento.getValorVenda()));
-        
-               
-                
+        this.modelm = modelm;
+        this.setLocationRelativeTo(null);
+        this.setVisible(true);
+        carregaFornecedores();
+
     }
 
     /**
@@ -206,21 +194,22 @@ public class JanelaMedicamento extends javax.swing.JFrame {
     private void jBSalvarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBSalvarMedActionPerformed
         Medicamento m = new Medicamento();
         MedicamentoDAO dao = new MedicamentoDAO();
-        
+
         m.setDescricao(jTDescricaoMed.getText());
         m.setDataUltimaCompra(jTDataCompraMed.getText());
         m.setQuantidadeEstoque(Integer.parseInt(jTQuantidadeMed.getText()));
         m.setValorCusto(Double.parseDouble(jTValorCompraMed.getText().replace(",", ".")));
         m.setValorVenda(Double.parseDouble(jTValorVendaMed.getText().replace(",", ".")));
-        
+        m.setFornecedor(model.dados.get(jCFornecedor.getSelectedIndex()).getIdFornecedor());
+
         dao.create(m);
-        modelo.recarregaTabela();
+        modelm.recarregaTabela();
         this.dispose();
-        
+
     }//GEN-LAST:event_jBSalvarMedActionPerformed
 
     private void jCFornecedorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCFornecedorActionPerformed
-       
+
     }//GEN-LAST:event_jCFornecedorActionPerformed
 
     /**

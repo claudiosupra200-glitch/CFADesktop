@@ -20,7 +20,7 @@ public class Medicamento {
     private int quantidadeEstoque;
     private double valorCusto;
     private double valorVenda;
-    private Fornecedor fornecedor;
+    private int fornecedor;
 
     /**
      * @return the idMedicamento
@@ -112,6 +112,20 @@ public class Medicamento {
 
     private Object getDataCompra() {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    /**
+     * @return the fornecedor
+     */
+    public int getFornecedor() {
+        return fornecedor;
+    }
+
+    /**
+     * @param fornecedor the fornecedor to set
+     */
+    public void setFornecedor(int fornecedor) {
+        this.fornecedor = fornecedor;
     }
 
 }
