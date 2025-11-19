@@ -17,7 +17,7 @@ import javax.swing.table.AbstractTableModel;
 public class MedicamentoTableModel extends AbstractTableModel {
 
     public List<Medicamento> dados = new ArrayList<>();
-    private String[] colunas = {"Descrição", "DataUltimaCompra", "ValorCusto", "ValorVenda"};
+    private String[] colunas = {"Descrição", "DataUltimaCompra", "Estoque", "ValorCusto", "ValorVenda"};
 
     @Override
     public String getColumnName(int column) {
@@ -48,6 +48,8 @@ public class MedicamentoTableModel extends AbstractTableModel {
                 return dados.get(linha).getValorCusto();
             case 4:
                 return dados.get(linha).getValorVenda();
+            case 5:
+                return dados.get(linha).getFornecedor();
         }
         return null;
     }
@@ -69,6 +71,9 @@ public class MedicamentoTableModel extends AbstractTableModel {
                 break;
             case 5:
                 dados.get(linha).setValorVenda(Double.parseDouble((String) valor));
+                break;
+            case 6:
+                dados.get(linha).setFornecedor(Integer.parseInt((String) valor));
                 break;
         }
         this.fireTableRowsUpdated(linha, linha);

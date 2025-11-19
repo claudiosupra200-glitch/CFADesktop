@@ -38,6 +38,7 @@ public class MedicamentoDAO {
                 m.setQuantidadeEstoque(rs.getInt("quantidadeEstoque"));
                 m.setValorCusto(rs.getDouble("valorCusto"));
                 m.setValorVenda(rs.getDouble("valorVenda"));
+                m.setFornecedor(rs.getInt("idFornecedor"));
                 medicamentos.add(m);
             }
         } catch (SQLException e) {
@@ -53,12 +54,13 @@ public class MedicamentoDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("INSERT INTO tbl_medicamento (descricao, dataUltimaCompra, quantidadeEstoque, valorCusto, valorVenda) VALUES (?,?,?,?,?)");
+            stmt = con.prepareStatement("INSERT INTO tbl_medicamento (descricao, dataUltimaCompra, quantidadeEstoque, valorCusto, valorVenda, idFornecedor) VALUES (?,?,?,?,?,?)");
             stmt.setString(1, m.getDescricao());
             stmt.setString(2, m.getDataUltimaCompra());
             stmt.setInt(3, m.getQuantidadeEstoque());
             stmt.setDouble(4, m.getValorCusto());
             stmt.setDouble(5, m.getValorVenda());
+            stmt.setInt(6, m.getFornecedor());
 
             stmt.execute();
             JOptionPane.showMessageDialog(null, "Medicamento cadastrado com sucesso!");
