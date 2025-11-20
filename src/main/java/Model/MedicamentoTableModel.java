@@ -60,6 +60,7 @@ public class MedicamentoTableModel extends AbstractTableModel {
 
             case 1:
                 dados.get(linha).setDescricao((String) valor);
+                break;
             case 2:
                 dados.get(linha).setDataUltimaCompra((String) valor);
                 break;

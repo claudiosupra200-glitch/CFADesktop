@@ -1,7 +1,10 @@
 Janelas\PaginaInicial$13.class
 Janelas\PaginaInicial$7.class
+Objeto\Drogaria.class
 Janelas\JanelaDrogaria.class
 Janelas\JanelaFornecedor$4.class
+Janelas\JanelaDrogaria$3.class
+Model\DrogariaTableModel.class
 Janelas\JanelaMedicamento$2.class
 Janelas\PaginaInicial$3.class
 Janelas\JanelaAbertura.class
@@ -17,6 +20,7 @@ Janelas\JanelaAbertura$1.class
 Janelas\JanelaFornecedor$3.class
 Janelas\JanelaMedicamento.class
 Janelas\PaginaInicial$8.class
+Janelas\JanelaDrogaria$2.class
 Janelas\PaginaInicial$11.class
 Janelas\PaginaInicial$17.class
 Objeto\Fornecedor.class
@@ -37,12 +41,15 @@ Objeto\Medicamento.class
 Janelas\JanelaAbertura$2.class
 Janelas\PaginaInicial$9.class
 DAO\FornecedorDAO.class
+Janelas\PaginaInicial$18.class
 Janelas\PaginaInicial$1.class
 Janelas\PaginaInicial$15.class
+Janelas\JanelaDrogaria$4.class
 Janelas\JanelaAtualizaMedicamento$3.class
 Objeto\ItensCompras.class
 Janelas\PaginaInicial$16.class
 Janelas\PaginaInicial$12.class
 Janelas\PaginaInicial$4.class
 Janelas\JanelaFornecedor$2.class
+DAO\DrogariaDAO.class
 Janelas\JanelaAbertura$3.class

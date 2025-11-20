@@ -7,7 +7,6 @@ package Janelas;
 import Objeto.Fornecedor;
 import DAO.FornecedorDAO;
 import Model.FornecedorTableModel;
-import Janelas.PaginaInicial;
 
 
 /**
@@ -29,23 +28,6 @@ public class JanelaFornecedor extends javax.swing.JFrame {
         initComponents();
         this.modelo = modelo; 
     }
-    
-    public JanelaFornecedor(FornecedorTableModel modelo, Fornecedor fornecedor) {
-    initComponents();
-    this.modelo = modelo;
-
-    // Preenche os campos da tela com os dados do fornecedor
-    jTNomeFor.setText(fornecedor.getNomeFornecedor());
-    jTCnpjFor.setText(fornecedor.getCnpj());
-    jTInscricaoEstadualFor.setText(String.valueOf(fornecedor.getInscricaoEstadual()));
-    jTRuaFor.setText(fornecedor.getRua());
-    jTNumeroFor.setText(String.valueOf(fornecedor.getNumero()));
-    jTComplementoFor.setText(fornecedor.getComplemento());
-    jTBairroFor.setText(fornecedor.getBairro());
-    jTCepFor.setText(fornecedor.getCep());
-    jTCidadeFor.setText(fornecedor.getCidade());
-    jTEstadorFor.setText(fornecedor.getEstado());
-}
 
     
 

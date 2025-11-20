@@ -7,12 +7,14 @@ package Janelas;
 import BD.Conexao;
 import DAO.FornecedorDAO;
 import DAO.MedicamentoDAO;
+import DAO.DrogariaDAO;
+import Model.DrogariaTableModel;
 import Model.FornecedorTableModel;
-import javax.swing.JOptionPane;
 import Model.MedicamentoTableModel;
 import Objeto.Fornecedor;
 import Objeto.Medicamento;
-
+import Objeto.Drogaria;
+import javax.swing.JOptionPane;
 /**
  *
  * @author claudio.ncjunior
@@ -21,21 +23,23 @@ public class PaginaInicial extends javax.swing.JFrame {
 
     MedicamentoTableModel modeloM = new MedicamentoTableModel();
     FornecedorTableModel modeloF = new FornecedorTableModel();
+    DrogariaTableModel modeloD = new DrogariaTableModel();
+    
 
     /**
      * Creates new form PaginaInicial
      */
     public PaginaInicial() {
         initComponents();
-//        if (Conexao.getConnection() != null) {
-//            JOptionPane.showMessageDialog(rootPane, "Conexão realizada!");
-//        } else {
-//            JOptionPane.showMessageDialog(rootPane, "Falha na Conexão!!!");
-//        }
+
         jTFornecedores.setModel(modeloF);
         modeloF.recarregaTabela();
         jTMedicamentos.setModel(modeloM);
         modeloM.recarregaTabela();
+        jTDrogaria.setModel(modeloD);
+        modeloD.recarregaTabela();
+        
+        
 
     }
 
@@ -69,13 +73,13 @@ public class PaginaInicial extends javax.swing.JFrame {
         jBAtualizarFor = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jLabel6 = new javax.swing.JLabel();
-        jTPesquisarCli = new javax.swing.JTextField();
+        jTPesquisarDro = new javax.swing.JTextField();
         jLabel7 = new javax.swing.JLabel();
-        jSClientes = new javax.swing.JScrollPane();
-        jTClientes = new javax.swing.JTable();
-        jBCadastrarCli = new javax.swing.JButton();
-        jBDeletarCli = new javax.swing.JButton();
-        jBAtualizarCli = new javax.swing.JButton();
+        jSDrogaria = new javax.swing.JScrollPane();
+        jTDrogaria = new javax.swing.JTable();
+        jBCadastrarDro = new javax.swing.JButton();
+        jBDeletarDro = new javax.swing.JButton();
+        jBAtualizarDro = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
         jTPesquisarCom = new javax.swing.JTextField();
@@ -299,19 +303,19 @@ public class PaginaInicial extends javax.swing.JFrame {
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel6.setText("Clientes");
+        jLabel6.setText("Drogarias");
         jLabel6.setToolTipText("");
 
-        jTPesquisarCli.addActionListener(new java.awt.event.ActionListener() {
+        jTPesquisarDro.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTPesquisarCliActionPerformed(evt);
+                jTPesquisarDroActionPerformed(evt);
             }
         });
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setText("Pesquisar:");
 
-        jTClientes.setModel(new javax.swing.table.DefaultTableModel(
+        jTDrogaria.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -322,16 +326,21 @@ public class PaginaInicial extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jSClientes.setViewportView(jTClientes);
+        jSDrogaria.setViewportView(jTDrogaria);
 
-        jBCadastrarCli.setText("Cadastrar Cliente");
-
-        jBDeletarCli.setText("Deletar Cliente");
-
-        jBAtualizarCli.setText("Atualizar Informações");
-        jBAtualizarCli.addActionListener(new java.awt.event.ActionListener() {
+        jBCadastrarDro.setText("Cadastrar Drogaria");
+        jBCadastrarDro.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jBAtualizarCliActionPerformed(evt);
+                jBCadastrarDroActionPerformed(evt);
+            }
+        });
+
+        jBDeletarDro.setText("Deletar Drogaria");
+
+        jBAtualizarDro.setText("Atualizar Informações");
+        jBAtualizarDro.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBAtualizarDroActionPerformed(evt);
             }
         });
 
@@ -343,12 +352,12 @@ public class PaginaInicial extends javax.swing.JFrame {
                 .addGap(0, 101, Short.MAX_VALUE)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(jBCadastrarCli, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jBCadastrarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(59, 59, 59)
-                        .addComponent(jBDeletarCli, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jBDeletarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jBAtualizarCli, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jSClientes, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jBAtualizarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jSDrogaria, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(109, 109, 109))
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -359,7 +368,7 @@ public class PaginaInicial extends javax.swing.JFrame {
                         .addGap(234, 234, 234)
                         .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jTPesquisarCli, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jTPesquisarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
@@ -369,19 +378,19 @@ public class PaginaInicial extends javax.swing.JFrame {
                 .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(38, 38, 38)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTPesquisarCli, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTPesquisarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jSClientes, javax.swing.GroupLayout.PREFERRED_SIZE, 360, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jSDrogaria, javax.swing.GroupLayout.PREFERRED_SIZE, 360, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(32, 32, 32)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jBDeletarCli, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jBCadastrarCli, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jBAtualizarCli, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jBDeletarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBCadastrarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBAtualizarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(35, 71, Short.MAX_VALUE))
         );
 
-        jTabbedPane1.addTab("Clientes", jPanel3);
+        jTabbedPane1.addTab("Drogarias", jPanel3);
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -606,13 +615,13 @@ public class PaginaInicial extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jTPesquisarComActionPerformed
 
-    private void jBAtualizarCliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAtualizarCliActionPerformed
+    private void jBAtualizarDroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAtualizarDroActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jBAtualizarCliActionPerformed
+    }//GEN-LAST:event_jBAtualizarDroActionPerformed
 
-    private void jTPesquisarCliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTPesquisarCliActionPerformed
+    private void jTPesquisarDroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTPesquisarDroActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jTPesquisarCliActionPerformed
+    }//GEN-LAST:event_jTPesquisarDroActionPerformed
 
     private void jBAtualizarForActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAtualizarForActionPerformed
         int linhaSelecionada = jTFornecedores.getSelectedRow();
@@ -621,7 +630,7 @@ public class PaginaInicial extends javax.swing.JFrame {
             JanelaAtualizaFornecedor jf = new JanelaAtualizaFornecedor(modeloF, fornecedorSelecionado);
             jf.setVisible(true);
         } else {
-            JOptionPane.showMessageDialog(this, "Selecione um fornecedor para atualizar.");
+            JOptionPane.showMessageDialog(this, "Selecione um fornecedor!");
         }
 
     }//GEN-LAST:event_jBAtualizarForActionPerformed
@@ -637,7 +646,7 @@ public class PaginaInicial extends javax.swing.JFrame {
             JanelaAtualizaMedicamento jm = new JanelaAtualizaMedicamento(modeloM, medicamentoSelecionado);
              jm.setVisible(true);
         } else{
-            JOptionPane.showMessageDialog(this, "Selecione um medicamento");
+            JOptionPane.showMessageDialog(this, "Selecione um medicamento!");
         }
         
 
@@ -698,6 +707,12 @@ public class PaginaInicial extends javax.swing.JFrame {
 
     }//GEN-LAST:event_jTabbedPane1MouseClicked
 
+    private void jBCadastrarDroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarDroActionPerformed
+        JanelaDrogaria jd = new JanelaDrogaria(modeloD);
+        jd.setVisible(true);
+        
+    }//GEN-LAST:event_jBCadastrarDroActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -734,18 +749,18 @@ public class PaginaInicial extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jBAtualizarCli;
     private javax.swing.JButton jBAtualizarCom;
+    private javax.swing.JButton jBAtualizarDro;
     private javax.swing.JButton jBAtualizarFor;
     private javax.swing.JButton jBAtualizarMed;
     private javax.swing.JButton jBAtualizarVen;
-    private javax.swing.JButton jBCadastrarCli;
     private javax.swing.JButton jBCadastrarCom;
+    private javax.swing.JButton jBCadastrarDro;
     private javax.swing.JButton jBCadastrarFor;
     private javax.swing.JButton jBCadastrarMed;
     private javax.swing.JButton jBCadastrarVen;
-    private javax.swing.JButton jBDeletarCli;
     private javax.swing.JButton jBDeletarCom;
+    private javax.swing.JButton jBDeletarDro;
     private javax.swing.JButton jBDeletarFor;
     private javax.swing.JButton jBDeletarMed;
     private javax.swing.JButton jBDeletarVen;
@@ -766,17 +781,17 @@ public class PaginaInicial extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
-    private javax.swing.JScrollPane jSClientes;
     private javax.swing.JScrollPane jSCompras;
+    private javax.swing.JScrollPane jSDrogaria;
     private javax.swing.JScrollPane jSFornecedores;
     private javax.swing.JScrollPane jSMedicamentos;
     private javax.swing.JScrollPane jSVendas;
-    private javax.swing.JTable jTClientes;
     private javax.swing.JTable jTCompras;
+    private javax.swing.JTable jTDrogaria;
     private javax.swing.JTable jTFornecedores;
     private javax.swing.JTable jTMedicamentos;
-    private javax.swing.JTextField jTPesquisarCli;
     private javax.swing.JTextField jTPesquisarCom;
+    private javax.swing.JTextField jTPesquisarDro;
     private javax.swing.JTextField jTPesquisarFor;
     private javax.swing.JTextField jTPesquisarMed;
     private javax.swing.JTextField jTPesquisarVen;

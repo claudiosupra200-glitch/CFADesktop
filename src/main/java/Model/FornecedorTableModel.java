@@ -17,7 +17,7 @@ import javax.swing.table.AbstractTableModel;
 public class FornecedorTableModel extends AbstractTableModel {
 
     public List<Fornecedor> dados = new ArrayList<>();
-    private String[] colunas = {"Fornecedor", "CNPJ", "InsciçãoEstadual", "Rua", "Numero", "Complemento", "Bairro", "CEP", "Cidade", "Estado"};
+    private String[] colunas = {"Fornecedor", "CNPJ", "InscriçãoEstadual", "Rua", "Numero", "Complemento", "Bairro", "CEP", "Cidade", "Estado"};
 
     @Override
     public String getColumnName(int column) {
@@ -37,7 +37,7 @@ public class FornecedorTableModel extends AbstractTableModel {
     @Override
     public Object getValueAt(int linha, int coluna) {
         switch (coluna) {
-            
+
             case 0:
                 return dados.get(linha).getNomeFornecedor();
             case 1:
@@ -66,7 +66,6 @@ public class FornecedorTableModel extends AbstractTableModel {
     public void setValueAt(Object valor, int linha, int coluna) {
         switch (coluna) {
 
-          
             case 0:
                 dados.get(linha).setNomeFornecedor((String) valor);
                 break;
@@ -103,7 +102,6 @@ public class FornecedorTableModel extends AbstractTableModel {
 
     public void addLinha(Fornecedor f) {
         this.dados.add(f);
-        System.out.println(dados.size());
         this.fireTableDataChanged();
     }
 
@@ -118,12 +116,11 @@ public class FornecedorTableModel extends AbstractTableModel {
 
     private void lerDados() {
         FornecedorDAO dao = new FornecedorDAO();
-     
+
         for (Fornecedor f : dao.read()) {
             this.addLinha(f);
         }
-        
-        
+        this.fireTableDataChanged();
     }
 
     public void recarregaTabela() {
