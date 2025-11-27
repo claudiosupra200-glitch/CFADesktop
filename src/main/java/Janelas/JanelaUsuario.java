@@ -193,7 +193,7 @@ public class JanelaUsuario extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(rootPane, "Erro: verifique os dados digitados.");
             
         }
-    }
+    
     }//GEN-LAST:event_jBCadastrarActionPerformed
 
     /**
