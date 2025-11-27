@@ -100,6 +100,12 @@ public class JanelaMedicamento extends javax.swing.JFrame {
             }
         });
 
+        jTDataCompraMed.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTDataCompraMedActionPerformed(evt);
+            }
+        });
+
         jBSalvarMed.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jBSalvarMed.setText("Salvar");
         jBSalvarMed.addActionListener(new java.awt.event.ActionListener() {
@@ -211,6 +217,10 @@ public class JanelaMedicamento extends javax.swing.JFrame {
     private void jCFornecedorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jCFornecedorActionPerformed
 
     }//GEN-LAST:event_jCFornecedorActionPerformed
+
+    private void jTDataCompraMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTDataCompraMedActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTDataCompraMedActionPerformed
 
     /**
      * @param args the command line arguments

@@ -336,6 +336,11 @@ public class PaginaInicial extends javax.swing.JFrame {
         });
 
         jBDeletarDro.setText("Deletar Drogaria");
+        jBDeletarDro.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBDeletarDroActionPerformed(evt);
+            }
+        });
 
         jBAtualizarDro.setText("Atualizar Informações");
         jBAtualizarDro.addActionListener(new java.awt.event.ActionListener() {
@@ -616,7 +621,14 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jTPesquisarComActionPerformed
 
     private void jBAtualizarDroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAtualizarDroActionPerformed
-        // TODO add your handling code here:
+        int linhaSelecionada = jTDrogaria.getSelectedRow();
+        if (linhaSelecionada != -1){
+            Drogaria drogariaSelecionada = modeloD.pegaDadosLinha(linhaSelecionada);
+            JanelaAtualizaDrogaria jd = new JanelaAtualizaDrogaria(modeloD, drogariaSelecionada);
+            jd.setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecione uma drogaria!");
+        }
     }//GEN-LAST:event_jBAtualizarDroActionPerformed
 
     private void jTPesquisarDroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTPesquisarDroActionPerformed
@@ -630,7 +642,7 @@ public class PaginaInicial extends javax.swing.JFrame {
             JanelaAtualizaFornecedor jf = new JanelaAtualizaFornecedor(modeloF, fornecedorSelecionado);
             jf.setVisible(true);
         } else {
-            JOptionPane.showMessageDialog(this, "Selecione um fornecedor!");
+            JOptionPane.showMessageDialog(this, "Selecione uma drogaria!");
         }
 
     }//GEN-LAST:event_jBAtualizarForActionPerformed
@@ -685,6 +697,8 @@ public class PaginaInicial extends javax.swing.JFrame {
             MedicamentoDAO dao = new MedicamentoDAO();
             dao.delete(m);
             modeloM.recarregaTabela();
+        }else{
+            JOptionPane.showMessageDialog(this, "Selecione um medicamento!");
         }
     }//GEN-LAST:event_jBDeletarMedActionPerformed
 
@@ -694,6 +708,8 @@ public class PaginaInicial extends javax.swing.JFrame {
             FornecedorDAO dao = new FornecedorDAO();
             dao.delete(f);
             modeloF.recarregaTabela();
+        }else {
+            JOptionPane.showMessageDialog(this, "Selecione um fornecedor!");
         }
     }//GEN-LAST:event_jBDeletarForActionPerformed
 
@@ -712,6 +728,18 @@ public class PaginaInicial extends javax.swing.JFrame {
         jd.setVisible(true);
         
     }//GEN-LAST:event_jBCadastrarDroActionPerformed
+
+    private void jBDeletarDroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBDeletarDroActionPerformed
+        if (jTDrogaria.getSelectedRow() != -1) {
+            Drogaria d = modeloD.pegaDadosLinha(jTDrogaria.getSelectedRow());
+            DrogariaDAO dao = new DrogariaDAO();
+            dao.delete(d);
+            modeloD.recarregaTabela();
+            
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecione uma drogaria!");
+        }
+    }//GEN-LAST:event_jBDeletarDroActionPerformed
 
     /**
      * @param args the command line arguments

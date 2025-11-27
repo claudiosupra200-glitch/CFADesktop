@@ -263,7 +263,6 @@ public class JanelaAtualizaFornecedor extends javax.swing.JFrame {
     private void jBSalvarForActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBSalvarForActionPerformed
         FornecedorDAO dao = new FornecedorDAO();
 
-        
         f.setNomeFornecedor(jTNomeFor.getText());
         f.setCnpj(jTCnpjFor.getText());
         f.setInscricaoEstadual(Integer.parseInt(jTInscricaoEstadualFor.getText()));

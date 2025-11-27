@@ -17,7 +17,7 @@ import javax.swing.table.AbstractTableModel;
 public class MedicamentoTableModel extends AbstractTableModel {
 
     public List<Medicamento> dados = new ArrayList<>();
-    private String[] colunas = {"Descrição", "DataUltimaCompra", "Estoque", "ValorCusto", "ValorVenda"};
+    private String[] colunas = {"Descrição", "DataCompra", "Estoque", "ValorCusto", "ValorVenda"};
 
     @Override
     public String getColumnName(int column) {

@@ -95,9 +95,10 @@ public class DrogariaDAO {
             stmt.setString(7, d.getCep());
             stmt.setString(8, d.getCidade());
             stmt.setString(9, d.getEstado());
+            stmt.setInt(10, d.getIdDrogaria());
 
             stmt.execute();
-            JOptionPane.showMessageDialog(null, "Medicamento atualizado com sucesso!");
+            JOptionPane.showMessageDialog(null, "Drogaria atualizada com sucesso!");
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Falha ao atualizar: " + e);
@@ -115,7 +116,7 @@ public class DrogariaDAO {
             stmt.setInt(1, d.getIdDrogaria());
 
             stmt.execute();
-            JOptionPane.showMessageDialog(null, "Medicamento removido com sucesso!");
+            JOptionPane.showMessageDialog(null, "Drogaria removida com sucesso!");
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Falha ao remover: " + e);
