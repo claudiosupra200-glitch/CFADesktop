@@ -27,7 +27,7 @@ public class CompraDAO {
         List<Compra> compras = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * tbl_compras");
+            stmt = con.prepareStatement("SELECT * FROM tbl_compras");
             rs = stmt.executeQuery();
 
             while (rs.next()) {
@@ -38,7 +38,7 @@ public class CompraDAO {
                 c.setDataEntrega(rs.getString("dataEntrega"));
                 c.setTotalNota(rs.getString("totalNota"));
                 c.setFormaPagamento(rs.getString("formaPagamento"));
-                
+                compras.add(c);
             }
 
         } catch (SQLException e) {
@@ -83,6 +83,7 @@ public class CompraDAO {
             stmt.setString(3, c.getDataEntrega());
             stmt.setString(4, c.getTotalNota());
             stmt.setString(5, c.getFormaPagamento());
+            stmt.setInt(6, c.getIdCompra());
            
             stmt.execute();
             JOptionPane.showMessageDialog(null, "Compra atualizada com sucesso!");

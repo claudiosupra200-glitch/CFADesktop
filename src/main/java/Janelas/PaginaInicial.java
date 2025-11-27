@@ -8,12 +8,15 @@ import BD.Conexao;
 import DAO.FornecedorDAO;
 import DAO.MedicamentoDAO;
 import DAO.DrogariaDAO;
+import DAO.CompraDAO;
 import Model.DrogariaTableModel;
 import Model.FornecedorTableModel;
 import Model.MedicamentoTableModel;
+import Model.CompraTableModel;
 import Objeto.Fornecedor;
 import Objeto.Medicamento;
 import Objeto.Drogaria;
+import Objeto.Compra;
 import javax.swing.JOptionPane;
 /**
  *
@@ -24,6 +27,7 @@ public class PaginaInicial extends javax.swing.JFrame {
     MedicamentoTableModel modeloM = new MedicamentoTableModel();
     FornecedorTableModel modeloF = new FornecedorTableModel();
     DrogariaTableModel modeloD = new DrogariaTableModel();
+    CompraTableModel modeloC = new CompraTableModel();
     
 
     /**
@@ -38,6 +42,8 @@ public class PaginaInicial extends javax.swing.JFrame {
         modeloM.recarregaTabela();
         jTDrogaria.setModel(modeloD);
         modeloD.recarregaTabela();
+        jTCompras.setModel(modeloC);
+        modeloC.recarregaTabela();
         
         
 

@@ -12,6 +12,8 @@ Janelas\JanelaAbertura.class
 Model\FornecedorTableModel.class
 Janelas\JanelaMedicamento$3.class
 Janelas\JanelaFornecedor$1.class
+Janelas\JanelaCompra.class
+Janelas\JanelaCompra$1.class
 Janelas\PaginaInicial$10.class
 Janelas\PaginaInicial$14.class
 Janelas\PaginaInicial$6.class
@@ -56,5 +58,6 @@ Janelas\PaginaInicial$12.class
 Janelas\PaginaInicial$4.class
 Janelas\JanelaFornecedor$2.class
 DAO\DrogariaDAO.class
+Model\CompraTableModel.class
 Janelas\JanelaAbertura$3.class
 Janelas\PaginaInicial$19.class
