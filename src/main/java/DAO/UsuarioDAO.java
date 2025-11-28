@@ -31,10 +31,10 @@ public class UsuarioDAO {
 
             while (rs.next()) {
                 Usuario u = new Usuario();
-                u.setId(rs.getInt("id"));
-                u.setNome(rs.getString("nome"));
-                u.setLogin(rs.getString("login"));
-                u.setSenha(rs.getString("senha"));
+                u.setId(rs.getInt("id_usuario"));
+                u.setNome(rs.getString("nomeUsuario"));
+                u.setLogin(rs.getString("loginUsuario"));
+                u.setSenha(rs.getString("senhaUsuario"));
                 u.setTipo(rs.getString("tipo"));
                 usuarios.add(u);
             }
@@ -52,7 +52,7 @@ public class UsuarioDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("INSERT INTO tbl_usuarios(nome, login, senha, tipo) VALUES (?,?,?,?)");
+            stmt = con.prepareStatement("INSERT INTO tbl_usuario(nomeUsuario, loginUsuario, senhaUsuario, tipo) VALUES (?,?,?,?)");
             stmt.setString(1, u.getNome());
             stmt.setString(2, u.getLogin());
             stmt.setString(3, u.getSenhaHash());
@@ -74,7 +74,7 @@ public class UsuarioDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("UPDATE tbl_usuarios SET nome = ?, login = ?, senha = ?, tipo = ? WHERE id = ?");
+            stmt = con.prepareStatement("UPDATE tbl_usuario SET nomeUsuario = ?, loginUsuario = ?, senhaUsuario = ?, tipo = ? WHERE id_usuario = ?");
             stmt.setString(1, u.getNome());
             stmt.setString(2, u.getLogin());
             stmt.setString(3, u.getSenha());
@@ -97,7 +97,7 @@ public class UsuarioDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("DELETE FROM tbl_usuarios WHERE id = ?");
+            stmt = con.prepareStatement("DELETE FROM tbl_usuario WHERE id_usuario = ?");
             stmt.setInt(1, u.getId());
 
             stmt.execute();
@@ -117,15 +117,15 @@ public class UsuarioDAO {
         Usuario u = new Usuario();
         
         try {
-            stmt = con.prepareStatement("SELECT * FROM tbl_usuarios WHERE login = ?");
+            stmt = con.prepareStatement("SELECT * FROM tbl_usuario WHERE loginUsuario = ?");
             stmt.setString(1, login);
             rs = stmt.executeQuery();
 
             while (rs.next()) {
-                u.setId(rs.getInt("id"));
-                u.setNome(rs.getString("nome"));
-                u.setLogin(rs.getString("login"));
-                u.setSenha(rs.getString("senha"));
+                u.setId(rs.getInt("id_usuario"));
+                u.setNome(rs.getString("nomeUsuario"));
+                u.setLogin(rs.getString("loginUsuario"));
+                u.setSenha(rs.getString("senhaUsuario"));
                 u.setTipo(rs.getString("tipo"));
             }
             return u;

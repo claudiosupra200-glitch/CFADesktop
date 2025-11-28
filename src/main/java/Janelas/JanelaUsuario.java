@@ -9,6 +9,9 @@ import Model.UsuarioTableModel;
 import Objeto.Usuario;
 import javax.swing.JOptionPane;
 
+
+
+
 /**
  *
  * @author gustavo.rpetrovich
@@ -95,12 +98,22 @@ public class JanelaUsuario extends javax.swing.JFrame {
 
         jBAlterar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jBAlterar.setText("ALTERAR");
+        jBAlterar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBAlterarActionPerformed(evt);
+            }
+        });
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel4.setText("LOGIN:");
 
         jBExcluir.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jBExcluir.setText("EXCLUIR");
+        jBExcluir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBExcluirActionPerformed(evt);
+            }
+        });
 
         jCTipo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jCTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
@@ -196,6 +209,30 @@ public class JanelaUsuario extends javax.swing.JFrame {
     
     }//GEN-LAST:event_jBCadastrarActionPerformed
 
+    private void jBExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBExcluirActionPerformed
+        if (jTUsuario.getSelectedRow() != -1){
+            Usuario u = modelo.pegaDadosLinha(jTUsuario.getSelectedRow());
+            UsuarioDAO dao = new UsuarioDAO();
+            dao.delete(u);
+            modelo.recarregaTabela();
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecione um Usuário!");
+        }
+    }//GEN-LAST:event_jBExcluirActionPerformed
+
+    private void jBAlterarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAlterarActionPerformed
+        int linhaSelecionada = jTUsuario.getSelectedRow();
+        if (linhaSelecionada != -1) {
+            Usuario u = modelo.pegaDadosLinha(jTUsuario.getSelectedRow());
+            UsuarioDAO dao = new UsuarioDAO();
+            dao.update(u);
+            modelo.recarregaTabela();
+            
+        } else{
+            JOptionPane.showMessageDialog(this, "Selecione um usuário");
+        }
+    }//GEN-LAST:event_jBAlterarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -213,13 +250,13 @@ public class JanelaUsuario extends javax.swing.JFrame {
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(janelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(JanelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(janelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(JanelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(janelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(JanelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(janelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(JanelaUsuario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
 
