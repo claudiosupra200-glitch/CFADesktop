@@ -433,6 +433,11 @@ public class PaginaInicial extends javax.swing.JFrame {
         jBCadastrarCom.setText("Cadastrar Compra");
 
         jBDeletarCom.setText("Cancelar Compra");
+        jBDeletarCom.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBDeletarComActionPerformed(evt);
+            }
+        });
 
         jBAtualizarCom.setText("Atualizar Informações");
         jBAtualizarCom.addActionListener(new java.awt.event.ActionListener() {
@@ -746,6 +751,10 @@ public class PaginaInicial extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Selecione uma drogaria!");
         }
     }//GEN-LAST:event_jBDeletarDroActionPerformed
+
+    private void jBDeletarComActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBDeletarComActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jBDeletarComActionPerformed
 
     /**
      * @param args the command line arguments

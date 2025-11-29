@@ -15,6 +15,7 @@ Janelas\JanelaFornecedor$1.class
 Janelas\JanelaCompra.class
 Janelas\JanelaCompra$1.class
 Janelas\PaginaInicial$10.class
+Janelas\PaginaInicial$20.class
 Janelas\PaginaInicial$14.class
 Janelas\PaginaInicial$6.class
 Janelas\JanelaAtualizaMedicamento.class
@@ -32,6 +33,7 @@ BD\Conexao.class
 Janelas\JanelaMedicamento$1.class
 Janelas\JanelaAtualizaDrogaria$3.class
 Janelas\JanelaFornecedor.class
+Janelas\JanelaCompra$2.class
 Janelas\JanelaMedicamento$4.class
 Objeto\Compra.class
 Janelas\PaginaInicial$2.class
