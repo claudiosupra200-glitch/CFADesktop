@@ -223,7 +223,11 @@ public class JanelaUsuario extends javax.swing.JFrame {
     private void jBAlterarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAlterarActionPerformed
         int linhaSelecionada = jTUsuario.getSelectedRow();
         if (linhaSelecionada != -1) {
-            Usuario u = modelo.pegaDadosLinha(jTUsuario.getSelectedRow());
+            Usuario u = modelo.pegaDadosLinha(linhaSelecionada);
+            u.setNome(jTNome.getText());
+            u.setLogin(jTLogin.getText());
+            u.setSenha(String.valueOf(jPSenha.getPassword()));
+            u.setTipo(jCTipo.getSelectedItem().toString());
             UsuarioDAO dao = new UsuarioDAO();
             dao.update(u);
             modelo.recarregaTabela();
