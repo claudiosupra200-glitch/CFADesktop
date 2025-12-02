@@ -3,68 +3,66 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package DAO;
+
 import BD.Conexao;
-import java.sql.Connection;
-import Objeto.ItensCompras; 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import Objeto.ItensCompra;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 
-
-/**
- *
- * @author arthur.mpenteado
- */
 public class ItensComprasDAO {
-        
-    
-    public List<ItensComprasDAO> read() {
+
+    // ------------------- READ -----------------------
+    public List<ItensCompra> read() {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
         ResultSet rs = null;
-        List<ItensComprasDAO> compras = new ArrayList<>();
+        List<ItensCompra> itens = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * FROM tbl_compras");
+            stmt = con.prepareStatement("SELECT * FROM tbl_itensCompras");
             rs = stmt.executeQuery();
 
             while (rs.next()) {
-                ItensCompras ic = new ItensCompras();
-                ic.setIdItemCompra(rs.getInt("iditemCompra"));
-                ic.setIdCompra(rs.getInt("idcompra"));
-                ic.setIdMedicamento(rs.getInt("idmedicamento"));
-                ic.setQuantidade(rs.getInt("quantidadeitem"));
-                ic.setValorUnitario(rs.getDouble("valor unitario"));
-                ic.setValoTotal(rs.getDouble("valor total"));
-                ItensCompras.add(ic);
+                ItensCompra ic = new ItensCompra();
+                ic.setIdItemCompra(rs.getInt("idItensCompra"));
+                ic.setIdCompra(rs.getInt("idCompra"));
+                ic.setIdMedicamento(rs.getInt("idMedicamento"));
+                ic.setQuantidade(rs.getInt("quantidade"));
+                ic.setValorUnitario(rs.getDouble("valorUnitario"));
+                ic.setValorTotal(rs.getDouble("valorTotal"));
+                itens.add(ic);
             }
 
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Falha ao obter dados" + e);
+            JOptionPane.showMessageDialog(null, "Falha ao obter dados: " + e);
         } finally {
             Conexao.closeConnection(con, stmt, rs);
         }
 
-        return ItensCompras;
+        return itens;
     }
 
-    public void create(ItensComprasDAO c) {
+    // ------------------- CREATE -----------------------
+    public void create(ItensCompra ic) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("INSERT INTO tbl_compras (numeroNotaFiscal, dataCompra, dataEntrega, totalNota, formaPagamento, VALUES (?,?,?,?,?)");
-            stmt.setInt(1, c.getNumeroNotaFiscal());
-            stmt.setString(2, c.getDataCompra());
-            stmt.setString(3, c.getDataEntrega());
-            stmt.setString(4, c.getTotalNota());
-            stmt.setString(5, c.getFormaPagamento());
-           
+            stmt = con.prepareStatement(
+                "INSERT INTO tbl_itensCompras (quantidade, valorUnitario, valorTotal, idCompra, idMedicamento) " +
+                "VALUES (?,?,?,?,?)"
+            );
+
+            stmt.setInt(1, ic.getQuantidade());
+            stmt.setDouble(2, ic.getValorUnitario());
+            stmt.setDouble(3, ic.getValorTotal());
+            stmt.setInt(4, ic.getIdCompra());
+            stmt.setInt(5, ic.getIdMedicamento());
+
             stmt.execute();
-            JOptionPane.showMessageDialog(null, "Compra cadastrada com sucesso!");
+            JOptionPane.showMessageDialog(null, "Item de compra cadastrado com sucesso!");
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Falha ao cadastrar: " + e);
@@ -73,21 +71,26 @@ public class ItensComprasDAO {
         }
     }
 
-    public void updtae(Compra c) {
+    // ------------------- UPDATE -----------------------
+    public void update(ItensCompra ic) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("UPDATE tbl_compras SET numeroNotaFisca = ?, dataCompra = ?, totalNota = ?, formaPagamento = ?, WHERE idCompra = ?)");
-            stmt.setInt(1, c.getNumeroNotaFiscal());
-            stmt.setString(2, c.getDataCompra());
-            stmt.setString(3, c.getDataEntrega());
-            stmt.setString(4, c.getTotalNota());
-            stmt.setString(5, c.getFormaPagamento());
-            stmt.setInt(6, c.getIdCompra());
-           
+            stmt = con.prepareStatement(
+                "UPDATE tbl_itensCompras SET quantidade = ?, valorUnitario = ?, valorTotal = ?, " +
+                "idCompra = ?, idMedicamento = ? WHERE idItensCompra = ?"
+            );
+
+            stmt.setInt(1, ic.getQuantidade());
+            stmt.setDouble(2, ic.getValorUnitario());
+            stmt.setDouble(3, ic.getValorTotal());
+            stmt.setInt(4, ic.getIdCompra());
+            stmt.setInt(5, ic.getIdMedicamento());
+            stmt.setInt(6, ic.getIdItemCompra());
+
             stmt.execute();
-            JOptionPane.showMessageDialog(null, "Compra atualizada com sucesso!");
+            JOptionPane.showMessageDialog(null, "Item atualizado com sucesso!");
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Falha ao atualizar: " + e);
@@ -96,16 +99,17 @@ public class ItensComprasDAO {
         }
     }
 
-    public void delete(Compra c) {
+    // ------------------- DELETE -----------------------
+    public void delete(ItensCompra ic) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("DELETE FROM tbl_compras where idCompra = ?");
-            stmt.setInt(1, c.getIdCompra());
+            stmt = con.prepareStatement("DELETE FROM tbl_itensCompras WHERE idItensCompra = ?");
+            stmt.setInt(1, ic.getIdItemCompra());
 
             stmt.execute();
-            JOptionPane.showMessageDialog(null, "Compra removida com sucesso!");
+            JOptionPane.showMessageDialog(null, "Item removido com sucesso!");
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Falha ao remover: " + e);
@@ -113,10 +117,4 @@ public class ItensComprasDAO {
             Conexao.closeConnection(con, stmt);
         }
     }
-
-    private void setIdItemCompra(int aInt) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-
 }

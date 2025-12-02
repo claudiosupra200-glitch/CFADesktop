@@ -8,14 +8,14 @@ package Objeto;
  *
  * @author claudio.ncjunior
  */
-public class ItensCompras {
+public class ItensCompra {
     
     private int idItemCompra;
     private int idCompra;
     private int idMedicamento;
     private int quantidade;
     private Double valorUnitario;
-    private Double valoTotal;
+    private Double valorTotal;
 
     /**
      * @return the idItemCompra
@@ -90,15 +90,15 @@ public class ItensCompras {
     /**
      * @return the valoTotal
      */
-    public Double getValoTotal() {
-        return valoTotal;
+    public Double getValorTotal() {
+        return valorTotal;
     }
 
     /**
      * @param valoTotal the valoTotal to set
      */
-    public void setValoTotal(Double valoTotal) {
-        this.valoTotal = valoTotal;
+    public void setValorTotal(Double valoTotal) {
+        this.valorTotal = valoTotal;
     }
     
 }
