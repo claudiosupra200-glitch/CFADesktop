@@ -24,6 +24,7 @@ Janelas\JanelaAbertura$1.class
 Janelas\JanelaFornecedor$3.class
 Janelas\JanelaMedicamento.class
 Janelas\PaginaInicial$8.class
+Objeto\ItensCompra.class
 Janelas\JanelaDrogaria$2.class
 Janelas\PaginaInicial$11.class
 Janelas\PaginaInicial$17.class
@@ -37,6 +38,7 @@ Janelas\JanelaCompra$2.class
 Janelas\JanelaMedicamento$4.class
 Objeto\Compra.class
 Janelas\PaginaInicial$2.class
+DAO\ItensComprasDAO.class
 DAO\MedicamentoDAO.class
 Janelas\PaginaInicial.class
 Janelas\JanelaAtualizaMedicamento$2.class
@@ -54,7 +56,6 @@ Janelas\JanelaDrogaria$4.class
 Janelas\JanelaAtualizaDrogaria$2.class
 Janelas\JanelaAtualizaMedicamento$3.class
 Janelas\JanelaMedicamento$5.class
-Objeto\ItensCompras.class
 Janelas\PaginaInicial$16.class
 Janelas\PaginaInicial$12.class
 Janelas\PaginaInicial$4.class

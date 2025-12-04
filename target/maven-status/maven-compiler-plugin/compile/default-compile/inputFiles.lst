@@ -10,10 +10,11 @@ C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Mo
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaCompra.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Model\CompraTableModel.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaFornecedor.java
-C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Objeto\ItensCompras.java
+C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Objeto\ItensCompra.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Objeto\Fornecedor.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\BD\Conexao.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\PaginaInicial.java
+C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\DAO\ItensComprasDAO.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Objeto\Drogaria.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaDrogaria.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\DAO\DrogariaDAO.java

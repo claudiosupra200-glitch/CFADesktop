@@ -18,67 +18,76 @@ import javax.swing.table.DefaultTableModel;
  * @author claudio.ncjunior
  */
 public class JanelaCompra extends javax.swing.JFrame {
-
+    
     FornecedorTableModel modelF = new FornecedorTableModel();
     MedicamentoTableModel modelM = new MedicamentoTableModel();
 
-    private void carregaFornecedores() {
-        
-        jCFornecedor.addActionListener(e -> {
-            JOptionPane.showMessageDialog(this, "Listener acionado");
-    atualizaTabelaFornecedor();
-});
-
-        modelF.recarregaTabela();
-        jCFornecedor.removeAllItems();
-
-        for (Fornecedor f : modelF.dados) {
-            jCFornecedor.addItem(f.getNomeFornecedor());
-        }
-    }
-
-    private void atualizaTabelaFornecedor() {
-        
-        
-        int index = jCFornecedor.getSelectedIndex();
-        if (index < 0) {
-            return;
-        }
-
-        Fornecedor fornecedorSelecionado = modelF.dados.get(index);
-
-        List<Medicamento> medicamentos = modelM.dados.stream().filter(m -> m.getFornecedor() == fornecedorSelecionado.getIdFornecedor()).collect(Collectors.toList());
-        
-        DefaultTableModel tableModel = new DefaultTableModel(
-                new String[]{"Nome", "Estoque", "Valor"}, 0
-        );
-        for (Medicamento m : medicamentos){
-            tableModel.addRow(new Object[]{
-                m.getDescricao(),
-                m.getQuantidadeEstoque(),
-                m.getValorCusto()
-            });
-        }
-        jTCompra.setModel(tableModel);
-    }
-
-    /**
-     * Creates new form JanelaCompra
-     */
-    public JanelaCompra() {
+     public JanelaCompra() {
         initComponents();
-        carregaFornecedores();
-        jCFornecedor.addActionListener(e -> atualizaTabelaFornecedor());
+       this.setLocationRelativeTo(null);
+       
+       carregarFornecedores();
+       modelM.recarregaTabela();
+       
+       jCFornecedor.addActionListener(e -> atualizarTabelaMedicamentos());
+    }
+     
+     public JanelaCompra(FornecedorTableModel modelF){
+         initComponents();
+         this.modelF = modelF;
+         this.setLocationRelativeTo(null);
+         this.setVisible(true);
+         carregarFornecedores();
+     }
+     
+     private void carregarFornecedores(){
+         modelF.recarregaTabela();
+         jCFornecedor.removeAllItems();
+         
+         for (Fornecedor f : modelF.dados){
+             jCFornecedor.addItem(f.getNomeFornecedor());
+         }
+     }
 
+     private void atualizarTabelaMedicamentos() {
+    
+    String nomeSelecionado = (String) jCFornecedor.getSelectedItem();
+    if (nomeSelecionado == null) return;
+
+    Fornecedor fornecedorSelecionado = null;
+
+    for (Fornecedor f : modelF.dados) {
+        if (f.getNomeFornecedor().equals(nomeSelecionado)) {
+            fornecedorSelecionado = f;
+            break;
+        }
     }
 
-    public JanelaCompra(FornecedorTableModel modelF) {
-        initComponents();
-        this.modelF = modelF;
-        this.setLocationRelativeTo(null);
-        this.setVisible(true);
+    if (fornecedorSelecionado == null) return;
+    
+    final int idFornecedorSel = fornecedorSelecionado.getIdFornecedor();
 
+    List<Medicamento> medicamentos = modelM.dados
+        .stream()
+        .filter(m -> m.getFornecedor() == idFornecedorSel)
+        .collect(Collectors.toList());
+
+    DefaultTableModel tableModel = new DefaultTableModel(
+            new String[]{"Nome", "Estoque", "Valor"}, 0
+    );
+
+    for (Medicamento m : medicamentos) {
+        tableModel.addRow(new Object[]{
+            m.getDescricao(),
+            m.getQuantidadeEstoque(),
+            m.getValorCusto()
+        });
     }
+
+    jTCompra.setModel(tableModel);
+}
+
+     
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -165,7 +174,7 @@ public class JanelaCompra extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addGap(221, 221, 221)
                         .addComponent(jLabel4)))
-                .addContainerGap(136, Short.MAX_VALUE))
+                .addContainerGap(97, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
