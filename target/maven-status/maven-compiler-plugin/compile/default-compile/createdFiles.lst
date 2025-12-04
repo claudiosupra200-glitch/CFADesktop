@@ -14,6 +14,7 @@ Janelas\JanelaMedicamento$3.class
 Janelas\JanelaFornecedor$1.class
 Janelas\JanelaCompra.class
 Janelas\JanelaCompra$1.class
+Objeto\Usuario.class
 Janelas\PaginaInicial$10.class
 Janelas\PaginaInicial$20.class
 Janelas\PaginaInicial$14.class
@@ -25,6 +26,7 @@ Janelas\JanelaFornecedor$3.class
 Janelas\JanelaMedicamento.class
 Janelas\PaginaInicial$8.class
 Objeto\ItensCompra.class
+Janelas\JanelaAtualizaFornecedor$3.class
 Janelas\JanelaDrogaria$2.class
 Janelas\PaginaInicial$11.class
 Janelas\PaginaInicial$17.class
@@ -49,7 +51,9 @@ Objeto\Medicamento.class
 Janelas\JanelaAbertura$2.class
 Janelas\PaginaInicial$9.class
 DAO\FornecedorDAO.class
+Janelas\JanelaAtualizaFornecedor.class
 Janelas\PaginaInicial$18.class
+Janelas\JanelaAtualizaFornecedor$2.class
 Janelas\PaginaInicial$1.class
 Janelas\PaginaInicial$15.class
 Janelas\JanelaDrogaria$4.class
@@ -57,10 +61,14 @@ Janelas\JanelaAtualizaDrogaria$2.class
 Janelas\JanelaAtualizaMedicamento$3.class
 Janelas\JanelaMedicamento$5.class
 Janelas\PaginaInicial$16.class
+Janelas\JanelaAtualizaDrogaria.class
 Janelas\PaginaInicial$12.class
 Janelas\PaginaInicial$4.class
+Janelas\JanelaAtualizaFornecedor$4.class
 Janelas\JanelaFornecedor$2.class
+Janelas\JanelaAtualizaDrogaria$1.class
 DAO\DrogariaDAO.class
+Janelas\JanelaAtualizaFornecedor$1.class
 Model\CompraTableModel.class
 Janelas\JanelaAbertura$3.class
 Janelas\PaginaInicial$19.class
