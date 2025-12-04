@@ -178,4 +178,8 @@ public class Fornecedor {
         this.cep = cep;
     }
    
+    @Override
+public String toString() {
+    return nomefornecedor;
+}
 }
