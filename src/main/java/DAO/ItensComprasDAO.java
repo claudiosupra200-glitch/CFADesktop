@@ -13,7 +13,7 @@ import javax.swing.JOptionPane;
 
 public class ItensComprasDAO {
 
-    // ------------------- READ -----------------------
+
     public List<ItensCompra> read() {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
@@ -44,7 +44,7 @@ public class ItensComprasDAO {
         return itens;
     }
 
-    // ------------------- CREATE -----------------------
+   
     public void create(ItensCompra ic) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
@@ -71,7 +71,7 @@ public class ItensComprasDAO {
         }
     }
 
-    // ------------------- UPDATE -----------------------
+    
     public void update(ItensCompra ic) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
@@ -99,7 +99,7 @@ public class ItensComprasDAO {
         }
     }
 
-    // ------------------- DELETE -----------------------
+    
     public void delete(ItensCompra ic) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
