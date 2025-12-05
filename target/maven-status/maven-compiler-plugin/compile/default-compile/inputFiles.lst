@@ -1,10 +1,13 @@
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaAbertura.java
+C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\DAO\ItensVendasDAO.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaAtualizaDrogaria.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaAtualizaFornecedor.java
+C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaItensVenda.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaMedicamento.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\DAO\CompraDAO.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Model\FornecedorTableModel.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaCompra.java
+C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Model\ItensCompraTableModel.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Objeto\ItensCompra.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Objeto\Fornecedor.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\DAO\ItensComprasDAO.java
@@ -14,10 +17,12 @@ C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Ob
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Model\DrogariaTableModel.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaAtualizaMedicamento.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Objeto\Medicamento.java
+C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaItensCompras.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Model\CompraTableModel.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaFornecedor.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\BD\Conexao.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\PaginaInicial.java
+C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Objeto\ItensVenda.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\DAO\DrogariaDAO.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\DAO\FornecedorDAO.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Model\MedicamentoTableModel.java

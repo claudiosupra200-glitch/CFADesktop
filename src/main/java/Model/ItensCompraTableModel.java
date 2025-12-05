@@ -4,8 +4,11 @@
  */
 package Model;
 
+import DAO.CompraDAO;
 import DAO.ItensComprasDAO;
+import Objeto.Compra;
 import Objeto.ItensCompra;
+import Objeto.Medicamento;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
@@ -17,9 +20,10 @@ import javax.swing.table.AbstractTableModel;
  */
 public class ItensCompraTableModel extends AbstractTableModel  {
     
+    Medicamento m = new Medicamento();
 
     private final List<ItensCompra> dados = new ArrayList<>();
-    private String[] colunas = {"Nota Fiscal", "Data Compra", "Data Entrega", "Total Nota", "Forma Pagamento"};
+    private String[] colunas = {"Descrição", "Quantidade", "ValorTotal"};
 
     @Override
     public String getColumnName(int column) {
@@ -41,15 +45,11 @@ public class ItensCompraTableModel extends AbstractTableModel  {
         switch (coluna) {
 
             case 0:
-                return dados.get(linha).getNumeroNotaFiscal();
+                return dados.get(linha).getMedicamento().getDescricao();
             case 1:
-                return dados.get(linha).getDataCompra();
+                return dados.get(linha).getQuantidade();
             case 2:
-                return dados.get(linha).getDataEntrega();
-            case 3:
-                return dados.get(linha).getTotalNota();
-            case 4:
-                return dados.get(linha).getFormaPagamento();
+                return dados.get(linha).getValorTotal();
 
         }
         return null;
@@ -59,26 +59,21 @@ public class ItensCompraTableModel extends AbstractTableModel  {
     public void setValueAt(Object valor, int linha, int coluna) {
         switch (coluna) {
             case 1:
-                dados.get(linha).setNumeroNotaFiscal(Integer.parseInt((String) valor));
+                dados.get(linha).setIdMedicamento(Integer.parseInt((String) valor));
                 break;
             case 2:
-                dados.get(linha).setDataCompra((String) valor);
+                dados.get(linha).setQuantidade(Integer.parseInt((String) valor));
                 break;
             case 3:
-                dados.get(linha).setDataEntrega((String) valor);
+                dados.get(linha).setValorTotal(Double.parseDouble((String) valor));
                 break;
-            case 4:
-                dados.get(linha).setTotalNota((String) valor);
-                break;
-            case 5:
-                dados.get(linha).setFormaPagamento((String) valor);
-                break;
+            
         }
         this.fireTableRowsUpdated(linha, linha);
     }
 
-    public void addLinha(Compra c) {
-        this.dados.add(c);
+    public void addLinha(ItensCompra item) {
+        this.dados.add(item);
         this.fireTableDataChanged();
     }
 
@@ -87,15 +82,15 @@ public class ItensCompraTableModel extends AbstractTableModel  {
         this.fireTableRowsDeleted(linha, linha);
     }
 
-    public Compra pegaDadosLinha(int linha) {
+    public ItensCompra pegaDadosLinha(int linha) {
         return dados.get(linha);
     }
 
     private void lerDados() {
-        CompraDAO dao = new CompraDAO();
+        ItensComprasDAO dao = new ItensComprasDAO();
 
-        for (Compra c : dao.read()) {
-            this.addLinha(c);
+        for (ItensCompra item : dao.read()) {
+            this.addLinha(item);
 
         }
         this.fireTableDataChanged();
@@ -107,4 +102,4 @@ public class ItensCompraTableModel extends AbstractTableModel  {
         this.fireTableDataChanged();
     }
 }
-}
+

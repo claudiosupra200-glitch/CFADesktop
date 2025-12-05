@@ -4,6 +4,8 @@
  */
 package Objeto;
 
+import Objeto.Medicamento;
+
 /**
  *
  * @author claudio.ncjunior
@@ -16,6 +18,8 @@ public class ItensCompra {
     private int quantidade;
     private Double valorUnitario;
     private Double valorTotal;
+    
+    private Medicamento medicamento;
 
     /**
      * @return the idItemCompra
@@ -99,6 +103,20 @@ public class ItensCompra {
      */
     public void setValorTotal(Double valoTotal) {
         this.valorTotal = valoTotal;
+    }
+
+    /**
+     * @return the medicamento
+     */
+    public Medicamento getMedicamento() {
+        return medicamento;
+    }
+
+    /**
+     * @param medicamento the medicamento to set
+     */
+    public void setMedicamento(Medicamento medicamento) {
+        this.medicamento = medicamento;
     }
     
 }

@@ -12,96 +12,97 @@ public class ItensVenda {
     public class ItensCompra {
     
     private int idItemVenda;
-    private int idCompra;
+    private int idVenda;
     private int idMedicamento;
     private int quantidade;
     private Double valorUnitario;
     private Double valorTotal;
 
-    /**
-     * @return the idItemCompra
-     */
-    public int getIdItemCompra() {
-        return idItemCompra;
-    }
+        /**
+         * @return the idItemVenda
+         */
+        public int getIdItemVenda() {
+            return idItemVenda;
+        }
 
-    /**
-     * @param idItemCompra the idItemCompra to set
-     */
-    public void setIdItemCompra(int idItemCompra) {
-        this.idItemCompra = idItemCompra;
-    }
+        /**
+         * @param idItemVenda the idItemVenda to set
+         */
+        public void setIdItemVenda(int idItemVenda) {
+            this.idItemVenda = idItemVenda;
+        }
 
-    /**
-     * @return the idCompra
-     */
-    public int getIdCompra() {
-        return idCompra;
-    }
+        /**
+         * @return the idVenda
+         */
+        public int getIdVenda() {
+            return idVenda;
+        }
 
-    /**
-     * @param idCompra the idCompra to set
-     */
-    public void setIdCompra(int idCompra) {
-        this.idCompra = idCompra;
-    }
+        /**
+         * @param idVenda the idVenda to set
+         */
+        public void setIdVenda(int idVenda) {
+            this.idVenda = idVenda;
+        }
 
-    /**
-     * @return the idMedicamento
-     */
-    public int getIdMedicamento() {
-        return idMedicamento;
-    }
+        /**
+         * @return the idMedicamento
+         */
+        public int getIdMedicamento() {
+            return idMedicamento;
+        }
 
-    /**
-     * @param idMedicamento the idMedicamento to set
-     */
-    public void setIdMedicamento(int idMedicamento) {
-        this.idMedicamento = idMedicamento;
-    }
+        /**
+         * @param idMedicamento the idMedicamento to set
+         */
+        public void setIdMedicamento(int idMedicamento) {
+            this.idMedicamento = idMedicamento;
+        }
 
-    /**
-     * @return the quantidade
-     */
-    public int getQuantidade() {
-        return quantidade;
-    }
+        /**
+         * @return the quantidade
+         */
+        public int getQuantidade() {
+            return quantidade;
+        }
 
-    /**
-     * @param quantidade the quantidade to set
-     */
-    public void setQuantidade(int quantidade) {
-        this.quantidade = quantidade;
-    }
+        /**
+         * @param quantidade the quantidade to set
+         */
+        public void setQuantidade(int quantidade) {
+            this.quantidade = quantidade;
+        }
 
-    /**
-     * @return the valorUnitario
-     */
-    public Double getValorUnitario() {
-        return valorUnitario;
-    }
+        /**
+         * @return the valorUnitario
+         */
+        public Double getValorUnitario() {
+            return valorUnitario;
+        }
 
-    /**
-     * @param valorUnitario the valorUnitario to set
-     */
-    public void setValorUnitario(Double valorUnitario) {
-        this.valorUnitario = valorUnitario;
-    }
+        /**
+         * @param valorUnitario the valorUnitario to set
+         */
+        public void setValorUnitario(Double valorUnitario) {
+            this.valorUnitario = valorUnitario;
+        }
 
-    /**
-     * @return the valoTotal
-     */
-    public Double getValorTotal() {
-        return valorTotal;
-    }
+        /**
+         * @return the valorTotal
+         */
+        public Double getValorTotal() {
+            return valorTotal;
+        }
 
-    /**
-     * @param valoTotal the valoTotal to set
-     */
-    public void setValorTotal(Double valoTotal) {
-        this.valorTotal = valoTotal;
-    }
-    
+        /**
+         * @param valorTotal the valorTotal to set
+         */
+        public void setValorTotal(Double valorTotal) {
+            this.valorTotal = valorTotal;
+        }
+
+   
 }
 
 }
