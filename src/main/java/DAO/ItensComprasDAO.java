@@ -21,14 +21,25 @@ public class ItensComprasDAO {
         List<ItensCompra> itens = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * FROM tbl_itensCompras");
+            stmt = con.prepareStatement("""
+                                        SELECT
+                                            ic.idItemCompra,
+                                            ic.idMedicamento,
+                                            m.descricao AS descricaoMedicamento,
+                                            ic.quantidade,
+                                            ic.valorUnitario,
+                                            ic.valorTotal
+                                        FROM tbl_itensCompras ic
+                                        INNER JOIN tbl_medicamento m
+                                            ON ic.idMedicamento = m.idMedicamento;""");
             rs = stmt.executeQuery();
 
             while (rs.next()) {
                 ItensCompra ic = new ItensCompra();
-                ic.setIdItemCompra(rs.getInt("idItensCompra"));
-                ic.setIdCompra(rs.getInt("idCompra"));
+                
+                ic.setIdItemCompra(rs.getInt("idItemCompra"));
                 ic.setIdMedicamento(rs.getInt("idMedicamento"));
+                ic.setDescricao(rs.getString("descricao"));
                 ic.setQuantidade(rs.getInt("quantidade"));
                 ic.setValorUnitario(rs.getDouble("valorUnitario"));
                 ic.setValorTotal(rs.getDouble("valorTotal"));
@@ -51,8 +62,8 @@ public class ItensComprasDAO {
 
         try {
             stmt = con.prepareStatement(
-                "INSERT INTO tbl_itensCompras (quantidade, valorUnitario, valorTotal, idCompra, idMedicamento) " +
-                "VALUES (?,?,?,?,?)"
+                    "INSERT INTO tbl_itensCompras (quantidade, valorUnitario, valorTotal, idCompra, idMedicamento) "
+                    + "VALUES (?,?,?,?,?)"
             );
 
             stmt.setInt(1, ic.getQuantidade());
@@ -78,8 +89,8 @@ public class ItensComprasDAO {
 
         try {
             stmt = con.prepareStatement(
-                "UPDATE tbl_itensCompras SET quantidade = ?, valorUnitario = ?, valorTotal = ?, " +
-                "idCompra = ?, idMedicamento = ? WHERE idItensCompra = ?"
+                    "UPDATE tbl_itensCompras SET quantidade = ?, valorUnitario = ?, valorTotal = ?, "
+                    + "idCompra = ?, idMedicamento = ? WHERE idItensCompra = ?"
             );
 
             stmt.setInt(1, ic.getQuantidade());
