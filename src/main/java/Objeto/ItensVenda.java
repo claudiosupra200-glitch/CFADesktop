@@ -4,104 +4,87 @@
  */
 package Objeto;
 
+import java.math.BigDecimal;
+import java.util.Date;
+
 /**
  *
  * @author arthur.mpenteado
  */
 public class ItensVenda {
-    public class ItensCompra {
-    
     private int idItemVenda;
-    private int idCompra;
-    private int idMedicamento;
-    private int quantidade;
-    private Double valorUnitario;
-    private Double valorTotal;
+    private Date datavenda;
+    private Date dataEntrega;
+    private BigDecimal totalNota;
+    private String formaPagamento;
 
     /**
-     * @return the idItemCompra
+     * @return the idItemVenda
      */
-    public int getIdItemCompra() {
-        return idItemCompra;
+    public int getIdItemVenda() {
+        return idItemVenda;
     }
 
     /**
-     * @param idItemCompra the idItemCompra to set
+     * @param idItemVenda the idItemVenda to set
      */
-    public void setIdItemCompra(int idItemCompra) {
-        this.idItemCompra = idItemCompra;
+    public void setIdItemVenda(int idItemVenda) {
+        this.idItemVenda = idItemVenda;
     }
 
     /**
-     * @return the idCompra
+     * @return the datavenda
      */
-    public int getIdCompra() {
-        return idCompra;
+    public Date getDatavenda() {
+        return datavenda;
     }
 
     /**
-     * @param idCompra the idCompra to set
+     * @param datavenda the datavenda to set
      */
-    public void setIdCompra(int idCompra) {
-        this.idCompra = idCompra;
+    public void setDatavenda(Date datavenda) {
+        this.datavenda = datavenda;
     }
 
     /**
-     * @return the idMedicamento
+     * @return the dataEntrega
      */
-    public int getIdMedicamento() {
-        return idMedicamento;
+    public Date getDataEntrega() {
+        return dataEntrega;
     }
 
     /**
-     * @param idMedicamento the idMedicamento to set
+     * @param dataEntrega the dataEntrega to set
      */
-    public void setIdMedicamento(int idMedicamento) {
-        this.idMedicamento = idMedicamento;
+    public void setDataEntrega(Date dataEntrega) {
+        this.dataEntrega = dataEntrega;
     }
 
     /**
-     * @return the quantidade
+     * @return the totalNota
      */
-    public int getQuantidade() {
-        return quantidade;
+    public BigDecimal getTotalNota() {
+        return totalNota;
     }
 
     /**
-     * @param quantidade the quantidade to set
+     * @param totalNota the totalNota to set
      */
-    public void setQuantidade(int quantidade) {
-        this.quantidade = quantidade;
+    public void setTotalNota(BigDecimal totalNota) {
+        this.totalNota = totalNota;
     }
 
     /**
-     * @return the valorUnitario
+     * @return the formaPagamento
      */
-    public Double getValorUnitario() {
-        return valorUnitario;
+    public String getFormaPagamento() {
+        return formaPagamento;
     }
 
     /**
-     * @param valorUnitario the valorUnitario to set
+     * @param formaPagamento the formaPagamento to set
      */
-    public void setValorUnitario(Double valorUnitario) {
-        this.valorUnitario = valorUnitario;
+    public void setFormaPagamento(String formaPagamento) {
+        this.formaPagamento = formaPagamento;
     }
-
-    /**
-     * @return the valoTotal
-     */
-    public Double getValorTotal() {
-        return valorTotal;
-    }
-
-    /**
-     * @param valoTotal the valoTotal to set
-     */
-    public void setValorTotal(Double valoTotal) {
-        this.valorTotal = valoTotal;
-    }
-    
-}
-
 }
