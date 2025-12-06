@@ -4,26 +4,20 @@
  */
 package Model;
 
-import DAO.CompraDAO;
 import DAO.ItensComprasDAO;
-import Objeto.Compra;
 import Objeto.ItensCompra;
-import Objeto.Medicamento;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
-
 
 /**
  *
  * @author arthur.mpenteado
  */
-public class ItensCompraTableModel extends AbstractTableModel  {
-    
-    Medicamento m = new Medicamento();
+public class ItensCompraTableModel extends AbstractTableModel {
 
     private final List<ItensCompra> dados = new ArrayList<>();
-    private String[] colunas = {"Descrição", "Quantidade", "ValorTotal"};
+    private String[] colunas = {"Nota Fiscal", "Data Compra", "Data Entrega", "Total Nota", "Forma Pagamento"};
 
     @Override
     public String getColumnName(int column) {
@@ -45,10 +39,18 @@ public class ItensCompraTableModel extends AbstractTableModel  {
         switch (coluna) {
 
             case 0:
-                return dados.get(linha).getMedicamento().getDescricao();
+                return dados.get(linha).getIdItemCompra();
             case 1:
-                return dados.get(linha).getQuantidade();
+                return dados.get(linha).getIdCompra();
             case 2:
+                return dados.get(linha).getIdMedicamento();
+            case 3:
+                return dados.get(linha).getDescricao();
+            case 4:
+                return dados.get(linha).getQuantidade();
+            case 5:
+                return dados.get(linha).getValorUnitario();
+            case 6:
                 return dados.get(linha).getValorTotal();
 
         }
@@ -59,21 +61,32 @@ public class ItensCompraTableModel extends AbstractTableModel  {
     public void setValueAt(Object valor, int linha, int coluna) {
         switch (coluna) {
             case 1:
-                dados.get(linha).setIdMedicamento(Integer.parseInt((String) valor));
+                dados.get(linha).setIdItemCompra(Integer.parseInt((String) valor));
                 break;
             case 2:
-                dados.get(linha).setQuantidade(Integer.parseInt((String) valor));
+                dados.get(linha).setIdCompra(Integer.parseInt((String) valor));
                 break;
             case 3:
+                dados.get(linha).setIdMedicamento(Integer.parseInt((String) valor));
+                break;
+            case 4:
+                dados.get(linha).setDescricao((String) valor);
+                break;
+            case 5:
+                dados.get(linha).setQuantidade(Integer.parseInt((String) valor));
+                break;
+            case 6:
+                dados.get(linha).setValorUnitario(Double.parseDouble((String) valor));
+                break;
+            case 7:
                 dados.get(linha).setValorTotal(Double.parseDouble((String) valor));
                 break;
-            
         }
         this.fireTableRowsUpdated(linha, linha);
     }
 
-    public void addLinha(ItensCompra item) {
-        this.dados.add(item);
+    public void addLinha(ItensCompra itc) {
+        this.dados.add(itc);
         this.fireTableDataChanged();
     }
 
@@ -89,8 +102,8 @@ public class ItensCompraTableModel extends AbstractTableModel  {
     private void lerDados() {
         ItensComprasDAO dao = new ItensComprasDAO();
 
-        for (ItensCompra item : dao.read()) {
-            this.addLinha(item);
+        for (ItensCompra itc : dao.read()) {
+            this.addLinha(itc);
 
         }
         this.fireTableDataChanged();
@@ -102,4 +115,3 @@ public class ItensCompraTableModel extends AbstractTableModel  {
         this.fireTableDataChanged();
     }
 }
-

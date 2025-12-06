@@ -4,8 +4,6 @@
  */
 package Objeto;
 
-import Objeto.Medicamento;
-
 /**
  *
  * @author claudio.ncjunior
@@ -15,11 +13,10 @@ public class ItensCompra {
     private int idItemCompra;
     private int idCompra;
     private int idMedicamento;
+    private String descricao;
     private int quantidade;
     private Double valorUnitario;
     private Double valorTotal;
-    
-    private Medicamento medicamento;
 
     /**
      * @return the idItemCompra
@@ -54,6 +51,17 @@ public class ItensCompra {
      */
     public int getIdMedicamento() {
         return idMedicamento;
+    }
+    
+    public String getDescricao() {
+        return descricao;
+    }
+
+    /**
+     * @param descricao the descricao to set
+     */
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
     }
 
     /**
@@ -106,17 +114,8 @@ public class ItensCompra {
     }
 
     /**
-     * @return the medicamento
+     * @return the descricao
      */
-    public Medicamento getMedicamento() {
-        return medicamento;
-    }
-
-    /**
-     * @param medicamento the medicamento to set
-     */
-    public void setMedicamento(Medicamento medicamento) {
-        this.medicamento = medicamento;
-    }
+    
     
 }
