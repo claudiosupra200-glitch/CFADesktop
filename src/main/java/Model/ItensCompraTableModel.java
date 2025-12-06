@@ -17,7 +17,7 @@ import javax.swing.table.AbstractTableModel;
 public class ItensCompraTableModel extends AbstractTableModel {
 
     private final List<ItensCompra> dados = new ArrayList<>();
-    private String[] colunas = {"Nota Fiscal", "Data Compra", "Data Entrega", "Total Nota", "Forma Pagamento"};
+    private String[] colunas = {"IdCompra", "Descrição", "Quantidade", "Valor Total"};
 
     @Override
     public String getColumnName(int column) {

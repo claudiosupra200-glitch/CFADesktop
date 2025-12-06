@@ -53,7 +53,16 @@ public class ItensCompra {
         return idMedicamento;
     }
     
-    public String getDescricao() {
+  
+
+    /**
+     * @param idMedicamento the idMedicamento to set
+     */
+    public void setIdMedicamento(int idMedicamento) {
+        this.idMedicamento = idMedicamento;
+    }
+    
+      public String getDescricao() {
         return descricao;
     }
 
@@ -62,13 +71,6 @@ public class ItensCompra {
      */
     public void setDescricao(String descricao) {
         this.descricao = descricao;
-    }
-
-    /**
-     * @param idMedicamento the idMedicamento to set
-     */
-    public void setIdMedicamento(int idMedicamento) {
-        this.idMedicamento = idMedicamento;
     }
 
     /**

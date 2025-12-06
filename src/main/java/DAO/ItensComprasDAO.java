@@ -59,6 +59,7 @@ public class ItensComprasDAO {
     public void create(ItensCompra ic) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
+        PreparedStatement stmtupdate = null;
 
         try {
             stmt = con.prepareStatement(
@@ -73,6 +74,13 @@ public class ItensComprasDAO {
             stmt.setInt(5, ic.getIdMedicamento());
 
             stmt.execute();
+            
+            stmtupdate = con.prepareStatement("UPDATE tbl_medicamento SET quantidadeEstoque = quantidadeEstoque + ? WHERE idMedicamento = ?");
+            
+            stmtupdate.setInt(1, ic.getQuantidade());
+            stmtupdate.setInt(2, ic.getIdMedicamento());
+            stmt.execute();
+            
             JOptionPane.showMessageDialog(null, "Item de compra cadastrado com sucesso!");
 
         } catch (SQLException e) {
