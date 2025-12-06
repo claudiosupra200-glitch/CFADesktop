@@ -13,6 +13,7 @@ public class ItensCompra {
     private int idItemCompra;
     private int idCompra;
     private int idMedicamento;
+    private String descricao;
     private int quantidade;
     private Double valorUnitario;
     private Double valorTotal;
@@ -51,12 +52,25 @@ public class ItensCompra {
     public int getIdMedicamento() {
         return idMedicamento;
     }
+    
+  
 
     /**
      * @param idMedicamento the idMedicamento to set
      */
     public void setIdMedicamento(int idMedicamento) {
         this.idMedicamento = idMedicamento;
+    }
+    
+      public String getDescricao() {
+        return descricao;
+    }
+
+    /**
+     * @param descricao the descricao to set
+     */
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
     }
 
     /**
@@ -100,5 +114,10 @@ public class ItensCompra {
     public void setValorTotal(Double valoTotal) {
         this.valorTotal = valoTotal;
     }
+
+    /**
+     * @return the descricao
+     */
+    
     
 }

@@ -13,7 +13,7 @@ import javax.swing.JOptionPane;
 
 public class ItensComprasDAO {
 
-    // ------------------- READ -----------------------
+
     public List<ItensCompra> read() {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
@@ -21,14 +21,25 @@ public class ItensComprasDAO {
         List<ItensCompra> itens = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * FROM tbl_itensCompras");
+            stmt = con.prepareStatement("""
+                                        SELECT
+                                            ic.idItemCompra,
+                                            ic.idMedicamento,
+                                            m.descricao AS descricaoMedicamento,
+                                            ic.quantidade,
+                                            ic.valorUnitario,
+                                            ic.valorTotal
+                                        FROM tbl_itensCompras ic
+                                        INNER JOIN tbl_medicamento m
+                                            ON ic.idMedicamento = m.idMedicamento;""");
             rs = stmt.executeQuery();
 
             while (rs.next()) {
                 ItensCompra ic = new ItensCompra();
-                ic.setIdItemCompra(rs.getInt("idItensCompra"));
-                ic.setIdCompra(rs.getInt("idCompra"));
+                
+                ic.setIdItemCompra(rs.getInt("idItemCompra"));
                 ic.setIdMedicamento(rs.getInt("idMedicamento"));
+                ic.setDescricao(rs.getString("descricao"));
                 ic.setQuantidade(rs.getInt("quantidade"));
                 ic.setValorUnitario(rs.getDouble("valorUnitario"));
                 ic.setValorTotal(rs.getDouble("valorTotal"));
@@ -44,15 +55,16 @@ public class ItensComprasDAO {
         return itens;
     }
 
-    // ------------------- CREATE -----------------------
+   
     public void create(ItensCompra ic) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
+        PreparedStatement stmtupdate = null;
 
         try {
             stmt = con.prepareStatement(
-                "INSERT INTO tbl_itensCompras (quantidade, valorUnitario, valorTotal, idCompra, idMedicamento) " +
-                "VALUES (?,?,?,?,?)"
+                    "INSERT INTO tbl_itensCompras (quantidade, valorUnitario, valorTotal, idCompra, idMedicamento) "
+                    + "VALUES (?,?,?,?,?)"
             );
 
             stmt.setInt(1, ic.getQuantidade());
@@ -62,6 +74,13 @@ public class ItensComprasDAO {
             stmt.setInt(5, ic.getIdMedicamento());
 
             stmt.execute();
+            
+            stmtupdate = con.prepareStatement("UPDATE tbl_medicamento SET quantidadeEstoque = quantidadeEstoque + ? WHERE idMedicamento = ?");
+            
+            stmtupdate.setInt(1, ic.getQuantidade());
+            stmtupdate.setInt(2, ic.getIdMedicamento());
+            stmt.execute();
+            
             JOptionPane.showMessageDialog(null, "Item de compra cadastrado com sucesso!");
 
         } catch (SQLException e) {
@@ -71,15 +90,15 @@ public class ItensComprasDAO {
         }
     }
 
-    // ------------------- UPDATE -----------------------
+    
     public void update(ItensCompra ic) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
 
         try {
             stmt = con.prepareStatement(
-                "UPDATE tbl_itensCompras SET quantidade = ?, valorUnitario = ?, valorTotal = ?, " +
-                "idCompra = ?, idMedicamento = ? WHERE idItensCompra = ?"
+                    "UPDATE tbl_itensCompras SET quantidade = ?, valorUnitario = ?, valorTotal = ?, "
+                    + "idCompra = ?, idMedicamento = ? WHERE idItensCompra = ?"
             );
 
             stmt.setInt(1, ic.getQuantidade());
@@ -99,7 +118,7 @@ public class ItensComprasDAO {
         }
     }
 
-    // ------------------- DELETE -----------------------
+    
     public void delete(ItensCompra ic) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
