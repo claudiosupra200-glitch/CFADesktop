@@ -9,10 +9,24 @@ package Objeto;
  * @author claudio.ncjunior
  */
 public class CatalogoMedicamentos {
+
+    /**
+     * @return the valorCusto
+     */
+    public double getValorCusto() {
+        return valorCusto;
+    }
+
+    /**
+     * @param valorCusto the valorCusto to set
+     */
+    public void setValorCusto(double valorCusto) {
+        this.valorCusto = valorCusto;
+    }
     
     private int idMedicamento;
     private String descricao;
-    private int valorCusto;
+    private double valorCusto;
     private int idfornecedor;
 
     /**
@@ -46,16 +60,6 @@ public class CatalogoMedicamentos {
     /**
      * @return the valorCusto
      */
-    public int getValorCusto() {
-        return valorCusto;
-    }
-
-    /**
-     * @param valorCusto the valorCusto to set
-     */
-    public void setValorCusto(int valorCusto) {
-        this.valorCusto = valorCusto;
-    }
 
     /**
      * @return the idfornecedor

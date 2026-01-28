@@ -4,7 +4,15 @@
  */
 package DAO;
 
+import BD.Conexao;
 import java.util.List;
+import Objeto.CatalogoMedicamentos;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -19,18 +27,16 @@ public class CatalogoMedicamentosDAO {
         List<CatalogoMedicamentos> compras = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * FROM tbl_compras");
+            stmt = con.prepareStatement("SELECT * FROM catalogoMedicamentos");
             rs = stmt.executeQuery();
 
             while (rs.next()) {
-                Compra c = new Compra();
-                c.setIdCompra(rs.getInt("idCompra"));
-                c.setNumeroNotaFiscal(rs.getInt("numeroNotaFiscal"));
-                c.setDataCompra(rs.getString("dataCompra"));
-                c.setDataEntrega(rs.getString("dataEntrega"));
-                c.setTotalNota(rs.getString("totalNota"));
-                c.setFormaPagamento(rs.getString("formaPagamento"));
-                compras.add(c);
+                CatalogoMedicamentos cat = new CatalogoMedicamentos();
+                cat.setIdMedicamento(rs.getInt("idMedicamento"));
+                cat.setDescricao(rs.getString("Descrição"));
+                cat.setValorCusto(rs.getDouble("ValorCusto"));
+                cat.setIdfornecedor(rs.getInt("idfornecedor"));
+                compras.add(cat);
             }
 
         } catch (SQLException e) {
