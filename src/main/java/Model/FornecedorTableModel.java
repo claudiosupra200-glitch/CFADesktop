@@ -128,5 +128,4 @@ public class FornecedorTableModel extends AbstractTableModel {
         lerDados();
         this.fireTableDataChanged();
     }
-
 }

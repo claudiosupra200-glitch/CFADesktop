@@ -19,8 +19,11 @@ C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Mo
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaAtualizaMedicamento.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Objeto\Medicamento.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaItensCompras.java
+C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\DAO\CatalogoMedicamentosDAO.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Model\CompraTableModel.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\JanelaFornecedor.java
+C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Objeto\CatalogoMedicamentos.java
+C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Model\CatalogoMedicamentosTableModel.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\BD\Conexao.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Janelas\PaginaInicial.java
 C:\Users\claudio.ncjunior\Documents\NetBeansProjects\CFADesktop\src\main\java\Model\ItensVendaTableModel.java

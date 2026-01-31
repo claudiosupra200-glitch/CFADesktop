@@ -5,18 +5,23 @@
 package Model;
 
 import DAO.CatalogoMedicamentosDAO;
+import Objeto.Fornecedor;
+import DAO.FornecedorDAO;
 import Objeto.CatalogoMedicamentos;
 import java.util.ArrayList;
 import java.util.List;
-import javax.swing.table.AbstractTableModel
+import javax.swing.table.AbstractTableModel;
 /**
  *
  * @author claudio.ncjunior
  */
-public class CatalogoMedicamentosTableModel {
+public class CatalogoMedicamentosTableModel extends AbstractTableModel {
     
-      private final List<CatalogoMedicamentos> dados = new ArrayList<>();
-    private String[] colunas = {"Descrição", "Valor"};
+    
+    FornecedorDAO dao = new FornecedorDAO();
+    
+      public final List<CatalogoMedicamentos> dados = new ArrayList<>();
+    private String[] colunas = {"Descrição", "Valor", "Fornecedor"};
 
     @Override
     public String getColumnName(int column) {
@@ -41,6 +46,9 @@ public class CatalogoMedicamentosTableModel {
                 return dados.get(linha).getDescricao();
             case 1:
                 return dados.get(linha).getValorCusto();
+            case 2:
+                Fornecedor f = dao.buscarPorId(dados.get(linha).getIdfornecedor());
+            return f != null ? f.getNomeFornecedor(): "Sem fornecedor";
             
         }
         return null;
@@ -60,17 +68,28 @@ public class CatalogoMedicamentosTableModel {
     }
     
     
+    public void addLinha(CatalogoMedicamentos cm) {
+        this.dados.add(cm);
+        this.fireTableDataChanged();
+    }
     
-    public  pegaDadosLinha(int linha) {
+    public CatalogoMedicamentos pegaDadosLinha(int linha) {
         return dados.get(linha);
+    }
+    
+    public void recarregaTabela() {
+        this.dados.clear();
+        lerDados();
+        this.fireTableDataChanged();
     }
 
     private void lerDados() {
         CatalogoMedicamentosDAO dao = new CatalogoMedicamentosDAO();
 
-        for (CatalogoMedicamentos c : dao.read()) {
-            this.addLinha(c);
+        for (CatalogoMedicamentos cm : dao.read()) {
+            this.addLinha(cm);
 
         }
         this.fireTableDataChanged();
+    }
 }

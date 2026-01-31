@@ -24,7 +24,7 @@ public class CatalogoMedicamentosDAO {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
         ResultSet rs = null;
-        List<CatalogoMedicamentos> compras = new ArrayList<>();
+        List<CatalogoMedicamentos> catalogo = new ArrayList<>();
 
         try {
             stmt = con.prepareStatement("SELECT * FROM catalogoMedicamentos");
@@ -33,10 +33,10 @@ public class CatalogoMedicamentosDAO {
             while (rs.next()) {
                 CatalogoMedicamentos cat = new CatalogoMedicamentos();
                 cat.setIdMedicamento(rs.getInt("idMedicamento"));
-                cat.setDescricao(rs.getString("Descrição"));
-                cat.setValorCusto(rs.getDouble("ValorCusto"));
+                cat.setDescricao(rs.getString("descricao"));
+                cat.setValorCusto(rs.getDouble("valorCusto"));
                 cat.setIdfornecedor(rs.getInt("idfornecedor"));
-                compras.add(cat);
+                catalogo.add(cat);
             }
 
         } catch (SQLException e) {
@@ -45,7 +45,7 @@ public class CatalogoMedicamentosDAO {
             Conexao.closeConnection(con, stmt, rs);
         }
 
-        return compras;
+        return catalogo;
     }
     
 }

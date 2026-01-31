@@ -6,6 +6,7 @@ package DAO;
 
 import BD.Conexao;
 import Objeto.Fornecedor;
+import com.mysql.cj.x.protobuf.MysqlxSql;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -130,6 +131,35 @@ public class FornecedorDAO {
             Conexao.closeConnection(con, stmt);
         }
     }
+
+    public Fornecedor buscarPorId(int idFornecedor) {
+
+    Connection con = Conexao.getConnection();
+    PreparedStatement stmt = null;
+    ResultSet rs = null;
+
+    try {
+        stmt = con.prepareStatement(
+            "SELECT * FROM tbl_fornecedor WHERE idfornecedor = ?"
+        );
+        stmt.setInt(1, idFornecedor);
+        rs = stmt.executeQuery();
+
+        if (rs.next()) {
+            Fornecedor f = new Fornecedor();
+            f.setIdFornecedor(rs.getInt("idfornecedor"));
+            f.setNomeFornecedor(rs.getString("nomefornecedor"));
+            return f;
+        }
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, "Erro ao buscar fornecedor: " + e);
+    } finally {
+        Conexao.closeConnection(con, stmt, rs);
+    }
+
+    return null;
+}
 
     
 }
