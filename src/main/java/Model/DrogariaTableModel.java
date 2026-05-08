@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Model;
 
 import DAO.DrogariaDAO;
@@ -10,14 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
-/**
- *
- * @author arthur.mpenteado
- */
 public class DrogariaTableModel extends AbstractTableModel {
 
-    private final List<Drogaria> dados = new ArrayList<>();
-    private String[] colunas = {"Drogaria", "cnpj", "rua", "numero", "complemento", "bairro", "cep", "cidade", "estado"};
+    public List<Drogaria> dados = new ArrayList<>();
+    private String[] colunas = {"Código", "Drogaria", "CNPJ", "Inscrição Estadual", "Rua", "Numero", "Complemento", "Bairro", "CEP", "Cidade", "Estado", "Status"};
 
     @Override
     public String getColumnName(int column) {
@@ -34,43 +26,33 @@ public class DrogariaTableModel extends AbstractTableModel {
         return colunas.length;
     }
 
-    /**
-     *
-     * @param linha
-     * @param coluna
-     * @return
-     */
     @Override
     public Object getValueAt(int linha, int coluna) {
         switch (coluna) {
-
             case 0:
-                return dados.get(linha).getNomeDrogaria();
-
+                return dados.get(linha).getCodigoDrogaria();
             case 1:
-                return dados.get(linha).getCnpj();
-
+                return dados.get(linha).getNomeDrogaria();
             case 2:
-                return dados.get(linha).getRua();
-
+                return dados.get(linha).getCnpjDrogaria();
             case 3:
-                return dados.get(linha).getNumero();
-
+                return dados.get(linha).getIeDrogaria();
             case 4:
-                return dados.get(linha).getComplemento();
-
+                return dados.get(linha).getRuaDrogaria();
             case 5:
-                return dados.get(linha).getBairro();
-
+                return dados.get(linha).getNumeroDrogaria();
             case 6:
-                return dados.get(linha).getCep();
-
+                return dados.get(linha).getComplementoDrogaria();
             case 7:
-                return dados.get(linha).getCidade();
-
+                return dados.get(linha).getBairroDrogaria();
             case 8:
-                return dados.get(linha).getEstado();
-
+                return dados.get(linha).getCepDrogaria();
+            case 9:
+                return dados.get(linha).getCidadeDrogaria();
+            case 10:
+                return dados.get(linha).getEstadoDrogaria();
+            case 11:
+                return dados.get(linha).getStatusDrogaria();
         }
         return null;
     }
@@ -78,33 +60,41 @@ public class DrogariaTableModel extends AbstractTableModel {
     @Override
     public void setValueAt(Object valor, int linha, int coluna) {
         switch (coluna) {
-
+            case 0:
+                dados.get(linha).setCodigoDrogaria((int) valor);
+                break;
             case 1:
                 dados.get(linha).setNomeDrogaria((String) valor);
                 break;
             case 2:
-                dados.get(linha).setCnpj((String) valor);
+                dados.get(linha).setCnpjDrogaria((String) valor);
                 break;
             case 3:
-                dados.get(linha).setRua((String) valor);
+                dados.get(linha).setIeDrogaria((String) valor);
                 break;
             case 4:
-                dados.get(linha).setNumero(Integer.parseInt((String) valor));
+                dados.get(linha).setRuaDrogaria((String) valor);
                 break;
             case 5:
-                dados.get(linha).setComplemento((String) valor);
+                dados.get(linha).setNumeroDrogaria((String) valor);
                 break;
             case 6:
-                dados.get(linha).setBairro((String) valor);
+                dados.get(linha).setComplementoDrogaria((String) valor);
                 break;
             case 7:
-                dados.get(linha).setCep((String) valor);
+                dados.get(linha).setBairroDrogaria((String) valor);
                 break;
             case 8:
-                dados.get(linha).setCidade((String) valor);
+                dados.get(linha).setCepDrogaria((String) valor);
                 break;
             case 9:
-                dados.get(linha).setEstado((String) valor);
+                dados.get(linha).setCidadeDrogaria((String) valor);
+                break;
+            case 10:
+                dados.get(linha).setEstadoDrogaria((String) valor);
+                break;
+            case 11:
+                dados.get(linha).setStatusDrogaria((String) valor);
                 break;
         }
         this.fireTableRowsUpdated(linha, linha);
@@ -126,10 +116,11 @@ public class DrogariaTableModel extends AbstractTableModel {
 
     private void lerDados() {
         DrogariaDAO dao = new DrogariaDAO();
-
-        for (Drogaria d : dao.read()) {
-            this.addLinha(d);
-
+        List<Drogaria> lista = dao.read();
+        if (lista != null) {
+            for (Drogaria d : lista) {
+                this.addLinha(d);
+            }
         }
         this.fireTableDataChanged();
     }

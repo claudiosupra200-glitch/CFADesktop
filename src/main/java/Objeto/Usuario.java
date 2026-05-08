@@ -1,110 +1,90 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Objeto;
 
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-/**
- *
- * @author gustavo.rpetrovich
- */
 public class Usuario {
-     private int id;
-    private String nome;
-    private String login;
-    private String senha;
-    private String tipo;
-    private String senhaHash;
 
-    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-    
-    /**
-     * @return the id
-     */
-    public int getId() {
-        return id;
+    private int codigoUsuario;
+    private String statusUsuario;
+    private String nomeUsuario;
+    private String loginUsuario;
+    private String senhaUsuario;
+    private String emailUsuario;
+    private String tipoUsuario;
+    private String imagemUsuario;
+
+    public int getCodigoUsuario() {
+        return codigoUsuario;
     }
 
-    /**
-     * @param id the id to set
-     */
-    public void setId(int id) {
-        this.id = id;
+    public void setCodigoUsuario(int codigoUsuario) {
+        this.codigoUsuario = codigoUsuario;
     }
 
-    /**
-     * @return the nome
-     */
-    public String getNome() {
-        return nome;
+    public String getStatusUsuario() {
+        return statusUsuario;
     }
 
-    /**
-     * @param nome the nome to set
-     */
-    public void setNome(String nome) {
-        this.nome = nome;
+    public void setStatusUsuario(String statusUsuario) {
+        this.statusUsuario = statusUsuario;
     }
 
-    /**
-     * @return the login
-     */
-    public String getLogin() {
-        return login;
+    public String getNomeUsuario() {
+        return nomeUsuario;
     }
 
-    /**
-     * @param login the login to set
-     */
-    public void setLogin(String login) {
-        this.login = login;
+    public void setNomeUsuario(String nomeUsuario) {
+        this.nomeUsuario = nomeUsuario;
     }
 
-    /**
-     * @return the senha
-     */
-    public String getSenha() {
-        return senha;
+    public String getLoginUsuario() {
+        return loginUsuario;
     }
 
-    /**
-     * @param senha the senha to set
-     */
-    public void setSenha(String senha) {
-        this.senha = senha;
+    public void setLoginUsuario(String loginUsuario) {
+        this.loginUsuario = loginUsuario;
     }
 
-    /**
-     * @return the tipo
-     */
-    public String getTipo() {
-        return tipo;
+    public String getSenhaUsuario() {
+        return senhaUsuario;
     }
 
-    /**
-     * @param tipo the tipo to set
-     */
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
+    public void setSenhaUsuario(String senhaUsuario) {
+        this.senhaUsuario = senhaUsuario;
     }
 
-    /**
-     * @return the senhaHash
-     */
-    public String getSenhaHash() {
-        return senhaHash;
+    public void setSenhaHashUsuario(String senha) {
+        this.senhaUsuario = senha;
     }
 
-    /**
-     * @param senhaHash the senhaHash to set
-     */
-    public void setSenhaHash(String senha) {
-        this.senhaHash = encoder.encode(senha); //faz a criptografia
+    public boolean verificarSenha(String senha) {
+        return this.senhaUsuario != null && this.senhaUsuario.equals(senha);
     }
-    
-    public boolean verificarSenha(String senhaDigitada){
-        return encoder.matches(senhaDigitada, this.senha);
+
+    public String getEmailUsuario() {
+        return emailUsuario;
     }
-    
+
+    public void setEmailUsuario(String emailUsuario) {
+        this.emailUsuario = emailUsuario;
+    }
+
+    public String getTipoUsuario() {
+        return tipoUsuario;
+    }
+
+    public void setTipoUsuario(String tipoUsuario) {
+        this.tipoUsuario = tipoUsuario;
+    }
+
+    public String getImagemUsuario() {
+        return imagemUsuario;
+    }
+
+    public void setImagemUsuario(String imagemUsuario) {
+        this.imagemUsuario = imagemUsuario;
+    }
+
+    @Override
+    public String toString() {
+        return nomeUsuario;
+    }
 }

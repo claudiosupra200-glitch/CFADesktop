@@ -35,17 +35,19 @@ public class JanelaAtualizaFornecedor extends javax.swing.JFrame {
         initComponents();
         this.modelo = modelo;
 
-        f.setIdFornecedor(fornecedor.getIdFornecedor());
+        f.setCodigoFornecedor(fornecedor.getCodigoFornecedor());
         jTNomeFor.setText(fornecedor.getNomeFornecedor());
-        jTCnpjFor.setText(fornecedor.getCnpj());
-        jTInscricaoEstadualFor.setText(String.valueOf(fornecedor.getInscricaoEstadual()));
-        jTRuaFor.setText(fornecedor.getRua());
-        jTNumeroFor.setText(String.valueOf(fornecedor.getNumero()));
-        jTComplementoFor.setText(fornecedor.getComplemento());
-        jTBairroFor.setText(fornecedor.getBairro());
-        jTCepFor.setText(fornecedor.getCep());
-        jTCidadeFor.setText(fornecedor.getCidade());
-        jTEstadorFor.setText(fornecedor.getEstado());
+        jTCnpjFor.setText(fornecedor.getCnpjFornecedor());
+        jTInscricaoEstadualFor.setText(fornecedor.getIeFornecedor());
+        jTRuaFor.setText(fornecedor.getRuaFornecedor());
+        jTNumeroFor.setText(fornecedor.getNumeroFornecedor());
+        jTComplementoFor.setText(fornecedor.getComplementoFornecedor());
+        jTBairroFor.setText(fornecedor.getBairroFornecedor());
+        jTCepFor.setText(fornecedor.getCepFornecedor());
+        jTCidadeFor.setText(fornecedor.getCidadeFornecedor());
+        jTEstadorFor.setText(fornecedor.getEstadoFornecedor());
+        jTImagemFor.setText(fornecedor.getImagemFornecedor());
+        jTStatusFor.setText(fornecedor.getStatusFornecedor());
     }
 
     /**
@@ -80,6 +82,10 @@ public class JanelaAtualizaFornecedor extends javax.swing.JFrame {
         jTEstadorFor = new javax.swing.JTextField();
         jTComplementoFor = new javax.swing.JTextField();
         jTCepFor = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        jTImagemFor = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        jTStatusFor = new javax.swing.JTextField();
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -153,6 +159,12 @@ public class JanelaAtualizaFornecedor extends javax.swing.JFrame {
 
         jLabel14.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel14.setText("CEP:");
+
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel9.setText("Imagem:");
+
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel10.setText("Status:");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -252,7 +264,13 @@ public class JanelaAtualizaFornecedor extends javax.swing.JFrame {
                     .addComponent(jTComplementoFor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel14)
                     .addComponent(jTCepFor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 82, Short.MAX_VALUE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel9)
+                    .addComponent(jTImagemFor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel10)
+                    .addComponent(jTStatusFor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 30, Short.MAX_VALUE)
                 .addComponent(jBSalvarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(16, 16, 16))
         );
@@ -264,15 +282,17 @@ public class JanelaAtualizaFornecedor extends javax.swing.JFrame {
         FornecedorDAO dao = new FornecedorDAO();
 
         f.setNomeFornecedor(jTNomeFor.getText());
-        f.setCnpj(jTCnpjFor.getText());
-        f.setInscricaoEstadual(Integer.parseInt(jTInscricaoEstadualFor.getText()));
-        f.setRua(jTRuaFor.getText());
-        f.setNumero(Integer.parseInt(jTNumeroFor.getText()));
-        f.setComplemento(jTComplementoFor.getText());
-        f.setBairro(jTBairroFor.getText());
-        f.setCep(jTCepFor.getText());
-        f.setCidade(jTCidadeFor.getText());
-        f.setEstado(jTEstadorFor.getText());
+        f.setCnpjFornecedor(jTCnpjFor.getText());
+        f.setIeFornecedor(jTInscricaoEstadualFor.getText());
+        f.setRuaFornecedor(jTRuaFor.getText());
+        f.setNumeroFornecedor(jTNumeroFor.getText());
+        f.setComplementoFornecedor(jTComplementoFor.getText());
+        f.setBairroFornecedor(jTBairroFor.getText());
+        f.setCepFornecedor(jTCepFor.getText());
+        f.setCidadeFornecedor(jTCidadeFor.getText());
+        f.setEstadoFornecedor(jTEstadorFor.getText());
+        f.setImagemFornecedor(jTImagemFor.getText());
+        f.setStatusFornecedor(jTStatusFor.getText());
 
         dao.update(f);
         modelo.recarregaTabela();
@@ -321,6 +341,8 @@ public class JanelaAtualizaFornecedor extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JTextField jTBairroFor;
     private javax.swing.JTextField jTCepFor;
@@ -328,6 +350,8 @@ public class JanelaAtualizaFornecedor extends javax.swing.JFrame {
     private javax.swing.JTextField jTCnpjFor;
     private javax.swing.JTextField jTComplementoFor;
     private javax.swing.JTextField jTEstadorFor;
+    private javax.swing.JTextField jTImagemFor;
+    private javax.swing.JTextField jTStatusFor;
     private javax.swing.JTextField jTInscricaoEstadualFor;
     private javax.swing.JTextField jTNomeFor;
     private javax.swing.JTextField jTNumeroFor;

@@ -431,6 +431,11 @@ public class PaginaInicial extends javax.swing.JFrame {
         jSCompras.setViewportView(jTCompras);
 
         jBCadastrarCom.setText("Cadastrar Compra");
+        jBCadastrarCom.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBCadastrarComActionPerformed(evt);
+            }
+        });
 
         jBDeletarCom.setText("Cancelar Compra");
         jBDeletarCom.addActionListener(new java.awt.event.ActionListener() {
@@ -522,6 +527,11 @@ public class PaginaInicial extends javax.swing.JFrame {
         jSVendas.setViewportView(jTVendas);
 
         jBCadastrarVen.setText("Cadastrar Venda");
+        jBCadastrarVen.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jBCadastrarVenActionPerformed(evt);
+            }
+        });
 
         jBDeletarVen.setText("Cancelar Venda");
 
@@ -755,6 +765,16 @@ public class PaginaInicial extends javax.swing.JFrame {
     private void jBDeletarComActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBDeletarComActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jBDeletarComActionPerformed
+
+    private void jBCadastrarComActionPerformed(java.awt.event.ActionEvent evt) {
+        JanelaCompra jc = new JanelaCompra();
+        jc.setVisible(true);
+    }
+
+    private void jBCadastrarVenActionPerformed(java.awt.event.ActionEvent evt) {
+        JanelaVenda jv = new JanelaVenda();
+        jv.setVisible(true);
+    }
 
     /**
      * @param args the command line arguments

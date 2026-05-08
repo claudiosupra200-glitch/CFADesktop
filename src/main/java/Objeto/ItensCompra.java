@@ -1,123 +1,59 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Objeto;
 
-/**
- *
- * @author claudio.ncjunior
- */
 public class ItensCompra {
-    
-    private int idItemCompra;
-    private int idCompra;
-    private int idMedicamento;
-    private String descricao;
-    private int quantidade;
-    private Double valorUnitario;
-    private Double valorTotal;
 
-    /**
-     * @return the idItemCompra
-     */
-    public int getIdItemCompra() {
-        return idItemCompra;
+    private int codigoItemCompra;
+    private int codigoNotaCompra;
+    private int codigoMedicamento;
+    private int qtdMedicamento;
+    private double valorUnitMedicamento;
+    private double valorTotMedicamento;
+
+    public int getCodigoItemCompra() {
+        return codigoItemCompra;
     }
 
-    /**
-     * @param idItemCompra the idItemCompra to set
-     */
-    public void setIdItemCompra(int idItemCompra) {
-        this.idItemCompra = idItemCompra;
+    public void setCodigoItemCompra(int codigoItemCompra) {
+        this.codigoItemCompra = codigoItemCompra;
     }
 
-    /**
-     * @return the idCompra
-     */
-    public int getIdCompra() {
-        return idCompra;
+    public int getCodigoNotaCompra() {
+        return codigoNotaCompra;
     }
 
-    /**
-     * @param idCompra the idCompra to set
-     */
-    public void setIdCompra(int idCompra) {
-        this.idCompra = idCompra;
+    public void setCodigoNotaCompra(int codigoNotaCompra) {
+        this.codigoNotaCompra = codigoNotaCompra;
     }
 
-    /**
-     * @return the idMedicamento
-     */
-    public int getIdMedicamento() {
-        return idMedicamento;
-    }
-    
-  
-
-    /**
-     * @param idMedicamento the idMedicamento to set
-     */
-    public void setIdMedicamento(int idMedicamento) {
-        this.idMedicamento = idMedicamento;
-    }
-    
-      public String getDescricao() {
-        return descricao;
+    public int getCodigoMedicamento() {
+        return codigoMedicamento;
     }
 
-    /**
-     * @param descricao the descricao to set
-     */
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
+    public void setCodigoMedicamento(int codigoMedicamento) {
+        this.codigoMedicamento = codigoMedicamento;
     }
 
-    /**
-     * @return the quantidade
-     */
-    public int getQuantidade() {
-        return quantidade;
+    public int getQtdMedicamento() {
+        return qtdMedicamento;
     }
 
-    /**
-     * @param quantidade the quantidade to set
-     */
-    public void setQuantidade(int quantidade) {
-        this.quantidade = quantidade;
+    public void setQtdMedicamento(int qtdMedicamento) {
+        this.qtdMedicamento = qtdMedicamento;
     }
 
-    /**
-     * @return the valorUnitario
-     */
-    public Double getValorUnitario() {
-        return valorUnitario;
+    public double getValorUnitMedicamento() {
+        return valorUnitMedicamento;
     }
 
-    /**
-     * @param valorUnitario the valorUnitario to set
-     */
-    public void setValorUnitario(Double valorUnitario) {
-        this.valorUnitario = valorUnitario;
+    public void setValorUnitMedicamento(double valorUnitMedicamento) {
+        this.valorUnitMedicamento = valorUnitMedicamento;
     }
 
-    /**
-     * @return the valoTotal
-     */
-    public Double getValorTotal() {
-        return valorTotal;
+    public double getValorTotMedicamento() {
+        return valorTotMedicamento;
     }
 
-    /**
-     * @param valoTotal the valoTotal to set
-     */
-    public void setValorTotal(Double valoTotal) {
-        this.valorTotal = valoTotal;
+    public void setValorTotMedicamento(double valorTotMedicamento) {
+        this.valorTotMedicamento = valorTotMedicamento;
     }
-
-    /**
-     * @return the descricao
-     */
-    
-    
 }

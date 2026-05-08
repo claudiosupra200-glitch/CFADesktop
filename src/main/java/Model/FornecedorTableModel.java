@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Model;
 
 import DAO.FornecedorDAO;
@@ -10,14 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
-/**
- *
- * @author claudio.ncjunior
- */
 public class FornecedorTableModel extends AbstractTableModel {
 
     public List<Fornecedor> dados = new ArrayList<>();
-    private String[] colunas = {"Fornecedor", "CNPJ", "InscriçãoEstadual", "Rua", "Numero", "Complemento", "Bairro", "CEP", "Cidade", "Estado"};
+    private String[] colunas = {"Código", "Fornecedor", "CNPJ", "Inscrição Estadual", "Rua", "Numero", "Complemento", "Bairro", "CEP", "Cidade", "Estado", "Status"};
 
     @Override
     public String getColumnName(int column) {
@@ -37,27 +29,30 @@ public class FornecedorTableModel extends AbstractTableModel {
     @Override
     public Object getValueAt(int linha, int coluna) {
         switch (coluna) {
-
             case 0:
-                return dados.get(linha).getNomeFornecedor();
+                return dados.get(linha).getCodigoFornecedor();
             case 1:
-                return dados.get(linha).getCnpj();
+                return dados.get(linha).getNomeFornecedor();
             case 2:
-                return dados.get(linha).getInscricaoEstadual();
+                return dados.get(linha).getCnpjFornecedor();
             case 3:
-                return dados.get(linha).getRua();
+                return dados.get(linha).getIeFornecedor();
             case 4:
-                return dados.get(linha).getNumero();
+                return dados.get(linha).getRuaFornecedor();
             case 5:
-                return dados.get(linha).getComplemento();
+                return dados.get(linha).getNumeroFornecedor();
             case 6:
-                return dados.get(linha).getBairro();
+                return dados.get(linha).getComplementoFornecedor();
             case 7:
-                return dados.get(linha).getCep();
+                return dados.get(linha).getBairroFornecedor();
             case 8:
-                return dados.get(linha).getCidade();
+                return dados.get(linha).getCepFornecedor();
             case 9:
-                return dados.get(linha).getEstado();
+                return dados.get(linha).getCidadeFornecedor();
+            case 10:
+                return dados.get(linha).getEstadoFornecedor();
+            case 11:
+                return dados.get(linha).getStatusFornecedor();
         }
         return null;
     }
@@ -65,36 +60,41 @@ public class FornecedorTableModel extends AbstractTableModel {
     @Override
     public void setValueAt(Object valor, int linha, int coluna) {
         switch (coluna) {
-
             case 0:
-                dados.get(linha).setNomeFornecedor((String) valor);
+                dados.get(linha).setCodigoFornecedor((int) valor);
                 break;
             case 1:
-                dados.get(linha).setCnpj((String) valor);
+                dados.get(linha).setNomeFornecedor((String) valor);
                 break;
             case 2:
-                dados.get(linha).setInscricaoEstadual(Integer.parseInt((String) valor));
+                dados.get(linha).setCnpjFornecedor((String) valor);
                 break;
             case 3:
-                dados.get(linha).setRua((String) valor);
+                dados.get(linha).setIeFornecedor((String) valor);
                 break;
             case 4:
-                dados.get(linha).setNumero(Integer.parseInt((String) valor));
+                dados.get(linha).setRuaFornecedor((String) valor);
                 break;
             case 5:
-                dados.get(linha).setComplemento((String) valor);
+                dados.get(linha).setNumeroFornecedor((String) valor);
                 break;
             case 6:
-                dados.get(linha).setBairro((String) valor);
+                dados.get(linha).setComplementoFornecedor((String) valor);
                 break;
             case 7:
-                dados.get(linha).setCep((String) valor);
+                dados.get(linha).setBairroFornecedor((String) valor);
                 break;
             case 8:
-                dados.get(linha).setCidade((String) valor);
+                dados.get(linha).setCepFornecedor((String) valor);
                 break;
             case 9:
-                dados.get(linha).setEstado((String) valor);
+                dados.get(linha).setCidadeFornecedor((String) valor);
+                break;
+            case 10:
+                dados.get(linha).setEstadoFornecedor((String) valor);
+                break;
+            case 11:
+                dados.get(linha).setStatusFornecedor((String) valor);
                 break;
         }
         this.fireTableRowsUpdated(linha, linha);
@@ -116,9 +116,11 @@ public class FornecedorTableModel extends AbstractTableModel {
 
     private void lerDados() {
         FornecedorDAO dao = new FornecedorDAO();
-
-        for (Fornecedor f : dao.read()) {
-            this.addLinha(f);
+        List<Fornecedor> lista = dao.read();
+        if (lista != null) {
+            for (Fornecedor f : lista) {
+                this.addLinha(f);
+            }
         }
         this.fireTableDataChanged();
     }

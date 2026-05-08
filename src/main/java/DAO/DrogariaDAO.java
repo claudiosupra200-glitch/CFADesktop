@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package DAO;
 
 import BD.Conexao;
@@ -14,11 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 
-
-/**
- *
- * @author arthur.mpenteado
- */
 public class DrogariaDAO {
 
     public List<Drogaria> read() {
@@ -28,30 +19,38 @@ public class DrogariaDAO {
         List<Drogaria> drogarias = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * FROM tbl_drogaria");
+            stmt = con.prepareStatement("SELECT * FROM Drogaria");
             rs = stmt.executeQuery();
 
             while (rs.next()) {
                 Drogaria d = new Drogaria();
-                d.setIdDrogaria(rs.getInt("idDrogaria"));
+                d.setCodigoDrogaria(rs.getInt("codigoDrogaria"));
                 d.setNomeDrogaria(rs.getString("nomeDrogaria"));
-                d.setCnpj(rs.getString("cnpj"));
-                d.setRua(rs.getString("rua"));
-                d.setNumero(rs.getInt("numero"));
-                d.setComplemento(rs.getString("complemento"));
-                d.setBairro(rs.getString("bairro"));
-                d.setCep(rs.getString("cep"));
-                d.setCidade(rs.getString("cidade"));
-                d.setEstado(rs.getString("estado"));
-                
+                d.setIeDrogaria(rs.getString("ieDrogaria"));
+                d.setEstadoDrogaria(rs.getString("estadoDrogaria"));
+                d.setCidadeDrogaria(rs.getString("cidadeDrogaria"));
+                d.setCepDrogaria(rs.getString("cepDrogaria"));
+                d.setNumeroDrogaria(rs.getString("numeroDrogaria"));
+                d.setComplementoDrogaria(rs.getString("complementoDrogaria"));
+                d.setRuaDrogaria(rs.getString("ruaDrogaria"));
+                d.setBairroDrogaria(rs.getString("bairroDrogaria"));
+                d.setCnpjDrogaria(rs.getString("cnpjDrogaria"));
+                d.setDataCadastroDrogaria(rs.getDate("dataCadastroDrogaria"));
+                d.setStatusDrogaria(rs.getString("statusDrogaria"));
+                d.setImagemDrogaria(rs.getString("imagemDrogaria"));
+                d.setDataExclusaoDrogaria(rs.getTimestamp("dataExclusaoDrogaria"));
+                d.setUsuarioExclusaoDrogaria(rs.getString("usuarioExclusaoDrogaria"));
+                d.setJustificativaExclusaoDrogaria(rs.getString("justificativaExclusaoDrogaria"));
                 drogarias.add(d);
             }
+            return drogarias;
+
         } catch (SQLException e) {
-            JOptionPane.showConfirmDialog(null, "Falha ao obter dados: " + e);
+            JOptionPane.showMessageDialog(null, "Falha ao obter dados: " + e);
         } finally {
             Conexao.closeConnection(con, stmt, rs);
         }
-        return drogarias;
+        return null;
     }
 
     public void create(Drogaria d) {
@@ -59,19 +58,21 @@ public class DrogariaDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("INSERT INTO tbl_drogaria (nomeDrogaria, cnpj, rua, numero, complemento, bairro, cep, cidade, estado) VALUES (?,?,?,?,?,?,?,?,?)");
+            stmt = con.prepareStatement("INSERT INTO Drogaria (nomeDrogaria, ieDrogaria, estadoDrogaria, cidadeDrogaria, cepDrogaria, numeroDrogaria, complementoDrogaria, ruaDrogaria, bairroDrogaria, cnpjDrogaria, imagemDrogaria) VALUES (?,?,?,?,?,?,?,?,?,?,?)");
             stmt.setString(1, d.getNomeDrogaria());
-            stmt.setString(2, d.getCnpj());
-            stmt.setString(3, d.getRua());
-            stmt.setInt(4, d.getNumero());
-            stmt.setString(5, d.getComplemento());
-            stmt.setString(6, d.getBairro());
-            stmt.setString(7, d.getCep());
-            stmt.setString(8, d.getCidade());
-            stmt.setString(9, d.getEstado());
-            
+            stmt.setString(2, d.getIeDrogaria());
+            stmt.setString(3, d.getEstadoDrogaria());
+            stmt.setString(4, d.getCidadeDrogaria());
+            stmt.setString(5, d.getCepDrogaria());
+            stmt.setString(6, d.getNumeroDrogaria());
+            stmt.setString(7, d.getComplementoDrogaria());
+            stmt.setString(8, d.getRuaDrogaria());
+            stmt.setString(9, d.getBairroDrogaria());
+            stmt.setString(10, d.getCnpjDrogaria());
+            stmt.setString(11, d.getImagemDrogaria());
+
             stmt.execute();
-            JOptionPane.showMessageDialog(null, "Drogaria cadastrado com sucesso!");
+            JOptionPane.showMessageDialog(null, "Drogaria cadastrada com sucesso!");
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Falha ao cadastrar: " + e);
@@ -85,19 +86,21 @@ public class DrogariaDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("UPDATE tbl_drogaria set nomeDrogaria = ?, cnpj = ?, rua = ?, numero = ?, complemento = ?, bairro = ?, cep = ?, cidade = ?, estado = ? where idDrogaria = ?");
+            stmt = con.prepareStatement("UPDATE Drogaria SET nomeDrogaria = ?, ieDrogaria = ?, estadoDrogaria = ?, cidadeDrogaria = ?, cepDrogaria = ?, numeroDrogaria = ?, complementoDrogaria = ?, ruaDrogaria = ?, bairroDrogaria = ?, cnpjDrogaria = ?, statusDrogaria = ?, imagemDrogaria = ? WHERE codigoDrogaria = ?");
             stmt.setString(1, d.getNomeDrogaria());
-            stmt.setString(2, d.getCnpj());
-            stmt.setString(3, d.getRua());
-            stmt.setInt(4, d.getNumero());
-            stmt.setString(5, d.getComplemento());
-            stmt.setString(6, d.getBairro());
-            stmt.setString(7, d.getCep());
-            stmt.setString(8, d.getCidade());
-            stmt.setString(9, d.getEstado());
-            stmt.setInt(10, d.getIdDrogaria());
-
-            stmt.execute();
+            stmt.setString(2, d.getIeDrogaria());
+            stmt.setString(3, d.getEstadoDrogaria());
+            stmt.setString(4, d.getCidadeDrogaria());
+            stmt.setString(5, d.getCepDrogaria());
+            stmt.setString(6, d.getNumeroDrogaria());
+            stmt.setString(7, d.getComplementoDrogaria());
+            stmt.setString(8, d.getRuaDrogaria());
+            stmt.setString(9, d.getBairroDrogaria());
+            stmt.setString(10, d.getCnpjDrogaria());
+            stmt.setString(11, d.getStatusDrogaria());
+            stmt.setString(12, d.getImagemDrogaria());
+            stmt.setInt(13, d.getCodigoDrogaria());
+            stmt.executeUpdate();
             JOptionPane.showMessageDialog(null, "Drogaria atualizada com sucesso!");
 
         } catch (SQLException e) {
@@ -112,18 +115,18 @@ public class DrogariaDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("DELETE FROM tbl_drogaria where idDrogaria = ?");
-            stmt.setInt(1, d.getIdDrogaria());
+            stmt = con.prepareStatement("UPDATE Drogaria SET statusDrogaria = 'INATIVO', dataExclusaoDrogaria = CURRENT_TIMESTAMP, usuarioExclusaoDrogaria = ?, justificativaExclusaoDrogaria = ? WHERE codigoDrogaria = ?");
+            stmt.setString(1, d.getUsuarioExclusaoDrogaria());
+            stmt.setString(2, d.getJustificativaExclusaoDrogaria());
+            stmt.setInt(3, d.getCodigoDrogaria());
 
-            stmt.execute();
-            JOptionPane.showMessageDialog(null, "Drogaria removida com sucesso!");
+            stmt.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Drogaria inativada com sucesso!");
 
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Falha ao remover: " + e);
+            JOptionPane.showMessageDialog(null, "Falha ao inativar: " + e);
         } finally {
             Conexao.closeConnection(con, stmt);
         }
     }
-
-  
 }

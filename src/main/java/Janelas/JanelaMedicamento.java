@@ -72,6 +72,12 @@ public class JanelaMedicamento extends javax.swing.JFrame {
         jBSalvarMed = new javax.swing.JButton();
         jCFornecedor = new javax.swing.JComboBox<>();
         jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jTNomeMed = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        jTCatalogoMed = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        jTImagemMed = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -124,6 +130,15 @@ public class JanelaMedicamento extends javax.swing.JFrame {
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel7.setText("Fornecedor:");
 
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel8.setText("Nome:");
+
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel9.setText("Catálogo ID:");
+
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel10.setText("Imagem:");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -156,6 +171,18 @@ public class JanelaMedicamento extends javax.swing.JFrame {
                             .addComponent(jTValorVendaMed, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE))))
                 .addContainerGap())
             .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel8)
+                    .addComponent(jLabel9)
+                    .addComponent(jLabel10))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jTNomeMed)
+                    .addComponent(jTCatalogoMed)
+                    .addComponent(jTImagemMed))
+                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
                 .addGap(172, 172, 172)
                 .addComponent(jBSalvarMed)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -185,7 +212,19 @@ public class JanelaMedicamento extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jCFornecedor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel7))
-                .addGap(42, 42, 42)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel8)
+                    .addComponent(jTNomeMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel9)
+                    .addComponent(jTCatalogoMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel10)
+                    .addComponent(jTImagemMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addComponent(jBSalvarMed)
                 .addContainerGap(51, Short.MAX_VALUE))
         );
@@ -201,12 +240,15 @@ public class JanelaMedicamento extends javax.swing.JFrame {
         Medicamento m = new Medicamento();
         MedicamentoDAO dao = new MedicamentoDAO();
 
-        m.setDescricao(jTDescricaoMed.getText());
-        m.setDataUltimaCompra(jTDataCompraMed.getText());
-        m.setQuantidadeEstoque(Integer.parseInt(jTQuantidadeMed.getText()));
-        m.setValorCusto(Double.parseDouble(jTValorCompraMed.getText().replace(",", ".")));
-        m.setValorVenda(Double.parseDouble(jTValorVendaMed.getText().replace(",", ".")));
-        m.setFornecedor(model.dados.get(jCFornecedor.getSelectedIndex()).getIdFornecedor());
+        m.setNomeMedicamento(jTNomeMed.getText());
+        m.setDescricaoMedicamento(jTDescricaoMed.getText());
+        m.setDataUltimaCompraMedicamento(java.sql.Date.valueOf(jTDataCompraMed.getText()));
+        m.setQtdEstoqueMedicamento(Integer.parseInt(jTQuantidadeMed.getText()));
+        m.setValorCustoMedicamento(Double.parseDouble(jTValorCompraMed.getText().replace(",", ".")));
+        m.setValorVendaMedicamento(Double.parseDouble(jTValorVendaMed.getText().replace(",", ".")));
+        m.setCodigoFornecedor(model.dados.get(jCFornecedor.getSelectedIndex()).getCodigoFornecedor());
+        m.setCodigoCatalogoMedicamento(Integer.parseInt(jTCatalogoMed.getText()));
+        m.setImagemMedicamento(jTImagemMed.getText());
 
         dao.create(m);
         modelm.recarregaTabela();
@@ -268,8 +310,14 @@ public class JanelaMedicamento extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JTextField jTDataCompraMed;
     private javax.swing.JTextField jTDescricaoMed;
+    private javax.swing.JTextField jTNomeMed;
+    private javax.swing.JTextField jTCatalogoMed;
+    private javax.swing.JTextField jTImagemMed;
     private javax.swing.JTextField jTQuantidadeMed;
     private javax.swing.JTextField jTValorCompraMed;
     private javax.swing.JTextField jTValorVendaMed;

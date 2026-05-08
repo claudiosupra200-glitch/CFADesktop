@@ -54,6 +54,10 @@ public class JanelaUsuario extends javax.swing.JFrame {
         jTLogin = new javax.swing.JTextField();
         jBExcluir = new javax.swing.JButton();
         jCTipo = new javax.swing.JComboBox<>();
+        jLabel5 = new javax.swing.JLabel();
+        jTEmail = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        jTImagem = new javax.swing.JTextField();
 
         jButton4.setText("jButton4");
 
@@ -118,6 +122,12 @@ public class JanelaUsuario extends javax.swing.JFrame {
         jCTipo.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jCTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel5.setText("EMAIL:");
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel6.setText("IMAGEM:");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -141,11 +151,12 @@ public class JanelaUsuario extends javax.swing.JFrame {
                                     .addComponent(jLabel3)
                                     .addComponent(jLabel2)
                                     .addComponent(jLabel4))
-                                .addGap(18, 18, 18)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jPSenha)
                                     .addComponent(jTNome)
-                                    .addComponent(jTLogin))
+                                    .addComponent(jTLogin)
+                                    .addComponent(jTEmail)
+                                    .addComponent(jTImagem))
                                 .addGap(30, 30, 30)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addComponent(jBCadastrar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -153,6 +164,12 @@ public class JanelaUsuario extends javax.swing.JFrame {
                                     .addComponent(jBExcluir, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                 .addGap(10, 10, 10)))))
                 .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel5)
+                    .addComponent(jLabel6))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -174,6 +191,14 @@ public class JanelaUsuario extends javax.swing.JFrame {
                     .addComponent(jPSenha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jBExcluir)
                     .addComponent(jLabel3))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(jTEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(jTImagem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jCTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -194,10 +219,12 @@ public class JanelaUsuario extends javax.swing.JFrame {
         
         try {
             String senhaDigitada = new String(jPSenha.getPassword());
-            u.setSenhaHash(senhaDigitada);
-            u.setNome(jTNome.getText());
-            u.setLogin(jTLogin.getText());
-            u.setTipo(jCTipo.getSelectedItem().toString());
+            u.setSenhaHashUsuario(senhaDigitada);
+            u.setNomeUsuario(jTNome.getText());
+            u.setLoginUsuario(jTLogin.getText());
+            u.setEmailUsuario(jTEmail.getText());
+            u.setTipoUsuario(jCTipo.getSelectedItem().toString());
+            u.setImagemUsuario(jTImagem.getText());
             dao.create(u);
             modelo.recarregaTabela();
             
@@ -224,10 +251,12 @@ public class JanelaUsuario extends javax.swing.JFrame {
         int linhaSelecionada = jTUsuario.getSelectedRow();
             if (linhaSelecionada != -1){
                 Usuario u = modelo.pegaDadosLinha(linhaSelecionada);
-                u.setNome(jTNome.getText());
-                u.setLogin(jTLogin.getText());
-                u.setSenha(String.valueOf(jPSenha.getPassword()));
-                u.setTipo(jCTipo.getSelectedItem().toString());
+                u.setNomeUsuario(jTNome.getText());
+                u.setLoginUsuario(jTLogin.getText());
+                u.setSenhaHashUsuario(String.valueOf(jPSenha.getPassword()));
+                u.setEmailUsuario(jTEmail.getText());
+                u.setTipoUsuario(jCTipo.getSelectedItem().toString());
+                u.setImagemUsuario(jTImagem.getText());
                 UsuarioDAO dao = new UsuarioDAO();
                 dao.update(u);
                 modelo.recarregaTabela();
@@ -280,10 +309,14 @@ public class JanelaUsuario extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPasswordField jPSenha;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTextField jTLogin;
     private javax.swing.JTextField jTNome;
+    private javax.swing.JTextField jTEmail;
+    private javax.swing.JTextField jTImagem;
     private javax.swing.JTable jTUsuario;
     // End of variables declaration//GEN-END:variables
 }

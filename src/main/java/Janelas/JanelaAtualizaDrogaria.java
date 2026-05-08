@@ -33,16 +33,19 @@ public class JanelaAtualizaDrogaria extends javax.swing.JFrame {
         initComponents();
         this.modelo = modelo;
 
-        d.setIdDrogaria(drogaria.getIdDrogaria());
+        d.setCodigoDrogaria(drogaria.getCodigoDrogaria());
         jTNome.setText(drogaria.getNomeDrogaria());
-        jTCnpj.setText(drogaria.getCnpj());
-        jTRua.setText(drogaria.getRua());
-        jTNumero.setText(String.valueOf(drogaria.getNumero()));
-        jTComplemento.setText(drogaria.getComplemento());
-        jTBairro.setText(drogaria.getBairro());
-        jTcep.setText(drogaria.getCep());
-        jTCidade.setText(drogaria.getCidade());
-        jTEstado.setText(drogaria.getEstado());
+        jTCnpj.setText(drogaria.getCnpjDrogaria());
+        jTInscricaoEstadual.setText(drogaria.getIeDrogaria());
+        jTRua.setText(drogaria.getRuaDrogaria());
+        jTNumero.setText(String.valueOf(drogaria.getNumeroDrogaria()));
+        jTComplemento.setText(drogaria.getComplementoDrogaria());
+        jTBairro.setText(drogaria.getBairroDrogaria());
+        jTcep.setText(drogaria.getCepDrogaria());
+        jTCidade.setText(drogaria.getCidadeDrogaria());
+        jTEstado.setText(drogaria.getEstadoDrogaria());
+        jTImagem.setText(drogaria.getImagemDrogaria());
+        jTStatus.setText(drogaria.getStatusDrogaria());
 
     }
 
@@ -75,6 +78,12 @@ public class JanelaAtualizaDrogaria extends javax.swing.JFrame {
         jTEstado = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
         jTcep = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        jTInscricaoEstadual = new javax.swing.JTextField();
+        jLabel12 = new javax.swing.JLabel();
+        jTImagem = new javax.swing.JTextField();
+        jLabel13 = new javax.swing.JLabel();
+        jTStatus = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -135,6 +144,15 @@ public class JanelaAtualizaDrogaria extends javax.swing.JFrame {
             }
         });
 
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel6.setText("IE:");
+
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel12.setText("Imagem:");
+
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel13.setText("Status:");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -163,7 +181,10 @@ public class JanelaAtualizaDrogaria extends javax.swing.JFrame {
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(jTComplemento, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addComponent(jTRua)
-                                    .addComponent(jTNome)))
+                                    .addComponent(jTNome)
+                                    .addComponent(jTInscricaoEstadual)
+                                    .addComponent(jTImagem)
+                                    .addComponent(jTStatus)))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(layout.createSequentialGroup()
@@ -190,6 +211,12 @@ public class JanelaAtualizaDrogaria extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(jLabel9)
+                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel6)
+                                    .addComponent(jLabel12)
+                                    .addComponent(jLabel13))
                                 .addGap(0, 0, Short.MAX_VALUE))
                             .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 473, Short.MAX_VALUE))
                         .addContainerGap())))
@@ -229,7 +256,19 @@ public class JanelaAtualizaDrogaria extends javax.swing.JFrame {
                     .addComponent(jTCidade, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel10)
                     .addComponent(jTEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(42, 42, 42)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(jTInscricaoEstadual, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel12)
+                    .addComponent(jTImagem, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel13)
+                    .addComponent(jTStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addComponent(jBSalvar)
                 .addContainerGap(32, Short.MAX_VALUE))
         );
@@ -241,14 +280,17 @@ public class JanelaAtualizaDrogaria extends javax.swing.JFrame {
         DrogariaDAO dao = new DrogariaDAO();
 
         d.setNomeDrogaria(jTNome.getText());
-        d.setCnpj(jTCnpj.getText());
-        d.setRua(jTRua.getText());
-        d.setNumero(Integer.parseInt(jTNumero.getText()));
-        d.setComplemento(jTComplemento.getText());
-        d.setBairro(jTBairro.getText());
-        d.setCep(jTcep.getText());
-        d.setCidade(jTCidade.getText());
-        d.setEstado(jTEstado.getText());
+        d.setCnpjDrogaria(jTCnpj.getText());
+        d.setIeDrogaria(jTInscricaoEstadual.getText());
+        d.setRuaDrogaria(jTRua.getText());
+        d.setNumeroDrogaria(jTNumero.getText());
+        d.setComplementoDrogaria(jTComplemento.getText());
+        d.setBairroDrogaria(jTBairro.getText());
+        d.setCepDrogaria(jTcep.getText());
+        d.setCidadeDrogaria(jTCidade.getText());
+        d.setEstadoDrogaria(jTEstado.getText());
+        d.setImagemDrogaria(jTImagem.getText());
+        d.setStatusDrogaria(jTStatus.getText());
 
         dao.update(d);
         modelo.recarregaTabela();
@@ -283,10 +325,13 @@ public class JanelaAtualizaDrogaria extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
@@ -295,6 +340,9 @@ public class JanelaAtualizaDrogaria extends javax.swing.JFrame {
     private javax.swing.JTextField jTCnpj;
     private javax.swing.JTextField jTComplemento;
     private javax.swing.JTextField jTEstado;
+    private javax.swing.JTextField jTInscricaoEstadual;
+    private javax.swing.JTextField jTImagem;
+    private javax.swing.JTextField jTStatus;
     private javax.swing.JTextField jTNome;
     private javax.swing.JTextField jTNumero;
     private javax.swing.JTextField jTRua;

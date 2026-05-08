@@ -1,25 +1,18 @@
-/*
-* Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-* Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package BD;
 
-import com.mysql.cj.protocol.Resultset;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author victor.haalves2
- */
 public class Conexao {
 
     private static final String DRIVER = "com.mysql.cj.jdbc.Driver";
-    private static final String URL = "jdbc:mysql://localhost:3316/bd_projeto?autoReconnect=true&useSSL=false";
+    private static final String URL = "jdbc:mysql://localhost:3316/cfa_database?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
     private static final String USER = "root";
     private static final String PASS = "123456";
 
@@ -28,46 +21,41 @@ public class Conexao {
             Class.forName(DRIVER);
             return DriverManager.getConnection(URL, USER, PASS);
         } catch (ClassNotFoundException | SQLException ex) {
-            JOptionPane.showMessageDialog(null,"erro: " + ex);
+            String msg = "Erro na conexão: Verifique se o MySQL está rodando na porta 3316 e se o banco 'cfa_database' existe.";
+            JOptionPane.showMessageDialog(null, msg + "\n" + ex.getMessage(), "Erro de Banco de Dados", JOptionPane.ERROR_MESSAGE);
+            throw new RuntimeException(msg, ex);
         }
-        return null;
     }
 
     public static void closeConnection(Connection con) {
-        try {
-            if (con != null) {
+        if (con != null) {
+            try {
                 con.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(Conexao.class.getName()).log(Level.SEVERE, null, ex);
             }
-        } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar conexão: " + ex);
         }
-
     }
 
     public static void closeConnection(Connection con, PreparedStatement stmt) {
-
         closeConnection(con);
-        try {
-            if (stmt != null) {
+        if (stmt != null) {
+            try {
                 stmt.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(Conexao.class.getName()).log(Level.SEVERE, null, ex);
             }
-        } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar conexão: " + ex);
         }
-
     }
 
     public static void closeConnection(Connection con, PreparedStatement stmt, ResultSet rs) {
-
         closeConnection(con, stmt);
-        try {
-            if (rs != null) {
+        if (rs != null) {
+            try {
                 rs.close();
+            } catch (SQLException ex) {
+                Logger.getLogger(Conexao.class.getName()).log(Level.SEVERE, null, ex);
             }
-        } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar conexão: " + ex);
         }
-
     }
-
 }

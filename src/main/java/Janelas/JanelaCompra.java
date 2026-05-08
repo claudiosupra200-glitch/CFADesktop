@@ -91,9 +91,9 @@ public class JanelaCompra extends javax.swing.JFrame {
         
         for (Medicamento m : medicamentos) {
             tableModel.addRow(new Object[]{
-                m.getDescricao(),
-                m.getQuantidadeEstoque(),
-                m.getValorCusto()
+                m.getDescricaoMedicamento(),
+                m.getQtdEstoqueMedicamento(),
+                m.getValorCustoMedicamento()
             });
         }
         
@@ -124,6 +124,8 @@ public class JanelaCompra extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
+        jTFormaPagamento = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -179,6 +181,9 @@ public class JanelaCompra extends javax.swing.JFrame {
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel4.setText("Compra");
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel5.setText("Pagamento:");
 
         jTItensCompras.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -258,11 +263,18 @@ public class JanelaCompra extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
                             .addGroup(layout.createSequentialGroup()
                                 .addGap(6, 6, 6)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jButton2)
-                                    .addComponent(jButton1))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(jButton3)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                            .addComponent(jButton2)
+                                            .addComponent(jButton1))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(jButton3))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabel5)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addComponent(jTFormaPagamento, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(0, 0, Short.MAX_VALUE)))
                                 .addGap(75, 75, 75)))
                         .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
@@ -305,17 +317,50 @@ public class JanelaCompra extends javax.swing.JFrame {
             ItensCompra ic = new ItensCompra();
             
             
-            ic.setIdMedicamento(m.getIdMedicamento());
-            ic.setQuantidade(Integer.parseInt(JOptionPane.showInputDialog("Quantidade do Medicamento")));
-            ic.setValorTotal(m.getValorCusto() * ic.getQuantidade());
+            ic.setCodigoMedicamento(m.getCodigoMedicamento());
+            ic.setQtdMedicamento(Integer.parseInt(JOptionPane.showInputDialog("Quantidade do Medicamento")));
+            ic.setValorUnitMedicamento(m.getValorCustoMedicamento());
+            ic.setValorTotMedicamento(m.getValorCustoMedicamento() * ic.getQtdMedicamento());
             
             modelI.addLinha(ic);
         }
     }//GEN-LAST:event_jButton3ActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {                                         
+        Objeto.Compra compra = new Objeto.Compra();
+        DAO.CompraDAO dao = new DAO.CompraDAO();
+        DAO.ItensComprasDAO daoItens = new DAO.ItensComprasDAO();
+        
+        // Em um sistema real, o total viria do cálculo dos itens, mas o Trigger no banco cuida disso
+        // Aqui apenas setamos os dados básicos
+        compra.setFormaPagamento(jTFormaPagamento.getText());
+        compra.setDataCompra(new java.sql.Date(System.currentTimeMillis())); // Data atual
+        compra.setStatusCompra("CONCLUIDA");
+        
+        // Pega o fornecedor selecionado
+        String nomeSelecionado = (String) jCFornecedor.getSelectedItem();
+        for (Fornecedor f : modelF.dados) {
+            if (f.getNomeFornecedor().equals(nomeSelecionado)) {
+                compra.setCodigoFornecedor(f.getCodigoFornecedor());
+                break;
+            }
+        }
+        
+        int idCompra = dao.create(compra);
+        
+        if (idCompra != -1) {
+            for (int i = 0; i < modelI.getRowCount(); i++) {
+                Objeto.ItensCompra item = modelI.pegaDadosLinha(i);
+                item.setCodigoNotaCompra(idCompra);
+                daoItens.create(item);
+            }
+            JOptionPane.showMessageDialog(this, "Compra realizada com sucesso!");
+            modelI.recarregaTabela(-1); // Limpa tabela
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(this, "Erro ao realizar compra.");
+        }
+    }
 
     /**
      * @param args the command line arguments
@@ -361,11 +406,13 @@ public class JanelaCompra extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTCompra;
+    private javax.swing.JTextField jTFormaPagamento;
     private javax.swing.JTable jTItensCompras;
     // End of variables declaration//GEN-END:variables
 }

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Model;
 
 import DAO.MedicamentoDAO;
@@ -10,14 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
-/**
- *
- * @author claudio.ncjunior
- */
 public class MedicamentoTableModel extends AbstractTableModel {
 
     public List<Medicamento> dados = new ArrayList<>();
-    private String[] colunas = {"Descrição", "DataCompra", "Estoque", "ValorCusto", "ValorVenda"};
+    private String[] colunas = {"Código", "Nome", "Descrição", "Estoque", "Valor Venda", "Status"};
 
     @Override
     public String getColumnName(int column) {
@@ -37,19 +29,18 @@ public class MedicamentoTableModel extends AbstractTableModel {
     @Override
     public Object getValueAt(int linha, int coluna) {
         switch (coluna) {
-
             case 0:
-                return dados.get(linha).getDescricao();
+                return dados.get(linha).getCodigoMedicamento();
             case 1:
-                return dados.get(linha).getDataUltimaCompra();
+                return dados.get(linha).getNomeMedicamento();
             case 2:
-                return dados.get(linha).getQuantidadeEstoque();
+                return dados.get(linha).getDescricaoMedicamento();
             case 3:
-                return dados.get(linha).getValorCusto();
+                return dados.get(linha).getQtdEstoque();
             case 4:
                 return dados.get(linha).getValorVenda();
             case 5:
-                return dados.get(linha).getFornecedor();
+                return dados.get(linha).getStatusMedicamento();
         }
         return null;
     }
@@ -57,24 +48,23 @@ public class MedicamentoTableModel extends AbstractTableModel {
     @Override
     public void setValueAt(Object valor, int linha, int coluna) {
         switch (coluna) {
-
+            case 0:
+                dados.get(linha).setCodigoMedicamento((int) valor);
+                break;
             case 1:
-                dados.get(linha).setDescricao((String) valor);
+                dados.get(linha).setNomeMedicamento((String) valor);
                 break;
             case 2:
-                dados.get(linha).setDataUltimaCompra((String) valor);
+                dados.get(linha).setDescricaoMedicamento((String) valor);
                 break;
             case 3:
-                dados.get(linha).setQuantidadeEstoque(Integer.parseInt((String) valor));
+                dados.get(linha).setQtdEstoque((int) valor);
                 break;
             case 4:
-                dados.get(linha).setValorCusto(Double.parseDouble((String) valor));
+                dados.get(linha).setValorVenda((double) valor);
                 break;
             case 5:
-                dados.get(linha).setValorVenda(Double.parseDouble((String) valor));
-                break;
-            case 6:
-                dados.get(linha).setFornecedor(Integer.parseInt((String) valor));
+                dados.get(linha).setStatusMedicamento((String) valor);
                 break;
         }
         this.fireTableRowsUpdated(linha, linha);
@@ -95,11 +85,12 @@ public class MedicamentoTableModel extends AbstractTableModel {
     }
 
     private void lerDados() {
-        MedicamentoDAO mdao = new MedicamentoDAO();
-
-        for (Medicamento m : mdao.read()) {
-            this.addLinha(m);
-
+        MedicamentoDAO dao = new MedicamentoDAO();
+        List<Medicamento> lista = dao.read();
+        if (lista != null) {
+            for (Medicamento m : lista) {
+                this.addLinha(m);
+            }
         }
         this.fireTableDataChanged();
     }

@@ -1,131 +1,189 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Objeto;
 
-import java.util.Date;
-import javax.swing.JFrame;
-import javax.swing.JTextField;
+import java.sql.Date;
+import java.sql.Timestamp;
 
-/**
- *
- * @author claudio.ncjunior
- */
 public class Medicamento {
 
-    private int idMedicamento;
-    private String descricao;
-    private String dataUltimaCompra;
-    private int quantidadeEstoque;
-    private double valorCusto;
+    private int codigoMedicamento;
+    private String descricaoMedicamento;
+    private String nomeMedicamento;
+    private int codigoCatalogoMedicamento;
+    private Date dataUltimaCompra;
+    private Date dataUltimaVenda;
+    private int qtdEstoque;
+    private double valorCompra;
     private double valorVenda;
-    private int fornecedor;
+    private Date dataCadastroMedicamento;
+    private String statusMedicamento;
+    private String imagemMedicamento;
+    private Timestamp dataExclusaoMedicamento;
+    private String usuarioExclusaoMedicamento;
+    private String justificativaExclusaoMedicamento;
 
-    /**
-     * @return the idMedicamento
-     */
-    public int getIdMedicamento() {
-        return idMedicamento;
+    public int getCodigoMedicamento() {
+        return codigoMedicamento;
     }
 
-    /**
-     * @param idMedicamento the idMedicamento to set
-     */
-    public void setIdMedicamento(int idMedicamento) {
-        this.idMedicamento = idMedicamento;
+    public void setCodigoMedicamento(int codigoMedicamento) {
+        this.codigoMedicamento = codigoMedicamento;
     }
 
-    /**
-     * @return the descricao
-     */
-    public String getDescricao() {
-        return descricao;
+    public String getDescricaoMedicamento() {
+        return descricaoMedicamento;
     }
 
-    /**
-     * @param descricao the descricao to set
-     */
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
+    public void setDescricaoMedicamento(String descricaoMedicamento) {
+        this.descricaoMedicamento = descricaoMedicamento;
     }
 
-    /**
-     * @return the dataUltimaCompra
-     */
-    public String getDataUltimaCompra() {
+    public String getNomeMedicamento() {
+        return nomeMedicamento;
+    }
+
+    public void setNomeMedicamento(String nomeMedicamento) {
+        this.nomeMedicamento = nomeMedicamento;
+    }
+
+    public int getCodigoCatalogoMedicamento() {
+        return codigoCatalogoMedicamento;
+    }
+
+    public void setCodigoCatalogoMedicamento(int codigoCatalogoMedicamento) {
+        this.codigoCatalogoMedicamento = codigoCatalogoMedicamento;
+    }
+
+    public Date getDataUltimaCompra() {
         return dataUltimaCompra;
     }
 
-    /**
-     * @param dataUltimaCompra the dataUltimaCompra to set
-     */
-    public void setDataUltimaCompra(String dataUltimaCompra) {
+    public void setDataUltimaCompra(Date dataUltimaCompra) {
         this.dataUltimaCompra = dataUltimaCompra;
     }
 
-    /**
-     * @return the valorCusto
-     */
-    public double getValorCusto() {
-        return valorCusto;
+    public Date getDataUltimaCompraMedicamento() {
+        return dataUltimaCompra;
     }
 
-    /**
-     * @param valorCusto the valorCusto to set
-     */
-    public void setValorCusto(double valorCusto) {
-        this.valorCusto = valorCusto;
+    public void setDataUltimaCompraMedicamento(Date dataUltimaCompra) {
+        this.dataUltimaCompra = dataUltimaCompra;
     }
 
-    /**
-     * @return the valorVenda
-     */
+    public Date getDataUltimaVenda() {
+        return dataUltimaVenda;
+    }
+
+    public void setDataUltimaVenda(Date dataUltimaVenda) {
+        this.dataUltimaVenda = dataUltimaVenda;
+    }
+
+    public int getQtdEstoque() {
+        return qtdEstoque;
+    }
+
+    public void setQtdEstoque(int qtdEstoque) {
+        this.qtdEstoque = qtdEstoque;
+    }
+
+    public int getQtdEstoqueMedicamento() {
+        return qtdEstoque;
+    }
+
+    public void setQtdEstoqueMedicamento(int qtdEstoque) {
+        this.qtdEstoque = qtdEstoque;
+    }
+
+    public double getValorCompra() {
+        return valorCompra;
+    }
+
+    public void setValorCompra(double valorCompra) {
+        this.valorCompra = valorCompra;
+    }
+
+    public double getValorCustoMedicamento() {
+        return valorCompra;
+    }
+
+    public void setValorCustoMedicamento(double valorCompra) {
+        this.valorCompra = valorCompra;
+    }
+
     public double getValorVenda() {
         return valorVenda;
     }
 
-    /**
-     * @param valorVenda the valorVenda to set
-     */
     public void setValorVenda(double valorVenda) {
         this.valorVenda = valorVenda;
     }
 
-    /**
-     * @return the quantidadeEstoque
-     */
-    public int getQuantidadeEstoque() {
-        return quantidadeEstoque;
+    public double getValorVendaMedicamento() {
+        return valorVenda;
     }
 
-    /**
-     * @param quantidadeEstoque the quantidadeEstoque to set
-     */
-    public void setQuantidadeEstoque(int quantidadeEstoque) {
-        this.quantidadeEstoque = quantidadeEstoque;
+    public void setValorVendaMedicamento(double valorVenda) {
+        this.valorVenda = valorVenda;
     }
 
-    private Object getQuantidade() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public Date getDataCadastroMedicamento() {
+        return dataCadastroMedicamento;
     }
 
-    private Object getDataCompra() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public void setDataCadastroMedicamento(Date dataCadastroMedicamento) {
+        this.dataCadastroMedicamento = dataCadastroMedicamento;
     }
 
-    /**
-     * @return the fornecedor
-     */
+    public String getStatusMedicamento() {
+        return statusMedicamento;
+    }
+
+    public void setStatusMedicamento(String statusMedicamento) {
+        this.statusMedicamento = statusMedicamento;
+    }
+
+    public String getImagemMedicamento() {
+        return imagemMedicamento;
+    }
+
+    public void setImagemMedicamento(String imagemMedicamento) {
+        this.imagemMedicamento = imagemMedicamento;
+    }
+
+    public Timestamp getDataExclusaoMedicamento() {
+        return dataExclusaoMedicamento;
+    }
+
+    public void setDataExclusaoMedicamento(Timestamp dataExclusaoMedicamento) {
+        this.dataExclusaoMedicamento = dataExclusaoMedicamento;
+    }
+
+    public String getUsuarioExclusaoMedicamento() {
+        return usuarioExclusaoMedicamento;
+    }
+
+    public void setUsuarioExclusaoMedicamento(String usuarioExclusaoMedicamento) {
+        this.usuarioExclusaoMedicamento = usuarioExclusaoMedicamento;
+    }
+
+    public String getJustificativaExclusaoMedicamento() {
+        return justificativaExclusaoMedicamento;
+    }
+
+    public void setJustificativaExclusaoMedicamento(String justificativaExclusaoMedicamento) {
+        this.justificativaExclusaoMedicamento = justificativaExclusaoMedicamento;
+    }
+
+    // Aliases para compatibilidade com UI
+    public void setCodigoFornecedor(int codigoFornecedor) {
+        this.codigoCatalogoMedicamento = codigoFornecedor;
+    }
+
     public int getFornecedor() {
-        return fornecedor;
+        return this.codigoCatalogoMedicamento;
     }
 
-    /**
-     * @param fornecedor the fornecedor to set
-     */
-    public void setFornecedor(int fornecedor) {
-        this.fornecedor = fornecedor;
+    @Override
+    public String toString() {
+        return nomeMedicamento;
     }
-
 }

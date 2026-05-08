@@ -1,0 +1,13 @@
+-- Execute este script no seu banco de dados para adicionar as colunas de auditoria necessárias para o soft delete
+
+USE cfa_database;
+
+ALTER TABLE NotaCompra 
+ADD COLUMN dataExclusao DATETIME DEFAULT NULL,
+ADD COLUMN usuarioExclusao VARCHAR(100) DEFAULT NULL,
+ADD COLUMN justificativaExclusao TEXT DEFAULT NULL;
+
+ALTER TABLE NotaVenda 
+ADD COLUMN dataExclusao DATETIME DEFAULT NULL,
+ADD COLUMN usuarioExclusao VARCHAR(100) DEFAULT NULL,
+ADD COLUMN justificativaExclusao TEXT DEFAULT NULL;

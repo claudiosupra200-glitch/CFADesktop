@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package DAO;
 
 import BD.Conexao;
@@ -14,11 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author claudio.ncjunior
- */
-
 public class FornecedorDAO {
 
     public List<Fornecedor> read() {
@@ -28,35 +19,38 @@ public class FornecedorDAO {
         List<Fornecedor> fornecedores = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * FROM tbl_fornecedor");
+            stmt = con.prepareStatement("SELECT * FROM Fornecedor");
             rs = stmt.executeQuery();
 
             while (rs.next()) {
                 Fornecedor f = new Fornecedor();
-                f.setIdFornecedor(rs.getInt("idfornecedor"));
-                f.setNomeFornecedor(rs.getString("nomefornecedor"));
-                f.setCnpj(rs.getString("cnpj"));
-                f.setInscricaoEstadual(rs.getInt("inscricaoestadual"));
-                f.setRua(rs.getString("rua"));
-                f.setNumero(rs.getInt("numero"));
-                f.setComplemento(rs.getString("complemento"));
-                f.setBairro(rs.getString("bairro"));
-                f.setCep(rs.getString("cep"));
-                f.setCidade(rs.getString("cidade"));
-                f.setEstado(rs.getString("estado"));   
+                f.setCodigoFornecedor(rs.getInt("codigoFornecedor"));
+                f.setNomeFornecedor(rs.getString("nomeFornecedor"));
+                f.setIeFornecedor(rs.getString("ieFornecedor"));
+                f.setEstadoFornecedor(rs.getString("estadoFornecedor"));
+                f.setCidadeFornecedor(rs.getString("cidadeFornecedor"));
+                f.setCepFornecedor(rs.getString("cepFornecedor"));
+                f.setNumeroFornecedor(rs.getString("numeroFornecedor"));
+                f.setComplementoFornecedor(rs.getString("complementoFornecedor"));
+                f.setRuaFornecedor(rs.getString("ruaFornecedor"));
+                f.setBairroFornecedor(rs.getString("bairroFornecedor"));
+                f.setCnpjFornecedor(rs.getString("cnpjFornecedor"));
+                f.setDataCadastroFornecedor(rs.getDate("dataCadastroFornecedor"));
+                f.setStatusFornecedor(rs.getString("statusFornecedor"));
+                f.setImagemFornecedor(rs.getString("imagemFornecedor"));
+                f.setDataExclusaoFornecedor(rs.getTimestamp("dataExclusaoFornecedor"));
+                f.setUsuarioExclusaoFornecedor(rs.getString("usuarioExclusaoFornecedor"));
+                f.setJustificativaExclusaoFornecedor(rs.getString("justificativaExclusaoFornecedor"));
                 fornecedores.add(f);
             }
-            
             return fornecedores;
 
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Falha ao obter dados" + e);
+            JOptionPane.showMessageDialog(null, "Falha ao obter dados: " + e);
         } finally {
             Conexao.closeConnection(con, stmt, rs);
         }
-           
-       return null;
-        
+        return null;
     }
 
     public void create(Fornecedor f) {
@@ -64,17 +58,18 @@ public class FornecedorDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("INSERT INTO tbl_fornecedor (nomefornecedor, cnpj, inscricaoestadual, rua, numero, complemento, bairro, cep, cidade, estado) VALUES (?,?,?,?,?,?,?,?,?,?)");
+            stmt = con.prepareStatement("INSERT INTO Fornecedor (nomeFornecedor, ieFornecedor, estadoFornecedor, cidadeFornecedor, cepFornecedor, numeroFornecedor, complementoFornecedor, ruaFornecedor, bairroFornecedor, cnpjFornecedor, imagemFornecedor) VALUES (?,?,?,?,?,?,?,?,?,?,?)");
             stmt.setString(1, f.getNomeFornecedor());
-            stmt.setString(2, f.getCnpj());
-            stmt.setInt(3, f.getInscricaoEstadual());
-            stmt.setString(4, f.getRua());
-            stmt.setInt(5, f.getNumero());
-            stmt.setString(6, f.getComplemento());
-            stmt.setString(7, f.getBairro());
-            stmt.setString(8, f.getCep());
-            stmt.setString(9, f.getCidade());
-            stmt.setString(10, f.getEstado());
+            stmt.setString(2, f.getIeFornecedor());
+            stmt.setString(3, f.getEstadoFornecedor());
+            stmt.setString(4, f.getCidadeFornecedor());
+            stmt.setString(5, f.getCepFornecedor());
+            stmt.setString(6, f.getNumeroFornecedor());
+            stmt.setString(7, f.getComplementoFornecedor());
+            stmt.setString(8, f.getRuaFornecedor());
+            stmt.setString(9, f.getBairroFornecedor());
+            stmt.setString(10, f.getCnpjFornecedor());
+            stmt.setString(11, f.getImagemFornecedor());
 
             stmt.execute();
             JOptionPane.showMessageDialog(null, "Fornecedor cadastrado com sucesso!");
@@ -91,18 +86,20 @@ public class FornecedorDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("UPDATE tbl_fornecedor SET nomefornecedor = ?, cnpj = ?, inscricaoestadual = ?, rua = ?, numero = ?, complemento = ?, bairro = ?, cep = ?, cidade = ?, estado = ? WHERE idfornecedor = ?");
+            stmt = con.prepareStatement("UPDATE Fornecedor SET nomeFornecedor = ?, ieFornecedor = ?, estadoFornecedor = ?, cidadeFornecedor = ?, cepFornecedor = ?, numeroFornecedor = ?, complementoFornecedor = ?, ruaFornecedor = ?, bairroFornecedor = ?, cnpjFornecedor = ?, statusFornecedor = ?, imagemFornecedor = ? WHERE codigoFornecedor = ?");
             stmt.setString(1, f.getNomeFornecedor());
-            stmt.setString(2, f.getCnpj());
-            stmt.setInt(3, f.getInscricaoEstadual());
-            stmt.setString(4, f.getRua());
-            stmt.setInt(5, f.getNumero());
-            stmt.setString(6, f.getComplemento());
-            stmt.setString(7, f.getBairro());
-            stmt.setString(8, f.getCep());
-            stmt.setString(9, f.getCidade());
-            stmt.setString(10, f.getEstado());
-            stmt.setInt(11, f.getIdFornecedor());
+            stmt.setString(2, f.getIeFornecedor());
+            stmt.setString(3, f.getEstadoFornecedor());
+            stmt.setString(4, f.getCidadeFornecedor());
+            stmt.setString(5, f.getCepFornecedor());
+            stmt.setString(6, f.getNumeroFornecedor());
+            stmt.setString(7, f.getComplementoFornecedor());
+            stmt.setString(8, f.getRuaFornecedor());
+            stmt.setString(9, f.getBairroFornecedor());
+            stmt.setString(10, f.getCnpjFornecedor());
+            stmt.setString(11, f.getStatusFornecedor());
+            stmt.setString(12, f.getImagemFornecedor());
+            stmt.setInt(13, f.getCodigoFornecedor());
             stmt.executeUpdate();
             JOptionPane.showMessageDialog(null, "Fornecedor atualizado com sucesso!");
 
@@ -118,20 +115,18 @@ public class FornecedorDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("DELETE FROM tbl_fornecedor where idfornecedor = ?");
-            stmt.setInt(1, f.getIdFornecedor());
+            stmt = con.prepareStatement("UPDATE Fornecedor SET statusFornecedor = 'INATIVO', dataExclusaoFornecedor = CURRENT_TIMESTAMP, usuarioExclusaoFornecedor = ?, justificativaExclusaoFornecedor = ? WHERE codigoFornecedor = ?");
+            stmt.setString(1, f.getUsuarioExclusaoFornecedor());
+            stmt.setString(2, f.getJustificativaExclusaoFornecedor());
+            stmt.setInt(3, f.getCodigoFornecedor());
 
-            stmt.execute();
-            JOptionPane.showMessageDialog(null, "Fornecedor removido com sucesso!");
+            stmt.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Fornecedor inativado com sucesso!");
 
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Falha ao remover: " + e);
+            JOptionPane.showMessageDialog(null, "Falha ao inativar: " + e);
         } finally {
             Conexao.closeConnection(con, stmt);
         }
     }
-
-    
 }
-       
- 

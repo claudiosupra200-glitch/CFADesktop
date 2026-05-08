@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Model;
 
 import DAO.UsuarioDAO;
@@ -10,13 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
-/**
- *
- * @author gustavo.rpetrovich
- */
 public class UsuarioTableModel extends AbstractTableModel {
-    private List<Usuario> dados = new ArrayList<>();
-    private String[] colunas = {"Nome", "Login", "Senha", "Tipo"};
+
+    public List<Usuario> dados = new ArrayList<>();
+    private String[] colunas = {"Código", "Nome", "Login", "Email", "Tipo", "Status"};
 
     @Override
     public String getColumnName(int column) {
@@ -37,31 +30,41 @@ public class UsuarioTableModel extends AbstractTableModel {
     public Object getValueAt(int linha, int coluna) {
         switch (coluna) {
             case 0:
-                return dados.get(linha).getNome();
+                return dados.get(linha).getCodigoUsuario();
             case 1:
-                return dados.get(linha).getLogin();
+                return dados.get(linha).getNomeUsuario();
             case 2:
-                return dados.get(linha).getSenhaHash();
+                return dados.get(linha).getLoginUsuario();
             case 3:
-                return dados.get(linha).getTipo();
+                return dados.get(linha).getEmailUsuario();
+            case 4:
+                return dados.get(linha).getTipoUsuario();
+            case 5:
+                return dados.get(linha).getStatusUsuario();
         }
         return null;
     }
-    
+
     @Override
-    public void setValueAt(Object valor, int linha, int coluna){
-        switch(coluna){
+    public void setValueAt(Object valor, int linha, int coluna) {
+        switch (coluna) {
             case 0:
-                dados.get(linha).setNome((String) valor);
+                dados.get(linha).setCodigoUsuario((int) valor);
                 break;
             case 1:
-                dados.get(linha).setLogin((String) valor);
+                dados.get(linha).setNomeUsuario((String) valor);
                 break;
             case 2:
-                dados.get(linha).setSenhaHash((String) valor);
+                dados.get(linha).setLoginUsuario((String) valor);
                 break;
             case 3:
-                dados.get(linha).setTipo((String) valor);
+                dados.get(linha).setEmailUsuario((String) valor);
+                break;
+            case 4:
+                dados.get(linha).setTipoUsuario((String) valor);
+                break;
+            case 5:
+                dados.get(linha).setStatusUsuario((String) valor);
                 break;
         }
         this.fireTableRowsUpdated(linha, linha);
@@ -82,18 +85,20 @@ public class UsuarioTableModel extends AbstractTableModel {
     }
 
     private void lerDados() {
-        UsuarioDAO udao = new UsuarioDAO();
-
-        for (Usuario u : udao.read()) {
-            this.addLinha(u);
+        UsuarioDAO dao = new UsuarioDAO();
+        List<Usuario> lista = dao.read();
+        if (lista != null) {
+            for (Usuario u : lista) {
+                this.addLinha(u);
+            }
         }
-
         this.fireTableDataChanged();
     }
-    
-    public void recarregaTabela(){
+
+    public void recarregaTabela() {
         this.dados.clear();
         lerDados();
         this.fireTableDataChanged();
     }
+
 }
