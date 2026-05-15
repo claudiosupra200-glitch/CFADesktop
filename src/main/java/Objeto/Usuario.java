@@ -1,5 +1,7 @@
 package Objeto;
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 public class Usuario {
 
     private int codigoUsuario;
@@ -10,6 +12,9 @@ public class Usuario {
     private String emailUsuario;
     private String tipoUsuario;
     private String imagemUsuario;
+    private String senhaHashUsuario;
+    
+    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
     public int getCodigoUsuario() {
         return codigoUsuario;
@@ -50,13 +55,17 @@ public class Usuario {
     public void setSenhaUsuario(String senhaUsuario) {
         this.senhaUsuario = senhaUsuario;
     }
+    
+    public String getSenhaHashUsuario() {
+        return senhaHashUsuario;
+    }
 
     public void setSenhaHashUsuario(String senha) {
         this.senhaUsuario = senha;
     }
 
-    public boolean verificarSenha(String senha) {
-        return this.senhaUsuario != null && this.senhaUsuario.equals(senha);
+     public boolean verificarSenha(String senhaDigitada){
+        return encoder.matches(senhaDigitada, this.senhaUsuario);
     }
 
     public String getEmailUsuario() {

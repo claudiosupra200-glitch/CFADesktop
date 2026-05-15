@@ -6,10 +6,7 @@ package Janelas;
 
 import DAO.UsuarioDAO;
 import Objeto.Usuario;
-import javax.swing.JFrame;
 import javax.swing.JOptionPane;
-import Janelas.PaginaInicial;
-
 /**
  *
  * @author mauricio.freitas1
@@ -116,8 +113,8 @@ public class Login extends javax.swing.JFrame {
         Usuario user;
         user = dao.verificaUsuario(jTLogin.getText());
 
-        if (user != null && user.verificarSenha(String.valueOf(jPSenha.getPassword()))) {
-            PaginaInicial p = new PaginaInicial(user);
+        if (user.verificarSenha(String.valueOf(jPSenha.getPassword()))) {
+            PaginaInicial p = new PaginaInicial();
             p.setVisible(true);
             this.dispose();
         } else {
