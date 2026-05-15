@@ -7,7 +7,6 @@ package Janelas;
 import Objeto.Fornecedor;
 import DAO.FornecedorDAO;
 import Model.FornecedorTableModel;
-import Janelas.PaginaInicial;
 
 /**
  *
@@ -23,6 +22,7 @@ public class JanelaAtualizaFornecedor extends javax.swing.JFrame {
      */
     public JanelaAtualizaFornecedor() {
         initComponents();
+        setLocationRelativeTo(null);
     }
 
     public JanelaAtualizaFornecedor(FornecedorTableModel modelo) {

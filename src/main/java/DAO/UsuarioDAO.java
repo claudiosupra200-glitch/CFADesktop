@@ -110,26 +110,8 @@ public class UsuarioDAO {
     }
 
     public boolean login(String user, String pass) {
-        Connection con = Conexao.getConnection();
-        PreparedStatement stmt = null;
-        ResultSet rs = null;
-        boolean result = false;
-
-        try {
-            stmt = con.prepareStatement("SELECT * FROM Usuario WHERE loginUsuario = ? AND senhaUsuario = ? AND statusUsuario = 'ATIVO'");
-            stmt.setString(1, user);
-            stmt.setString(2, pass);
-            rs = stmt.executeQuery();
-
-            if (rs.next()) {
-                result = true;
-            }
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Erro ao realizar login: " + e);
-        } finally {
-            Conexao.closeConnection(con, stmt, rs);
-        }
-        return result;
+        Usuario u = verificaUsuario(user);
+        return u != null && u.verificarSenha(pass);
     }
 
     public Usuario verificaUsuario(String login) {

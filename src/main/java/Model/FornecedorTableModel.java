@@ -9,7 +9,7 @@ import javax.swing.table.AbstractTableModel;
 public class FornecedorTableModel extends AbstractTableModel {
 
     public List<Fornecedor> dados = new ArrayList<>();
-    private String[] colunas = {"Código", "Fornecedor", "CNPJ", "Inscrição Estadual", "Rua", "Numero", "Complemento", "Bairro", "CEP", "Cidade", "Estado", "Status"};
+    private String[] colunas = {"Código", "Nome", "CNPJ", "IE", "Localização (Endereço)", "Status"};
 
     @Override
     public String getColumnName(int column) {
@@ -28,73 +28,44 @@ public class FornecedorTableModel extends AbstractTableModel {
 
     @Override
     public Object getValueAt(int linha, int coluna) {
+        Fornecedor f = dados.get(linha);
         switch (coluna) {
             case 0:
-                return dados.get(linha).getCodigoFornecedor();
+                return f.getCodigoFornecedor();
             case 1:
-                return dados.get(linha).getNomeFornecedor();
+                return f.getNomeFornecedor();
             case 2:
-                return dados.get(linha).getCnpjFornecedor();
+                return f.getCnpjFornecedor();
             case 3:
-                return dados.get(linha).getIeFornecedor();
+                return f.getIeFornecedor();
             case 4:
-                return dados.get(linha).getRuaFornecedor();
+                return String.format("%s, %s - %s, %s-%s", 
+                    f.getRuaFornecedor(), f.getNumeroFornecedor(), f.getBairroFornecedor(), 
+                    f.getCidadeFornecedor(), f.getEstadoFornecedor());
             case 5:
-                return dados.get(linha).getNumeroFornecedor();
-            case 6:
-                return dados.get(linha).getComplementoFornecedor();
-            case 7:
-                return dados.get(linha).getBairroFornecedor();
-            case 8:
-                return dados.get(linha).getCepFornecedor();
-            case 9:
-                return dados.get(linha).getCidadeFornecedor();
-            case 10:
-                return dados.get(linha).getEstadoFornecedor();
-            case 11:
-                return dados.get(linha).getStatusFornecedor();
+                return f.getStatusFornecedor();
         }
         return null;
     }
 
     @Override
     public void setValueAt(Object valor, int linha, int coluna) {
+        Fornecedor f = dados.get(linha);
         switch (coluna) {
             case 0:
-                dados.get(linha).setCodigoFornecedor((int) valor);
+                f.setCodigoFornecedor((int) valor);
                 break;
             case 1:
-                dados.get(linha).setNomeFornecedor((String) valor);
+                f.setNomeFornecedor((String) valor);
                 break;
             case 2:
-                dados.get(linha).setCnpjFornecedor((String) valor);
+                f.setCnpjFornecedor((String) valor);
                 break;
             case 3:
-                dados.get(linha).setIeFornecedor((String) valor);
-                break;
-            case 4:
-                dados.get(linha).setRuaFornecedor((String) valor);
+                f.setIeFornecedor((String) valor);
                 break;
             case 5:
-                dados.get(linha).setNumeroFornecedor((String) valor);
-                break;
-            case 6:
-                dados.get(linha).setComplementoFornecedor((String) valor);
-                break;
-            case 7:
-                dados.get(linha).setBairroFornecedor((String) valor);
-                break;
-            case 8:
-                dados.get(linha).setCepFornecedor((String) valor);
-                break;
-            case 9:
-                dados.get(linha).setCidadeFornecedor((String) valor);
-                break;
-            case 10:
-                dados.get(linha).setEstadoFornecedor((String) valor);
-                break;
-            case 11:
-                dados.get(linha).setStatusFornecedor((String) valor);
+                f.setStatusFornecedor((String) valor);
                 break;
         }
         this.fireTableRowsUpdated(linha, linha);

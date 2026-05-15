@@ -9,7 +9,7 @@ import javax.swing.table.AbstractTableModel;
 public class DrogariaTableModel extends AbstractTableModel {
 
     public List<Drogaria> dados = new ArrayList<>();
-    private String[] colunas = {"Código", "Drogaria", "CNPJ", "Inscrição Estadual", "Rua", "Numero", "Complemento", "Bairro", "CEP", "Cidade", "Estado", "Status"};
+    private String[] colunas = {"Código", "Nome", "CNPJ", "IE", "Localização (Endereço)", "Status"};
 
     @Override
     public String getColumnName(int column) {
@@ -28,73 +28,44 @@ public class DrogariaTableModel extends AbstractTableModel {
 
     @Override
     public Object getValueAt(int linha, int coluna) {
+        Drogaria d = dados.get(linha);
         switch (coluna) {
             case 0:
-                return dados.get(linha).getCodigoDrogaria();
+                return d.getCodigoDrogaria();
             case 1:
-                return dados.get(linha).getNomeDrogaria();
+                return d.getNomeDrogaria();
             case 2:
-                return dados.get(linha).getCnpjDrogaria();
+                return d.getCnpjDrogaria();
             case 3:
-                return dados.get(linha).getIeDrogaria();
+                return d.getIeDrogaria();
             case 4:
-                return dados.get(linha).getRuaDrogaria();
+                return String.format("%s, %s - %s, %s-%s", 
+                    d.getRuaDrogaria(), d.getNumeroDrogaria(), d.getBairroDrogaria(), 
+                    d.getCidadeDrogaria(), d.getEstadoDrogaria());
             case 5:
-                return dados.get(linha).getNumeroDrogaria();
-            case 6:
-                return dados.get(linha).getComplementoDrogaria();
-            case 7:
-                return dados.get(linha).getBairroDrogaria();
-            case 8:
-                return dados.get(linha).getCepDrogaria();
-            case 9:
-                return dados.get(linha).getCidadeDrogaria();
-            case 10:
-                return dados.get(linha).getEstadoDrogaria();
-            case 11:
-                return dados.get(linha).getStatusDrogaria();
+                return d.getStatusDrogaria();
         }
         return null;
     }
 
     @Override
     public void setValueAt(Object valor, int linha, int coluna) {
+        Drogaria d = dados.get(linha);
         switch (coluna) {
             case 0:
-                dados.get(linha).setCodigoDrogaria((int) valor);
+                d.setCodigoDrogaria((int) valor);
                 break;
             case 1:
-                dados.get(linha).setNomeDrogaria((String) valor);
+                d.setNomeDrogaria((String) valor);
                 break;
             case 2:
-                dados.get(linha).setCnpjDrogaria((String) valor);
+                d.setCnpjDrogaria((String) valor);
                 break;
             case 3:
-                dados.get(linha).setIeDrogaria((String) valor);
-                break;
-            case 4:
-                dados.get(linha).setRuaDrogaria((String) valor);
+                d.setIeDrogaria((String) valor);
                 break;
             case 5:
-                dados.get(linha).setNumeroDrogaria((String) valor);
-                break;
-            case 6:
-                dados.get(linha).setComplementoDrogaria((String) valor);
-                break;
-            case 7:
-                dados.get(linha).setBairroDrogaria((String) valor);
-                break;
-            case 8:
-                dados.get(linha).setCepDrogaria((String) valor);
-                break;
-            case 9:
-                dados.get(linha).setCidadeDrogaria((String) valor);
-                break;
-            case 10:
-                dados.get(linha).setEstadoDrogaria((String) valor);
-                break;
-            case 11:
-                dados.get(linha).setStatusDrogaria((String) valor);
+                d.setStatusDrogaria((String) valor);
                 break;
         }
         this.fireTableRowsUpdated(linha, linha);

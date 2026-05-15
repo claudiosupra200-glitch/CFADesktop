@@ -9,7 +9,7 @@ import javax.swing.table.AbstractTableModel;
 public class MedicamentoTableModel extends AbstractTableModel {
 
     public List<Medicamento> dados = new ArrayList<>();
-    private String[] colunas = {"Código", "Nome", "Descrição", "Estoque", "Valor Venda", "Status"};
+    private String[] colunas = {"Código", "Nome", "Fornecedor", "Quantidade em estoque", "Valor de Compra", "Valor de Venda", "Status"};
 
     @Override
     public String getColumnName(int column) {
@@ -28,43 +28,50 @@ public class MedicamentoTableModel extends AbstractTableModel {
 
     @Override
     public Object getValueAt(int linha, int coluna) {
+        Medicamento m = dados.get(linha);
         switch (coluna) {
             case 0:
-                return dados.get(linha).getCodigoMedicamento();
+                return m.getCodigoMedicamento();
             case 1:
-                return dados.get(linha).getNomeMedicamento();
+                return m.getNomeMedicamento();
             case 2:
-                return dados.get(linha).getDescricaoMedicamento();
+                return m.getCodigoCatalogoMedicamento(); // Representa o Fornecedor
             case 3:
-                return dados.get(linha).getQtdEstoque();
+                return m.getQtdEstoque();
             case 4:
-                return dados.get(linha).getValorVenda();
+                return String.format("R$ %.2f", m.getValorCompra());
             case 5:
-                return dados.get(linha).getStatusMedicamento();
+                return String.format("R$ %.2f", m.getValorVenda());
+            case 6:
+                return m.getStatusMedicamento();
         }
         return null;
     }
 
     @Override
     public void setValueAt(Object valor, int linha, int coluna) {
+        Medicamento m = dados.get(linha);
         switch (coluna) {
             case 0:
-                dados.get(linha).setCodigoMedicamento((int) valor);
+                m.setCodigoMedicamento((int) valor);
                 break;
             case 1:
-                dados.get(linha).setNomeMedicamento((String) valor);
+                m.setNomeMedicamento((String) valor);
                 break;
             case 2:
-                dados.get(linha).setDescricaoMedicamento((String) valor);
+                m.setCodigoCatalogoMedicamento((int) valor);
                 break;
             case 3:
-                dados.get(linha).setQtdEstoque((int) valor);
+                m.setQtdEstoque((int) valor);
                 break;
             case 4:
-                dados.get(linha).setValorVenda((double) valor);
+                m.setValorCompra((double) valor);
                 break;
             case 5:
-                dados.get(linha).setStatusMedicamento((String) valor);
+                m.setValorVenda((double) valor);
+                break;
+            case 6:
+                m.setStatusMedicamento((String) valor);
                 break;
         }
         this.fireTableRowsUpdated(linha, linha);
@@ -100,5 +107,4 @@ public class MedicamentoTableModel extends AbstractTableModel {
         lerDados();
         this.fireTableDataChanged();
     }
-
 }

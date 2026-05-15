@@ -7,7 +7,6 @@ package Janelas;
 import DAO.MedicamentoDAO;
 import Objeto.Medicamento;
 import Model.MedicamentoTableModel;
-import Janelas.PaginaInicial;
 
 /**
  *
@@ -23,6 +22,7 @@ public class JanelaAtualizaMedicamento extends javax.swing.JFrame {
      */
     public JanelaAtualizaMedicamento() {
         initComponents();
+        setLocationRelativeTo(null);
 
     }
 
