@@ -8,13 +8,16 @@ DAO\VendaDAO.class
 Janelas\PaginaInicial$3.class
 Model\FornecedorTableModel.class
 Janelas\ImageSelector.class
+Model\VendaTableModel.class
 Janelas\JanelaItensCompras.class
 Janelas\JanelaMedicamento$3.class
+Janelas\JanelaInformacoesVenda.class
 Janelas\JanelaUsuario$3.class
 Janelas\PaginaInicial$10.class
 Janelas\PaginaInicial$20.class
 Janelas\PaginaInicial$6.class
 Janelas\JanelaAtualizaMedicamento.class
+Janelas\JanelaInformacoesCompra.class
 Janelas\PaginaInicial$8.class
 Objeto\ItensCompra.class
 Janelas\JanelaDrogaria$2.class
@@ -39,7 +42,6 @@ Janelas\JanelaUsuario$1.class
 Janelas\JanelaAtualizaDrogaria.class
 Janelas\JanelaVenda.class
 Janelas\JanelaAtualizaFornecedor$4.class
-Janelas\PaginaInicial$21.class
 Janelas\StyleConfig.class
 Janelas\PaginaInicial$7.class
 Janelas\JanelaDrogaria.class
@@ -51,7 +53,6 @@ Janelas\JanelaCompra.class
 Janelas\JanelaCompra$1.class
 Objeto\Usuario.class
 Janelas\PaginaInicial$14.class
-Janelas\PaginaInicial$22.class
 Janelas\JanelaAtualizaMedicamento$1.class
 Janelas\Login$2.class
 Janelas\JanelaMedicamento.class

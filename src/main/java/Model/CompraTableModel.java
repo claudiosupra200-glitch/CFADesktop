@@ -9,7 +9,7 @@ import javax.swing.table.AbstractTableModel;
 public class CompraTableModel extends AbstractTableModel {
 
     private final List<Compra> dados = new ArrayList<>();
-    private String[] colunas = {"ID Compra", "Fornecedor", "Data Compra", "Total", "Forma Pagamento", "Status"};
+    private String[] colunas = {"Código Nota de Compra", "Data de Compra", "Valor Total", "Status", "Nome Fornecedor"};
 
     @Override
     public String getColumnName(int column) {
@@ -32,15 +32,13 @@ public class CompraTableModel extends AbstractTableModel {
             case 0:
                 return dados.get(linha).getCodigoNotaCompra();
             case 1:
-                return dados.get(linha).getCodigoFornecedor();
-            case 2:
                 return dados.get(linha).getDataCompra();
-            case 3:
+            case 2:
                 return dados.get(linha).getTotalCompra();
-            case 4:
-                return dados.get(linha).getFormaPagamento();
-            case 5:
+            case 3:
                 return dados.get(linha).getStatusCompra();
+            case 4:
+                return dados.get(linha).getNomeFornecedor();
         }
         return null;
     }

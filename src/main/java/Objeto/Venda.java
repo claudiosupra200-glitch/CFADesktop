@@ -14,6 +14,15 @@ public class Venda {
     private Timestamp dataExclusaoNotaVenda;
     private String usuarioExclusaoNotaVenda;
     private String justificativaExclusaoNotaVenda;
+    private String nomeDrogaria;
+
+    public String getNomeDrogaria() {
+        return nomeDrogaria;
+    }
+
+    public void setNomeDrogaria(String nomeDrogaria) {
+        this.nomeDrogaria = nomeDrogaria;
+    }
 
     public int getCodigoNotaVenda() {
         return codigoNotaVenda;

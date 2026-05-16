@@ -164,9 +164,9 @@ public class JanelaUsuario extends javax.swing.JFrame {
         Usuario u = new Usuario();
         UsuarioDAO dao = new UsuarioDAO();
         try {
-            u.setSenhaHashUsuario(new String(jPSenha.getPassword()).trim());
-            u.setNomeUsuario(jTNome.getText().trim());
-            u.setLoginUsuario(jTLogin.getText().trim());
+            u.setSenhaHashUsuario(new String(jPSenha.getPassword()));
+            u.setNomeUsuario(jTNome.getText());
+            u.setLoginUsuario(jTLogin.getText());
             u.setEmailUsuario(jTEmail.getText());
             u.setTipoUsuario(jCTipo.getSelectedItem().toString());
             u.setImagemUsuario(jTImagem.getText());
@@ -192,9 +192,9 @@ public class JanelaUsuario extends javax.swing.JFrame {
         int linhaSelecionada = jTUsuario.getSelectedRow();
         if (linhaSelecionada != -1){
             Usuario u = modelo.pegaDadosLinha(linhaSelecionada);
-            u.setNomeUsuario(jTNome.getText().trim());
-            u.setLoginUsuario(jTLogin.getText().trim());
-            u.setSenhaHashUsuario(String.valueOf(jPSenha.getPassword()).trim());
+            u.setNomeUsuario(jTNome.getText());
+            u.setLoginUsuario(jTLogin.getText());
+            u.setSenhaHashUsuario(String.valueOf(jPSenha.getPassword()));
             u.setEmailUsuario(jTEmail.getText());
             u.setTipoUsuario(jCTipo.getSelectedItem().toString());
             u.setImagemUsuario(jTImagem.getText());

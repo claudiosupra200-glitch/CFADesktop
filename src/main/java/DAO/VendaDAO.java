@@ -19,7 +19,7 @@ public class VendaDAO {
         List<Venda> vendas = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * FROM NotaVenda");
+            stmt = con.prepareStatement("SELECT nv.*, d.nomeDrogaria FROM NotaVenda nv LEFT JOIN Drogaria d ON nv.codigoDrogaria = d.codigoDrogaria");
             rs = stmt.executeQuery();
 
             while (rs.next()) {
@@ -29,6 +29,7 @@ public class VendaDAO {
                 v.setTotalVenda(rs.getDouble("totalVenda"));
                 v.setStatusVenda(rs.getString("statusVenda"));
                 v.setCodigoDrogaria(rs.getInt("codigoDrogaria"));
+                v.setNomeDrogaria(rs.getString("nomeDrogaria"));
                 v.setFormaPagamento(rs.getString("formaPagamento"));
                 v.setDataExclusaoNotaVenda(rs.getTimestamp("dataExclusaoNotaVenda"));
                 v.setUsuarioExclusaoNotaVenda(rs.getString("usuarioExclusaoNotaVenda"));

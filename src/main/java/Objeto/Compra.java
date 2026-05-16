@@ -14,6 +14,15 @@ public class Compra {
     private Timestamp dataExclusaoNotaCompra;
     private String usuarioExclusaoNotaCompra;
     private String justificativaExclusaoNotaCompra;
+    private String nomeFornecedor;
+
+    public String getNomeFornecedor() {
+        return nomeFornecedor;
+    }
+
+    public void setNomeFornecedor(String nomeFornecedor) {
+        this.nomeFornecedor = nomeFornecedor;
+    }
 
     public int getCodigoNotaCompra() {
         return codigoNotaCompra;

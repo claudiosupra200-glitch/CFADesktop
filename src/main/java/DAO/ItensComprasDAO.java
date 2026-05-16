@@ -19,7 +19,7 @@ public class ItensComprasDAO {
         List<ItensCompra> itens = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * FROM ItemCompra WHERE codigoNotaCompra = ?");
+            stmt = con.prepareStatement("SELECT ic.*, m.nomeMedicamento FROM ItemCompra ic LEFT JOIN Medicamento m ON ic.codigoMedicamento = m.codigoMedicamento WHERE ic.codigoNotaCompra = ?");
             stmt.setInt(1, codigoNotaCompra);
             rs = stmt.executeQuery();
 
@@ -31,6 +31,7 @@ public class ItensComprasDAO {
                 ic.setQtdMedicamento(rs.getInt("qtdMedicamento"));
                 ic.setValorUnitMedicamento(rs.getDouble("valorUnitMedicamento"));
                 ic.setValorTotMedicamento(rs.getDouble("valorTotMedicamento"));
+                ic.setNomeMedicamento(rs.getString("nomeMedicamento"));
                 itens.add(ic);
             }
         } catch (SQLException e) {

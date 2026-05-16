@@ -113,8 +113,8 @@ public class Login extends javax.swing.JFrame {
         Usuario user;
         user = dao.verificaUsuario(jTLogin.getText());
 
-        if (user.verificarSenha(String.valueOf(jPSenha.getPassword()))) {
-            PaginaInicial p = new PaginaInicial();
+        if (user != null && user.verificarSenha(String.valueOf(jPSenha.getPassword()))) {
+            PaginaInicial p = new PaginaInicial(user);
             p.setVisible(true);
             this.dispose();
         } else {

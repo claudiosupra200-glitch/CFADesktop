@@ -28,7 +28,7 @@ public class UsuarioDAO {
                 u.setStatusUsuario(rs.getString("statusUsuario"));
                 u.setNomeUsuario(rs.getString("nomeUsuario"));
                 u.setLoginUsuario(rs.getString("loginUsuario"));
-                u.setSenhaUsuario(rs.getString("senhaUsuario") != null ? rs.getString("senhaUsuario").trim() : null);
+                u.setSenhaUsuario(rs.getString("senhaUsuario"));
                 u.setEmailUsuario(rs.getString("emailUsuario"));
                 u.setTipoUsuario(rs.getString("tipoUsuario"));
                 u.setImagemUsuario(rs.getString("imagemUsuario"));
@@ -49,7 +49,7 @@ public class UsuarioDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("INSERT INTO Usuario (nomeUsuario, loginUsuario, senhaUsuario, emailUsuario, tipoUsuario, imagemUsuario, statusUsuario) VALUES (?,?,?,?,?,?,'ATIVO')");
+            stmt = con.prepareStatement("INSERT INTO Usuario (nomeUsuario, loginUsuario, senhaUsuario, emailUsuario, tipoUsuario, imagemUsuario) VALUES (?,?,?,?,?,?)");
             stmt.setString(1, u.getNomeUsuario());
             stmt.setString(2, u.getLoginUsuario());
             stmt.setString(3, u.getSenhaUsuario());
@@ -114,33 +114,33 @@ public class UsuarioDAO {
         return u != null && u.verificarSenha(pass);
     }
 
-    public Usuario verificaUsuario (String login){
+    public Usuario verificaUsuario(String login) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
         ResultSet rs = null;
-        List<Usuario> usuarios = new ArrayList<>();
-        Usuario u = new Usuario();
-        
+        Usuario u = null;
+
         try {
-            stmt = con.prepareStatement("SELECT * FROM Usuario where loginUsuario = ?");
+            stmt = con.prepareStatement("SELECT * FROM Usuario WHERE loginUsuario = ? AND statusUsuario = 'ATIVO'");
             stmt.setString(1, login);
             rs = stmt.executeQuery();
-            
-            while(rs.next()){
+
+            if (rs.next()) {
+                u = new Usuario();
                 u.setCodigoUsuario(rs.getInt("codigoUsuario"));
+                u.setStatusUsuario(rs.getString("statusUsuario"));
                 u.setNomeUsuario(rs.getString("nomeUsuario"));
                 u.setLoginUsuario(rs.getString("loginUsuario"));
                 u.setSenhaUsuario(rs.getString("senhaUsuario"));
+                u.setEmailUsuario(rs.getString("emailUsuario"));
                 u.setTipoUsuario(rs.getString("tipoUsuario"));
-                usuarios.add(u);               
+                u.setImagemUsuario(rs.getString("imagemUsuario"));
             }
-            return u;
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Falha ao obter dados: " + e);
-        
-        }finally{
+            JOptionPane.showMessageDialog(null, "Erro ao buscar usuário: " + e);
+        } finally {
             Conexao.closeConnection(con, stmt, rs);
         }
-        return null;
+        return u;
     }
 }

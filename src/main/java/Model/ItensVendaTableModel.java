@@ -9,7 +9,7 @@ import javax.swing.table.AbstractTableModel;
 public class ItensVendaTableModel extends AbstractTableModel {
 
     private final List<ItensVenda> dados = new ArrayList<>();
-    private String[] colunas = {"ID Item", "ID Venda", "Medicamento", "Quantidade", "Valor Unitário", "Valor Total"};
+    private String[] colunas = {"Medicamento", "Quantidade", "Valor Unitário", "Valor Total"};
 
     @Override
     public String getColumnName(int column) {
@@ -30,16 +30,12 @@ public class ItensVendaTableModel extends AbstractTableModel {
     public Object getValueAt(int linha, int coluna) {
         switch (coluna) {
             case 0:
-                return dados.get(linha).getCodigoItemVenda();
+                return dados.get(linha).getNomeMedicamento() != null ? dados.get(linha).getNomeMedicamento() : dados.get(linha).getCodigoMedicamento();
             case 1:
-                return dados.get(linha).getCodigoNotaVenda();
-            case 2:
-                return dados.get(linha).getCodigoMedicamento();
-            case 3:
                 return dados.get(linha).getQtdMedicamento();
-            case 4:
+            case 2:
                 return dados.get(linha).getValorUnitMedicamento();
-            case 5:
+            case 3:
                 return dados.get(linha).getValorTotMedicamento();
         }
         return null;

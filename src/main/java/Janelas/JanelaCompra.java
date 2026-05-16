@@ -26,6 +26,7 @@ public class JanelaCompra extends javax.swing.JFrame {
     FornecedorTableModel modelF = new FornecedorTableModel();
     MedicamentoTableModel modelM = new MedicamentoTableModel();
     ItensCompraTableModel modelI = new ItensCompraTableModel();
+    private Objeto.Compra compraExistente;
     
     public JanelaCompra() {
         Janelas.StyleConfig.apply();
@@ -38,8 +39,20 @@ public class JanelaCompra extends javax.swing.JFrame {
         jTItensCompras.setModel(modelI);
         
         jCFornecedor.addActionListener(e -> atualizarTabelaMedicamentos());
-        
-        
+    }
+
+    public JanelaCompra(Objeto.Compra c) {
+        this();
+        this.compraExistente = c;
+        if (c != null) {
+            jTFormaPagamento.setText(c.getFormaPagamento());
+            jCFornecedor.setSelectedItem(c.getNomeFornecedor());
+            jCFornecedor.setEnabled(false);
+            jButton1.setEnabled(false); // Comprar
+            jButton3.setEnabled(false); // Adicionar
+            modelI.recarregaTabela(c.getCodigoNotaCompra());
+            jLTotal.setText(String.format("%.2f", c.getTotalCompra()));
+        }
     }
     
     public JanelaCompra(FornecedorTableModel modelF) {
@@ -125,6 +138,7 @@ public class JanelaCompra extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
+        jBVerInfo = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jTFormaPagamento = new javax.swing.JTextField();
 
@@ -250,6 +264,15 @@ public class JanelaCompra extends javax.swing.JFrame {
             }
         });
 
+        jBVerInfo.setText("Ver Informações");
+        jBVerInfo.addActionListener(evt -> {
+            if (compraExistente != null) {
+                new JanelaInformacoesCompra(compraExistente).setVisible(true);
+            } else {
+                JOptionPane.showMessageDialog(this, "Esta compra ainda não foi salva!");
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -270,7 +293,9 @@ public class JanelaCompra extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(jBVerInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap())
@@ -292,7 +317,8 @@ public class JanelaCompra extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jBVerInfo, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
@@ -394,6 +420,7 @@ public class JanelaCompra extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
+    private javax.swing.JButton jBVerInfo;
     private javax.swing.JComboBox<String> jCFornecedor;
     private javax.swing.JLabel jLTotal;
     private javax.swing.JLabel jLabel1;

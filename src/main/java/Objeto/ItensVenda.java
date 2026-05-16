@@ -8,6 +8,15 @@ public class ItensVenda {
     private int qtdMedicamento;
     private double valorUnitMedicamento;
     private double valorTotMedicamento;
+    private String nomeMedicamento;
+
+    public String getNomeMedicamento() {
+        return nomeMedicamento;
+    }
+
+    public void setNomeMedicamento(String nomeMedicamento) {
+        this.nomeMedicamento = nomeMedicamento;
+    }
 
     public int getCodigoItemVenda() {
         return codigoItemVenda;

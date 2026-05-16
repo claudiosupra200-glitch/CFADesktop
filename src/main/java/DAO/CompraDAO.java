@@ -19,7 +19,7 @@ public class CompraDAO {
         List<Compra> compras = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * FROM NotaCompra");
+            stmt = con.prepareStatement("SELECT nc.*, f.nomeFornecedor FROM NotaCompra nc LEFT JOIN Fornecedor f ON nc.codigoFornecedor = f.codigoFornecedor");
             rs = stmt.executeQuery();
 
             while (rs.next()) {
@@ -29,6 +29,7 @@ public class CompraDAO {
                 c.setTotalCompra(rs.getDouble("totalCompra"));
                 c.setStatusCompra(rs.getString("statusCompra"));
                 c.setCodigoFornecedor(rs.getInt("codigoFornecedor"));
+                c.setNomeFornecedor(rs.getString("nomeFornecedor"));
                 c.setFormaPagamento(rs.getString("formaPagamento"));
                 c.setDataExclusaoNotaCompra(rs.getTimestamp("dataExclusaoNotaCompra"));
                 c.setUsuarioExclusaoNotaCompra(rs.getString("usuarioExclusaoNotaCompra"));
