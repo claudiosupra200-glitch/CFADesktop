@@ -705,7 +705,7 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jSVendasMouseClicked
 
     private void jBCadastrarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarMedActionPerformed
-        JanelaMedicamento cad = new JanelaMedicamento(modeloM);
+        JanelaCadastroMedicamento cad = new JanelaCadastroMedicamento(modeloM);
         cad.setVisible(true);
     }//GEN-LAST:event_jBCadastrarMedActionPerformed
 

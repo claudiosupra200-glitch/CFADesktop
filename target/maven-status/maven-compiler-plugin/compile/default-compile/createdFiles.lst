@@ -1,4 +1,3 @@
-Janelas\JanelaMedicamento$6.class
 Janelas\PaginaInicial$13.class
 Objeto\Drogaria.class
 Janelas\JanelaAtualizaDrogaria$4.class
@@ -10,7 +9,6 @@ Model\FornecedorTableModel.class
 Janelas\ImageSelector.class
 Model\VendaTableModel.class
 Janelas\JanelaItensCompras.class
-Janelas\JanelaMedicamento$3.class
 Janelas\JanelaInformacoesVenda.class
 Janelas\JanelaUsuario$3.class
 Janelas\PaginaInicial$10.class
@@ -21,9 +19,9 @@ Janelas\JanelaInformacoesCompra.class
 Janelas\PaginaInicial$8.class
 Objeto\ItensCompra.class
 Janelas\JanelaDrogaria$2.class
+Janelas\JanelaCadastroMedicamento$1.class
 Objeto\Fornecedor.class
 Model\MedicamentoTableModel.class
-Janelas\JanelaMedicamento$1.class
 Janelas\JanelaCompra$2.class
 Objeto\Compra.class
 DAO\MedicamentoDAO.class
@@ -47,7 +45,7 @@ Janelas\PaginaInicial$7.class
 Janelas\JanelaDrogaria.class
 Janelas\JanelaCompra$4.class
 Model\ItensCompraTableModel.class
-Janelas\JanelaMedicamento$2.class
+Janelas\JanelaCadastroMedicamento.class
 Janelas\JanelaFornecedor$1.class
 Janelas\JanelaCompra.class
 Janelas\JanelaCompra$1.class
@@ -55,7 +53,6 @@ Objeto\Usuario.class
 Janelas\PaginaInicial$14.class
 Janelas\JanelaAtualizaMedicamento$1.class
 Janelas\Login$2.class
-Janelas\JanelaMedicamento.class
 Janelas\JanelaAtualizaFornecedor$3.class
 Janelas\PaginaInicial$11.class
 Janelas\PaginaInicial$17.class
@@ -63,7 +60,6 @@ BD\Conexao.class
 Janelas\JanelaAtualizaDrogaria$3.class
 Janelas\JanelaUsuario$2.class
 Janelas\JanelaFornecedor.class
-Janelas\JanelaMedicamento$4.class
 Janelas\PaginaInicial$2.class
 Model\UsuarioTableModel.class
 DAO\ItensComprasDAO.class
@@ -77,12 +73,13 @@ Janelas\PaginaInicial$9.class
 DAO\FornecedorDAO.class
 Janelas\JanelaAtualizaFornecedor.class
 Janelas\PaginaInicial$18.class
+Janelas\JanelaCadastroMedicamento$2.class
 Janelas\JanelaAtualizaFornecedor$2.class
 Janelas\JanelaAtualizaDrogaria$2.class
-Janelas\JanelaMedicamento$5.class
 Objeto\Venda.class
 Janelas\PaginaInicial$12.class
 Janelas\PaginaInicial$4.class
+Janelas\JanelaCadastroMedicamento$3.class
 Janelas\Login$3.class
 Janelas\JanelaUsuario$4.class
 Janelas\JanelaFornecedor$2.class
