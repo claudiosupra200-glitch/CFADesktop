@@ -53,9 +53,9 @@ public class JanelaCadastroMedicamento extends javax.swing.JFrame {
     private void initComponents() {
 
         jPCabecalho = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jSeparator1 = new javax.swing.JSeparator();
+        jLTitulo = new javax.swing.JLabel();
+        jLSubtitulo = new javax.swing.JLabel();
+        jSEspacamento = new javax.swing.JSeparator();
         jPTextos = new javax.swing.JPanel();
         jLDescricao = new javax.swing.JLabel();
         jTDescricaoMed = new javax.swing.JTextField();
@@ -76,11 +76,11 @@ public class JanelaCadastroMedicamento extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("Cadastro de Medicamento");
+        jLTitulo.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jLTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLTitulo.setText("Cadastro de Medicamento");
 
-        jLabel9.setText("Cadastre um novo produto farmacêutico no catálogo da distribuidora.");
+        jLSubtitulo.setText("Cadastre um novo produto farmacêutico no catálogo da distribuidora.");
 
         javax.swing.GroupLayout jPCabecalhoLayout = new javax.swing.GroupLayout(jPCabecalho);
         jPCabecalho.setLayout(jPCabecalhoLayout);
@@ -89,22 +89,22 @@ public class JanelaCadastroMedicamento extends javax.swing.JFrame {
             .addGroup(jPCabecalhoLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(jPCabecalhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel9, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLSubtitulo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPCabecalhoLayout.createSequentialGroup()
                         .addGroup(jPCabecalhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(jSEspacamento, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLTitulo, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addContainerGap())))
         );
         jPCabecalhoLayout.setVerticalGroup(
             jPCabecalhoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPCabecalhoLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel1)
+                .addComponent(jLTitulo)
                 .addGap(18, 18, 18)
-                .addComponent(jLabel9)
+                .addComponent(jLSubtitulo)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jSEspacamento, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -293,15 +293,15 @@ public class JanelaCadastroMedicamento extends javax.swing.JFrame {
     private javax.swing.JLabel jLDescricao;
     private javax.swing.JLabel jLNome;
     private javax.swing.JLabel jLStatus;
+    private javax.swing.JLabel jLSubtitulo;
+    private javax.swing.JLabel jLTitulo;
     private javax.swing.JLabel jLValorCompra;
     private javax.swing.JLabel jLValorVenda;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JLabel jLidFornecedor;
     private javax.swing.JPanel jPBotoes;
     private javax.swing.JPanel jPCabecalho;
     private javax.swing.JPanel jPTextos;
-    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSEspacamento;
     private javax.swing.JTextField jTCatalogoMedicamento;
     private javax.swing.JTextField jTDescricaoMed;
     private javax.swing.JTextField jTNomeMedicamento;

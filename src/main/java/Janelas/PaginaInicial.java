@@ -732,7 +732,7 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jBDeletarForActionPerformed
 
     private void jBCadastrarForActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarForActionPerformed
-        JanelaFornecedor jf = new JanelaFornecedor(modeloF);
+        JanelaCadastroFornecedor jf = new JanelaCadastroFornecedor();
         jf.setVisible(true);
     }//GEN-LAST:event_jBCadastrarForActionPerformed
 
@@ -757,7 +757,7 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jBDeletarDroActionPerformed
 
     private void jBDeletarComActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBDeletarComActionPerformed
-        // TODO add your handling code here:
+     
     }//GEN-LAST:event_jBDeletarComActionPerformed
 
     private void jBCadastrarComActionPerformed(java.awt.event.ActionEvent evt) {
