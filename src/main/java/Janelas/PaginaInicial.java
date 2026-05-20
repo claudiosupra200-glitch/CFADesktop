@@ -741,7 +741,7 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jTabbedPane1MouseClicked
 
     private void jBCadastrarDroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarDroActionPerformed
-        JanelaDrogaria jd = new JanelaDrogaria(modeloD);
+        JanelaCadastroDrogaria jd = new JanelaCadastroDrogaria(modeloD);
         jd.setVisible(true);     
     }//GEN-LAST:event_jBCadastrarDroActionPerformed
 
