@@ -58,7 +58,7 @@ public class DrogariaDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("INSERT INTO Drogaria (nomeDrogaria, ieDrogaria, estadoDrogaria, cidadeDrogaria, cepDrogaria, numeroDrogaria, complementoDrogaria, ruaDrogaria, bairroDrogaria, cnpjDrogaria, imagemDrogaria) VALUES (?,?,?,?,?,?,?,?,?,?,?)");
+            stmt = con.prepareStatement("INSERT INTO Drogaria (nomeDrogaria, ieDrogaria, estadoDrogaria, cidadeDrogaria, cepDrogaria, numeroDrogaria, complementoDrogaria, ruaDrogaria, bairroDrogaria, cnpjDrogaria,statusDrogaria, imagemDrogaria) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)");
             stmt.setString(1, d.getNomeDrogaria());
             stmt.setString(2, d.getIeDrogaria());
             stmt.setString(3, d.getEstadoDrogaria());
@@ -69,7 +69,8 @@ public class DrogariaDAO {
             stmt.setString(8, d.getRuaDrogaria());
             stmt.setString(9, d.getBairroDrogaria());
             stmt.setString(10, d.getCnpjDrogaria());
-            stmt.setString(11, d.getImagemDrogaria());
+            stmt.setString(11, d.getStatusDrogaria());
+            stmt.setString(12, d.getImagemDrogaria());
 
             stmt.execute();
             JOptionPane.showMessageDialog(null, "Drogaria cadastrada com sucesso!");
