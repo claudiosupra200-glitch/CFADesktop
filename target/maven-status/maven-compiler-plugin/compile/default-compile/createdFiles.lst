@@ -29,6 +29,7 @@ Janelas\JanelaAtualizaMedicamento.class
 Janelas\JanelaInformacoesCompra.class
 Janelas\JanelaAtualizaMedicamento$1.class
 Janelas\Login$2.class
+Janelas\JanelaAtualizarDrogaria$1.class
 Janelas\PaginaInicial$8.class
 Objeto\ItensCompra.class
 Janelas\JanelaAtualizaFornecedor$3.class
@@ -36,6 +37,7 @@ Janelas\JanelaCadastroMedicamento$1.class
 Janelas\PaginaInicial$11.class
 Janelas\PaginaInicial$17.class
 Objeto\Fornecedor.class
+Janelas\JanelaAtualizarDrogaria.class
 Model\MedicamentoTableModel.class
 BD\Conexao.class
 Janelas\JanelaUsuario$2.class
@@ -70,7 +72,6 @@ Janelas\JanelaCompra$3.class
 Objeto\Venda.class
 Janelas\PaginaInicial$16.class
 Janelas\JanelaUsuario$1.class
-Janelas\JanelaAtualizaDrogaria.class
 Janelas\JanelaVenda.class
 Janelas\PaginaInicial$12.class
 Janelas\PaginaInicial$4.class
@@ -80,7 +81,6 @@ Janelas\Login$3.class
 Janelas\JanelaUsuario$4.class
 Janelas\JanelaAtualizaFornecedor$4.class
 DAO\ItensVendaDAO.class
-Janelas\JanelaAtualizaDrogaria$1.class
 DAO\DrogariaDAO.class
 Janelas\JanelaAtualizaFornecedor$1.class
 Model\CompraTableModel.class

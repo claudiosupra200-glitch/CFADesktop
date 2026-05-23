@@ -650,7 +650,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         int linhaSelecionada = jTDrogaria.getSelectedRow();
         if (linhaSelecionada != -1){
             Drogaria drogariaSelecionada = modeloD.pegaDadosLinha(linhaSelecionada);
-            JanelaAtualizaDrogaria jd = new JanelaAtualizaDrogaria(modeloD, drogariaSelecionada);
+            JanelaAtualizarDrogaria jd = new JanelaAtualizarDrogaria(modeloD, drogariaSelecionada);
             jd.setVisible(true);
         } else {
             JOptionPane.showMessageDialog(this, "Selecione uma drogaria!");
