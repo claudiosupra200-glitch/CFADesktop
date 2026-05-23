@@ -72,20 +72,6 @@
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Group type="102" alignment="1" attributes="0">
-                      <EmptySpace min="0" pref="101" max="32767" attributes="0"/>
-                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Group type="102" attributes="0">
-                              <Component id="jBCadastrarMed" min="-2" pref="218" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
-                              <Component id="jBDeletarMed" min="-2" pref="209" max="-2" attributes="0"/>
-                              <EmptySpace max="32767" attributes="0"/>
-                              <Component id="jBAtualizarMed" min="-2" pref="195" max="-2" attributes="0"/>
-                          </Group>
-                          <Component id="jSMedicamentos" min="-2" pref="744" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace min="-2" pref="109" max="-2" attributes="0"/>
-                  </Group>
                   <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" attributes="0">
@@ -100,6 +86,20 @@
                           </Group>
                       </Group>
                       <EmptySpace max="32767" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="1" attributes="0">
+                      <EmptySpace min="0" pref="101" max="32767" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Component id="jBCadastrarMed" min="-2" pref="218" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Component id="jBAtualizarMed" min="-2" pref="195" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Component id="jBDeletarMed" min="-2" pref="209" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="jSMedicamentos" min="-2" pref="744" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="109" max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -117,11 +117,11 @@
                       <Component id="jSMedicamentos" min="-2" pref="360" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="jBDeletarMed" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                           <Component id="jBCadastrarMed" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                           <Component id="jBAtualizarMed" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                          <Component id="jBDeletarMed" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="35" pref="71" max="32767" attributes="0"/>
+                      <EmptySpace pref="71" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -186,7 +186,7 @@
             </Component>
             <Component class="javax.swing.JButton" name="jBAtualizarMed">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Atualizar Informa&#xe7;&#xf5;es"/>
+                <Property name="text" type="java.lang.String" value="Editar Medicamento"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jBAtualizarMedActionPerformed"/>
@@ -206,20 +206,6 @@
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Group type="102" alignment="1" attributes="0">
-                      <EmptySpace min="0" pref="101" max="32767" attributes="0"/>
-                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Group type="102" alignment="0" attributes="0">
-                              <Component id="jBCadastrarFor" min="-2" pref="218" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
-                              <Component id="jBDeletarFor" min="-2" pref="209" max="-2" attributes="0"/>
-                              <EmptySpace max="32767" attributes="0"/>
-                              <Component id="jBAtualizarFor" min="-2" pref="195" max="-2" attributes="0"/>
-                          </Group>
-                          <Component id="jSFornecedores" alignment="0" min="-2" pref="744" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace min="-2" pref="109" max="-2" attributes="0"/>
-                  </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
@@ -234,6 +220,20 @@
                           </Group>
                       </Group>
                       <EmptySpace max="32767" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="1" attributes="0">
+                      <EmptySpace min="0" pref="101" max="32767" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="jBCadastrarFor" min="-2" pref="218" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Component id="jBAtualizarFor" min="-2" pref="195" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Component id="jBDeletarFor" min="-2" pref="209" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="jSFornecedores" alignment="0" min="-2" pref="744" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="109" max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -251,11 +251,11 @@
                       <Component id="jSFornecedores" min="-2" pref="360" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="jBDeletarFor" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                           <Component id="jBCadastrarFor" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                           <Component id="jBAtualizarFor" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                          <Component id="jBDeletarFor" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="35" pref="71" max="32767" attributes="0"/>
+                      <EmptySpace pref="71" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -320,7 +320,7 @@
             </Component>
             <Component class="javax.swing.JButton" name="jBAtualizarFor">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Atualizar Informa&#xe7;&#xf5;es"/>
+                <Property name="text" type="java.lang.String" value="Editar Fornecedor"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jBAtualizarForActionPerformed"/>
@@ -340,20 +340,6 @@
           <Layout>
             <DimensionLayout dim="0">
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Group type="102" alignment="1" attributes="0">
-                      <EmptySpace min="0" pref="101" max="32767" attributes="0"/>
-                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                          <Group type="102" alignment="0" attributes="0">
-                              <Component id="jBCadastrarDro" min="-2" pref="218" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
-                              <Component id="jBDeletarDro" min="-2" pref="209" max="-2" attributes="0"/>
-                              <EmptySpace max="32767" attributes="0"/>
-                              <Component id="jBAtualizarDro" min="-2" pref="195" max="-2" attributes="0"/>
-                          </Group>
-                          <Component id="jSDrogaria" alignment="0" min="-2" pref="744" max="-2" attributes="0"/>
-                      </Group>
-                      <EmptySpace min="-2" pref="109" max="-2" attributes="0"/>
-                  </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="0" attributes="0">
@@ -368,6 +354,20 @@
                           </Group>
                       </Group>
                       <EmptySpace max="32767" attributes="0"/>
+                  </Group>
+                  <Group type="102" alignment="1" attributes="0">
+                      <EmptySpace min="0" pref="101" max="32767" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="jBCadastrarDro" min="-2" pref="218" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Component id="jBAtualizarDro" min="-2" pref="195" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Component id="jBDeletarDro" min="-2" pref="209" max="-2" attributes="0"/>
+                          </Group>
+                          <Component id="jSDrogaria" alignment="0" min="-2" pref="744" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="109" max="-2" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -385,11 +385,11 @@
                       <Component id="jSDrogaria" min="-2" pref="360" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="32" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="jBDeletarDro" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                           <Component id="jBCadastrarDro" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                           <Component id="jBAtualizarDro" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
+                          <Component id="jBDeletarDro" alignment="3" min="-2" pref="32" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace min="35" pref="71" max="32767" attributes="0"/>
+                      <EmptySpace pref="71" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -454,7 +454,7 @@
             </Component>
             <Component class="javax.swing.JButton" name="jBAtualizarDro">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Atualizar Informa&#xe7;&#xf5;es"/>
+                <Property name="text" type="java.lang.String" value="Editar Drogaria"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jBAtualizarDroActionPerformed"/>
@@ -476,15 +476,15 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
                       <EmptySpace min="0" pref="101" max="32767" attributes="0"/>
-                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jSCompras" alignment="0" min="-2" pref="744" max="-2" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="jBCadastrarCom" min="-2" pref="218" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
-                              <Component id="jBDeletarCom" min="-2" pref="209" max="-2" attributes="0"/>
-                              <EmptySpace max="32767" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="jBAtualizarCom" min="-2" pref="195" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Component id="jBDeletarCom" min="-2" pref="209" max="-2" attributes="0"/>
                           </Group>
-                          <Component id="jSCompras" alignment="0" min="-2" pref="744" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="109" max="-2" attributes="0"/>
                   </Group>
@@ -572,7 +572,7 @@
             </Container>
             <Component class="javax.swing.JButton" name="jBCadastrarCom">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Cadastrar Compra"/>
+                <Property name="text" type="java.lang.String" value="Nova Requisi&#xe7;&#xe3;o de Compra"/>
               </Properties>
             </Component>
             <Component class="javax.swing.JButton" name="jBDeletarCom">
@@ -585,7 +585,7 @@
             </Component>
             <Component class="javax.swing.JButton" name="jBAtualizarCom">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Atualizar Informa&#xe7;&#xf5;es"/>
+                <Property name="text" type="java.lang.String" value="Editar Compra"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jBAtualizarComActionPerformed"/>
@@ -607,15 +607,15 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
                       <EmptySpace min="0" pref="101" max="32767" attributes="0"/>
-                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="jSVendas" alignment="0" min="-2" pref="744" max="-2" attributes="0"/>
                           <Group type="102" alignment="0" attributes="0">
                               <Component id="jBCadastrarVen" min="-2" pref="218" max="-2" attributes="0"/>
-                              <EmptySpace min="-2" pref="59" max="-2" attributes="0"/>
-                              <Component id="jBDeletarVen" min="-2" pref="209" max="-2" attributes="0"/>
-                              <EmptySpace max="32767" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
                               <Component id="jBAtualizarVen" min="-2" pref="195" max="-2" attributes="0"/>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Component id="jBDeletarVen" min="-2" pref="209" max="-2" attributes="0"/>
                           </Group>
-                          <Component id="jSVendas" alignment="0" min="-2" pref="744" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="109" max="-2" attributes="0"/>
                   </Group>
@@ -703,7 +703,8 @@
             </Container>
             <Component class="javax.swing.JButton" name="jBCadastrarVen">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Cadastrar Venda"/>
+                <Property name="text" type="java.lang.String" value="Nova Requisi&#xe7;&#xe3;o de Venda"/>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
             <Component class="javax.swing.JButton" name="jBDeletarVen">
@@ -713,7 +714,7 @@
             </Component>
             <Component class="javax.swing.JButton" name="jBAtualizarVen">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Atualizar Informa&#xe7;&#xf5;es"/>
+                <Property name="text" type="java.lang.String" value="Editar Venda"/>
               </Properties>
               <Events>
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jBAtualizarVenActionPerformed"/>

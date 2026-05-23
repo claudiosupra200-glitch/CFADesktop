@@ -1,185 +1,170 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Objeto;
 
-/**
- *
- * @author arthur.mpenteado
- */
+import java.sql.Date;
+import java.sql.Timestamp;
+
 public class Fornecedor {
 
-    private int idfornecedor;
-    private String nomefornecedor;
-    private String cnpj;
-    private int inscricaoEstadual;
-    private String rua;
-    private int numero;
-    private String complemento;
-    private String bairro;
-    private String cep;
-    private String cidade;
-    private String estado;
+    private int codigoFornecedor;
+    private String nomeFornecedor;
+    private String ieFornecedor;
+    private String estadoFornecedor;
+    private String cidadeFornecedor;
+    private String cepFornecedor;
+    private String numeroFornecedor;
+    private String complementoFornecedor;
+    private String ruaFornecedor;
+    private String bairroFornecedor;
+    private String cnpjFornecedor;
+    private Date dataCadastroFornecedor;
+    private String statusFornecedor;
+    private String imagemFornecedor;
+    private Timestamp dataExclusaoFornecedor;
+    private String usuarioExclusaoFornecedor;
+    private String justificativaExclusaoFornecedor;
 
+    public int getCodigoFornecedor() {
+        return codigoFornecedor;
+    }
 
-
-    /**
-     * @return the id
-     */
     public int getIdFornecedor() {
-        return idfornecedor;
+        return codigoFornecedor;
     }
 
-    /**
-     * @param id the id to set
-     */
-    public void setIdFornecedor(int idfornecedor) {
-        this.idfornecedor = idfornecedor;
+    public void setCodigoFornecedor(int codigoFornecedor) {
+        this.codigoFornecedor = codigoFornecedor;
     }
 
-    /**
-     * @return the nome
-     */
     public String getNomeFornecedor() {
-        return nomefornecedor;
+        return nomeFornecedor;
     }
 
-    /**
-     * @param nome the nome to set
-     */
-    public void setNomeFornecedor(String nomefornecedor) {
-        this.nomefornecedor = nomefornecedor;
+    public void setNomeFornecedor(String nomeFornecedor) {
+        this.nomeFornecedor = nomeFornecedor;
     }
 
-    /**
-     * @return the cnpj
-     */
-    public String getCnpj() {
-        return cnpj;
+    public String getIeFornecedor() {
+        return ieFornecedor;
     }
 
-    /**
-     * @param cnpj the cnpj to set
-     */
-    public void setCnpj(String cnpj) {
-        this.cnpj = cnpj;
+    public void setIeFornecedor(String ieFornecedor) {
+        this.ieFornecedor = ieFornecedor;
     }
 
-    /**
-     * @return the inscricaoEstadual
-     */
-    public int getInscricaoEstadual() {
-        return inscricaoEstadual;
+    public String getEstadoFornecedor() {
+        return estadoFornecedor;
     }
 
-    /**
-     * @param inscricaoEstadual the inscricaoEstadual to set
-     */
-    public void setInscricaoEstadual(int inscricaoEstadual) {
-        this.inscricaoEstadual = inscricaoEstadual;
+    public void setEstadoFornecedor(String estadoFornecedor) {
+        this.estadoFornecedor = estadoFornecedor;
     }
 
-    /**
-     * @return the cidade
-     */
-    public String getCidade() {
-        return cidade;
+    public String getCidadeFornecedor() {
+        return cidadeFornecedor;
     }
 
-    /**
-     * @param cidade the cidade to set
-     */
-    public void setCidade(String cidade) {
-        this.cidade = cidade;
+    public void setCidadeFornecedor(String cidadeFornecedor) {
+        this.cidadeFornecedor = cidadeFornecedor;
     }
 
-    /**
-     * @return the estado
-     */
-    public String getEstado() {
-        return estado;
+    public String getCepFornecedor() {
+        return cepFornecedor;
     }
 
-    /**
-     * @param estado the estado to set
-     */
-    public void setEstado(String estado) {
-        this.estado = estado;
+    public void setCepFornecedor(String cepFornecedor) {
+        this.cepFornecedor = cepFornecedor;
     }
 
-    /**
-     * @return the rua
-     */
-    public String getRua() {
-        return rua;
+    public String getNumeroFornecedor() {
+        return numeroFornecedor;
     }
 
-    /**
-     * @param rua the rua to set
-     */
-    public void setRua(String rua) {
-        this.rua = rua;
+    public void setNumeroFornecedor(String numeroFornecedor) {
+        this.numeroFornecedor = numeroFornecedor;
     }
 
-    /**
-     * @return the numero
-     */
-    public int getNumero() {
-        return numero;
+    public String getComplementoFornecedor() {
+        return complementoFornecedor;
     }
 
-    /**
-     * @param numero the numero to set
-     */
-    public void setNumero(int numero) {
-        this.numero = numero;
+    public void setComplementoFornecedor(String complementoFornecedor) {
+        this.complementoFornecedor = complementoFornecedor;
     }
 
-    /**
-     * @return the complemento
-     */
-    public String getComplemento() {
-        return complemento;
+    public String getRuaFornecedor() {
+        return ruaFornecedor;
     }
 
-    /**
-     * @param complemento the complemento to set
-     */
-    public void setComplemento(String complemento) {
-        this.complemento = complemento;
+    public void setRuaFornecedor(String ruaFornecedor) {
+        this.ruaFornecedor = ruaFornecedor;
     }
 
-    /**
-     * @return the bairro
-     */
-    public String getBairro() {
-        return bairro;
+    public String getBairroFornecedor() {
+        return bairroFornecedor;
     }
 
-    /**
-     * @param bairro the bairro to set
-     */
-    public void setBairro(String bairro) {
-        this.bairro = bairro;
+    public void setBairroFornecedor(String bairroFornecedor) {
+        this.bairroFornecedor = bairroFornecedor;
     }
 
-    /**
-     * @return the cep
-     */
-    public String getCep() {
-        return cep;
+    public String getCnpjFornecedor() {
+        return cnpjFornecedor;
     }
 
-    /**
-     * @param cep the cep to set
-     */
-    public void setCep(String cep) {
-        this.cep = cep;
+    public void setCnpjFornecedor(String cnpjFornecedor) {
+        this.cnpjFornecedor = cnpjFornecedor;
     }
-   
+
+    public Date getDataCadastroFornecedor() {
+        return dataCadastroFornecedor;
+    }
+
+    public void setDataCadastroFornecedor(Date dataCadastroFornecedor) {
+        this.dataCadastroFornecedor = dataCadastroFornecedor;
+    }
+
+    public String getStatusFornecedor() {
+        return statusFornecedor;
+    }
+
+    public void setStatusFornecedor(String statusFornecedor) {
+        this.statusFornecedor = statusFornecedor;
+    }
+
+    public String getImagemFornecedor() {
+        return imagemFornecedor;
+    }
+
+    public void setImagemFornecedor(String imagemFornecedor) {
+        this.imagemFornecedor = imagemFornecedor;
+    }
+
+    public Timestamp getDataExclusaoFornecedor() {
+        return dataExclusaoFornecedor;
+    }
+
+    public void setDataExclusaoFornecedor(Timestamp dataExclusaoFornecedor) {
+        this.dataExclusaoFornecedor = dataExclusaoFornecedor;
+    }
+
+    public String getUsuarioExclusaoFornecedor() {
+        return usuarioExclusaoFornecedor;
+    }
+
+    public void setUsuarioExclusaoFornecedor(String usuarioExclusaoFornecedor) {
+        this.usuarioExclusaoFornecedor = usuarioExclusaoFornecedor;
+    }
+
+    public String getJustificativaExclusaoFornecedor() {
+        return justificativaExclusaoFornecedor;
+    }
+
+    public void setJustificativaExclusaoFornecedor(String justificativaExclusaoFornecedor) {
+        this.justificativaExclusaoFornecedor = justificativaExclusaoFornecedor;
+    }
+
     @Override
-public String toString() {
-    return nomefornecedor;
-}
+    public String toString() {
+        return nomeFornecedor;
+    }
 }

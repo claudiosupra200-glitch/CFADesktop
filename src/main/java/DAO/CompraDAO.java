@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package DAO;
 
 import BD.Conexao;
@@ -13,13 +9,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
-/**
- *
- * @author claudio.ncjunior
- */
+
 public class CompraDAO {
-    
-    
+
     public List<Compra> read() {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
@@ -27,69 +19,70 @@ public class CompraDAO {
         List<Compra> compras = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * FROM tbl_compras");
+            stmt = con.prepareStatement("SELECT nc.*, f.nomeFornecedor FROM NotaCompra nc LEFT JOIN Fornecedor f ON nc.codigoFornecedor = f.codigoFornecedor");
             rs = stmt.executeQuery();
 
             while (rs.next()) {
                 Compra c = new Compra();
-                c.setIdCompra(rs.getInt("idCompra"));
-                c.setNumeroNotaFiscal(rs.getInt("numeroNotaFiscal"));
-                c.setDataCompra(rs.getString("dataCompra"));
-                c.setDataEntrega(rs.getString("dataEntrega"));
-                c.setTotalNota(rs.getString("totalNota"));
+                c.setCodigoNotaCompra(rs.getInt("codigoNotaCompra"));
+                c.setDataCompra(rs.getDate("dataCompra"));
+                c.setTotalCompra(rs.getDouble("totalCompra"));
+                c.setStatusCompra(rs.getString("statusCompra"));
+                c.setCodigoFornecedor(rs.getInt("codigoFornecedor"));
+                c.setNomeFornecedor(rs.getString("nomeFornecedor"));
                 c.setFormaPagamento(rs.getString("formaPagamento"));
+                c.setDataExclusaoNotaCompra(rs.getTimestamp("dataExclusaoNotaCompra"));
+                c.setUsuarioExclusaoNotaCompra(rs.getString("usuarioExclusaoNotaCompra"));
+                c.setJustificativaExclusaoNotaCompra(rs.getString("justificativaExclusaoNotaCompra"));
                 compras.add(c);
             }
+            return compras;
 
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Falha ao obter dados" + e);
+            JOptionPane.showMessageDialog(null, "Falha ao obter dados: " + e);
         } finally {
             Conexao.closeConnection(con, stmt, rs);
         }
-
-        return compras;
+        return null;
     }
 
-    public void create(Compra c) {
+    public int create(Compra c) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
+        ResultSet rs = null;
+        int id = -1;
 
         try {
-            stmt = con.prepareStatement("INSERT INTO tbl_compras (numeroNotaFiscal, dataCompra, dataEntrega, totalNota, formaPagamento, VALUES (?,?,?,?,?)");
-            stmt.setInt(1, c.getNumeroNotaFiscal());
-            stmt.setString(2, c.getDataCompra());
-            stmt.setString(3, c.getDataEntrega());
-            stmt.setString(4, c.getTotalNota());
-            stmt.setString(5, c.getFormaPagamento());
-           
+            stmt = con.prepareStatement("INSERT INTO NotaCompra (codigoFornecedor, formaPagamento) VALUES (?,?)", PreparedStatement.RETURN_GENERATED_KEYS);
+            stmt.setInt(1, c.getCodigoFornecedor());
+            stmt.setString(2, c.getFormaPagamento());
+
             stmt.execute();
-            JOptionPane.showMessageDialog(null, "Compra cadastrada com sucesso!");
+            rs = stmt.getGeneratedKeys();
+            if (rs.next()) {
+                id = rs.getInt(1);
+            }
 
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Falha ao cadastrar: " + e);
+            JOptionPane.showMessageDialog(null, "Falha ao cadastrar compra: " + e);
         } finally {
-            Conexao.closeConnection(con, stmt);
+            Conexao.closeConnection(con, stmt, rs);
         }
+        return id;
     }
 
-    public void updtae(Compra c) {
+    public void updateStatus(int id, String status) {
         Connection con = Conexao.getConnection();
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("UPDATE tbl_compras SET numeroNotaFisca = ?, dataCompra = ?, totalNota = ?, formaPagamento = ?, WHERE idCompra = ?)");
-            stmt.setInt(1, c.getNumeroNotaFiscal());
-            stmt.setString(2, c.getDataCompra());
-            stmt.setString(3, c.getDataEntrega());
-            stmt.setString(4, c.getTotalNota());
-            stmt.setString(5, c.getFormaPagamento());
-            stmt.setInt(6, c.getIdCompra());
-           
-            stmt.execute();
-            JOptionPane.showMessageDialog(null, "Compra atualizada com sucesso!");
+            stmt = con.prepareStatement("UPDATE NotaCompra SET statusCompra = ? WHERE codigoNotaCompra = ?");
+            stmt.setString(1, status);
+            stmt.setInt(2, id);
+            stmt.executeUpdate();
 
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Falha ao atualizar: " + e);
+            JOptionPane.showMessageDialog(null, "Falha ao atualizar status da compra: " + e);
         } finally {
             Conexao.closeConnection(con, stmt);
         }
@@ -100,14 +93,16 @@ public class CompraDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("DELETE FROM tbl_compras where idCompra = ?");
-            stmt.setInt(1, c.getIdCompra());
+            stmt = con.prepareStatement("UPDATE NotaCompra SET statusCompra = 'EXCLUIDA', dataExclusaoNotaCompra = CURRENT_TIMESTAMP, usuarioExclusaoNotaCompra = ?, justificativaExclusaoNotaCompra = ? WHERE codigoNotaCompra = ?");
+            stmt.setString(1, c.getUsuarioExclusaoNotaCompra());
+            stmt.setString(2, c.getJustificativaExclusaoNotaCompra());
+            stmt.setInt(3, c.getCodigoNotaCompra());
 
-            stmt.execute();
-            JOptionPane.showMessageDialog(null, "Compra removida com sucesso!");
+            stmt.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Compra excluída com sucesso!");
 
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Falha ao remover: " + e);
+            JOptionPane.showMessageDialog(null, "Falha ao excluir: " + e);
         } finally {
             Conexao.closeConnection(con, stmt);
         }

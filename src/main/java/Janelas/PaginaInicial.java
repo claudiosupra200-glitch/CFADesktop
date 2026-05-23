@@ -4,19 +4,18 @@
  */
 package Janelas;
 
-import BD.Conexao;
 import DAO.FornecedorDAO;
 import DAO.MedicamentoDAO;
 import DAO.DrogariaDAO;
-import DAO.CompraDAO;
 import Model.DrogariaTableModel;
 import Model.FornecedorTableModel;
 import Model.MedicamentoTableModel;
 import Model.CompraTableModel;
+import Model.VendaTableModel;
 import Objeto.Fornecedor;
 import Objeto.Medicamento;
 import Objeto.Drogaria;
-import Objeto.Compra;
+import Objeto.Usuario;
 import javax.swing.JOptionPane;
 /**
  *
@@ -28,13 +27,14 @@ public class PaginaInicial extends javax.swing.JFrame {
     FornecedorTableModel modeloF = new FornecedorTableModel();
     DrogariaTableModel modeloD = new DrogariaTableModel();
     CompraTableModel modeloC = new CompraTableModel();
-    
-
+    VendaTableModel modeloV = new VendaTableModel();
     /**
      * Creates new form PaginaInicial
      */
     public PaginaInicial() {
+        Janelas.StyleConfig.apply();
         initComponents();
+        Janelas.StyleConfig.setupWindow(this);
 
         jTFornecedores.setModel(modeloF);
         modeloF.recarregaTabela();
@@ -44,9 +44,22 @@ public class PaginaInicial extends javax.swing.JFrame {
         modeloD.recarregaTabela();
         jTCompras.setModel(modeloC);
         modeloC.recarregaTabela();
+        jTVendas.setModel(modeloV);
+        modeloV.recarregaTabela();
         
-        
+        // Estilização sofisticada das tabelas
+        jTMedicamentos.setRowHeight(35);
+        jTFornecedores.setRowHeight(35);
+        jTDrogaria.setRowHeight(35);
+        jTCompras.setRowHeight(35);
+        jTVendas.setRowHeight(35);
+    }
 
+    public PaginaInicial(Usuario u) {
+        this();
+        if (u != null) {
+            jLNomeUsuario.setText("Bem-vindo, " + u.getNomeUsuario());
+        }
     }
 
     /**
@@ -156,7 +169,7 @@ public class PaginaInicial extends javax.swing.JFrame {
             }
         });
 
-        jBAtualizarMed.setText("Atualizar Informações");
+        jBAtualizarMed.setText("Editar Medicamento");
         jBAtualizarMed.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jBAtualizarMedActionPerformed(evt);
@@ -167,17 +180,6 @@ public class PaginaInicial extends javax.swing.JFrame {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(0, 101, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jBCadastrarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(59, 59, 59)
-                        .addComponent(jBDeletarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jBAtualizarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jSMedicamentos, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(109, 109, 109))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
@@ -189,6 +191,17 @@ public class PaginaInicial extends javax.swing.JFrame {
                         .addGap(352, 352, 352)
                         .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(0, 101, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jBCadastrarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jBAtualizarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jBDeletarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jSMedicamentos, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(109, 109, 109))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -203,10 +216,10 @@ public class PaginaInicial extends javax.swing.JFrame {
                 .addComponent(jSMedicamentos, javax.swing.GroupLayout.PREFERRED_SIZE, 360, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(32, 32, 32)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jBDeletarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jBCadastrarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jBAtualizarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(35, 71, Short.MAX_VALUE))
+                    .addComponent(jBAtualizarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBDeletarMed, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(71, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Medicamentos", jPanel1);
@@ -252,7 +265,7 @@ public class PaginaInicial extends javax.swing.JFrame {
             }
         });
 
-        jBAtualizarFor.setText("Atualizar Informações");
+        jBAtualizarFor.setText("Editar Fornecedor");
         jBAtualizarFor.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jBAtualizarForActionPerformed(evt);
@@ -263,17 +276,6 @@ public class PaginaInicial extends javax.swing.JFrame {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addGap(0, 101, Short.MAX_VALUE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jBCadastrarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(59, 59, 59)
-                        .addComponent(jBDeletarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jBAtualizarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jSFornecedores, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(109, 109, 109))
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
@@ -285,6 +287,17 @@ public class PaginaInicial extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jTPesquisarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addGap(0, 101, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addComponent(jBCadastrarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jBAtualizarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jBDeletarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jSFornecedores, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(109, 109, 109))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -299,10 +312,10 @@ public class PaginaInicial extends javax.swing.JFrame {
                 .addComponent(jSFornecedores, javax.swing.GroupLayout.PREFERRED_SIZE, 360, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(32, 32, 32)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jBDeletarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jBCadastrarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jBAtualizarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(35, 71, Short.MAX_VALUE))
+                    .addComponent(jBAtualizarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBDeletarFor, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(71, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Fornecedores", jPanel2);
@@ -348,7 +361,7 @@ public class PaginaInicial extends javax.swing.JFrame {
             }
         });
 
-        jBAtualizarDro.setText("Atualizar Informações");
+        jBAtualizarDro.setText("Editar Drogaria");
         jBAtualizarDro.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jBAtualizarDroActionPerformed(evt);
@@ -359,17 +372,6 @@ public class PaginaInicial extends javax.swing.JFrame {
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addGap(0, 101, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(jBCadastrarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(59, 59, 59)
-                        .addComponent(jBDeletarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jBAtualizarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jSDrogaria, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(109, 109, 109))
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel3Layout.createSequentialGroup()
@@ -381,6 +383,17 @@ public class PaginaInicial extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jTPesquisarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 349, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                .addGap(0, 101, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(jBCadastrarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jBAtualizarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jBDeletarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jSDrogaria, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(109, 109, 109))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -395,10 +408,10 @@ public class PaginaInicial extends javax.swing.JFrame {
                 .addComponent(jSDrogaria, javax.swing.GroupLayout.PREFERRED_SIZE, 360, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(32, 32, 32)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jBDeletarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jBCadastrarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jBAtualizarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(35, 71, Short.MAX_VALUE))
+                    .addComponent(jBAtualizarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jBDeletarDro, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(71, Short.MAX_VALUE))
         );
 
         jTabbedPane1.addTab("Drogarias", jPanel3);
@@ -430,7 +443,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         ));
         jSCompras.setViewportView(jTCompras);
 
-        jBCadastrarCom.setText("Cadastrar Compra");
+        jBCadastrarCom.setText("Nova Requisição de Compra");
 
         jBDeletarCom.setText("Cancelar Compra");
         jBDeletarCom.addActionListener(new java.awt.event.ActionListener() {
@@ -439,7 +452,7 @@ public class PaginaInicial extends javax.swing.JFrame {
             }
         });
 
-        jBAtualizarCom.setText("Atualizar Informações");
+        jBAtualizarCom.setText("Editar Compra");
         jBAtualizarCom.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jBAtualizarComActionPerformed(evt);
@@ -452,14 +465,14 @@ public class PaginaInicial extends javax.swing.JFrame {
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                 .addGap(0, 101, Short.MAX_VALUE)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jSCompras, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addComponent(jBCadastrarCom, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(59, 59, 59)
-                        .addComponent(jBDeletarCom, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jBAtualizarCom, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jSCompras, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addComponent(jBAtualizarCom, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jBDeletarCom, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(109, 109, 109))
             .addGroup(jPanel4Layout.createSequentialGroup()
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -521,11 +534,12 @@ public class PaginaInicial extends javax.swing.JFrame {
         ));
         jSVendas.setViewportView(jTVendas);
 
-        jBCadastrarVen.setText("Cadastrar Venda");
+        jBCadastrarVen.setText("Nova Requisição de Venda");
+        jBCadastrarVen.setToolTipText("");
 
         jBDeletarVen.setText("Cancelar Venda");
 
-        jBAtualizarVen.setText("Atualizar Informações");
+        jBAtualizarVen.setText("Editar Venda");
         jBAtualizarVen.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jBAtualizarVenActionPerformed(evt);
@@ -538,14 +552,14 @@ public class PaginaInicial extends javax.swing.JFrame {
             jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
                 .addGap(0, 101, Short.MAX_VALUE)
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jSVendas, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel5Layout.createSequentialGroup()
                         .addComponent(jBCadastrarVen, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(59, 59, 59)
-                        .addComponent(jBDeletarVen, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jBAtualizarVen, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addComponent(jSVendas, javax.swing.GroupLayout.PREFERRED_SIZE, 744, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addComponent(jBAtualizarVen, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jBDeletarVen, javax.swing.GroupLayout.PREFERRED_SIZE, 209, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(109, 109, 109))
             .addGroup(jPanel5Layout.createSequentialGroup()
                 .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -620,7 +634,8 @@ public class PaginaInicial extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jBLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBLogoutActionPerformed
-        // TODO add your handling code here:
+        new Login().setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jBLogoutActionPerformed
 
     private void jBAtualizarComActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBAtualizarComActionPerformed
@@ -635,7 +650,7 @@ public class PaginaInicial extends javax.swing.JFrame {
         int linhaSelecionada = jTDrogaria.getSelectedRow();
         if (linhaSelecionada != -1){
             Drogaria drogariaSelecionada = modeloD.pegaDadosLinha(linhaSelecionada);
-            JanelaAtualizaDrogaria jd = new JanelaAtualizaDrogaria(modeloD, drogariaSelecionada);
+            JanelaAtualizarDrogaria jd = new JanelaAtualizarDrogaria(modeloD, drogariaSelecionada);
             jd.setVisible(true);
         } else {
             JOptionPane.showMessageDialog(this, "Selecione uma drogaria!");
@@ -655,7 +670,6 @@ public class PaginaInicial extends javax.swing.JFrame {
         } else {
             JOptionPane.showMessageDialog(this, "Selecione uma drogaria!");
         }
-
     }//GEN-LAST:event_jBAtualizarForActionPerformed
 
     private void jTPesquisarForActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTPesquisarForActionPerformed
@@ -671,9 +685,6 @@ public class PaginaInicial extends javax.swing.JFrame {
         } else{
             JOptionPane.showMessageDialog(this, "Selecione um medicamento!");
         }
-        
-
-
     }//GEN-LAST:event_jBAtualizarMedActionPerformed
 
     private void jTPesquisarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTPesquisarMedActionPerformed
@@ -690,16 +701,12 @@ public class PaginaInicial extends javax.swing.JFrame {
 
     private void jSVendasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jSVendasMouseClicked
         if (jTVendas.getSelectedRow() != -1) {
-
         }
     }//GEN-LAST:event_jSVendasMouseClicked
 
     private void jBCadastrarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarMedActionPerformed
-        JanelaMedicamento cad = new JanelaMedicamento(modeloM);
+        JanelaCadastroMedicamento cad = new JanelaCadastroMedicamento(modeloM);
         cad.setVisible(true);
-       
-
-
     }//GEN-LAST:event_jBCadastrarMedActionPerformed
 
     private void jBDeletarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBDeletarMedActionPerformed
@@ -725,9 +732,8 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jBDeletarForActionPerformed
 
     private void jBCadastrarForActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarForActionPerformed
-        JanelaFornecedor jf = new JanelaFornecedor(modeloF);
+        JanelaCadastroFornecedor jf = new JanelaCadastroFornecedor();
         jf.setVisible(true);
-
     }//GEN-LAST:event_jBCadastrarForActionPerformed
 
     private void jTabbedPane1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTabbedPane1MouseClicked
@@ -735,9 +741,8 @@ public class PaginaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_jTabbedPane1MouseClicked
 
     private void jBCadastrarDroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBCadastrarDroActionPerformed
-        JanelaDrogaria jd = new JanelaDrogaria(modeloD);
-        jd.setVisible(true);
-        
+        JanelaCadastroDrogaria jd = new JanelaCadastroDrogaria(modeloD);
+        jd.setVisible(true);     
     }//GEN-LAST:event_jBCadastrarDroActionPerformed
 
     private void jBDeletarDroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBDeletarDroActionPerformed
@@ -745,52 +750,59 @@ public class PaginaInicial extends javax.swing.JFrame {
             Drogaria d = modeloD.pegaDadosLinha(jTDrogaria.getSelectedRow());
             DrogariaDAO dao = new DrogariaDAO();
             dao.delete(d);
-            modeloD.recarregaTabela();
-            
+            modeloD.recarregaTabela();      
         } else {
             JOptionPane.showMessageDialog(this, "Selecione uma drogaria!");
         }
     }//GEN-LAST:event_jBDeletarDroActionPerformed
 
     private void jBDeletarComActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBDeletarComActionPerformed
-        // TODO add your handling code here:
+     
     }//GEN-LAST:event_jBDeletarComActionPerformed
+
+    private void jBCadastrarComActionPerformed(java.awt.event.ActionEvent evt) {
+        JanelaCompra jc = new JanelaCompra();
+        jc.setVisible(true);
+    }
+
+    private void jBCadastrarVenActionPerformed(java.awt.event.ActionEvent evt) {
+        JanelaVenda jv = new JanelaVenda();
+        jv.setVisible(true);
+    }
+
+    private void jBVerInfoComActionPerformed(java.awt.event.ActionEvent evt) {
+        int linha = jTCompras.getSelectedRow();
+        if (linha != -1) {
+            Objeto.Compra c = modeloC.pegaDadosLinha(linha);
+            new JanelaInformacoesCompra(c).setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecione uma compra!");
+        }
+    }
+
+    private void jBVerInfoVenActionPerformed(java.awt.event.ActionEvent evt) {
+        int linha = jTVendas.getSelectedRow();
+        if (linha != -1) {
+            Objeto.Venda v = modeloV.pegaDadosLinha(linha);
+            new JanelaInformacoesVenda(v).setVisible(true);
+        } else {
+            JOptionPane.showMessageDialog(this, "Selecione uma venda!");
+        }
+    }
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(PaginaInicial.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(PaginaInicial.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(PaginaInicial.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(PaginaInicial.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
+        Janelas.StyleConfig.apply();
+        
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new PaginaInicial().setVisible(true);
+                new PaginaInicial(null).setVisible(true);
             }
         });
     }
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jBAtualizarCom;
     private javax.swing.JButton jBAtualizarDro;

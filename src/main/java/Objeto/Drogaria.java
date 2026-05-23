@@ -1,167 +1,166 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Objeto;
 
-/**
- *
- * @author arthur.mpenteado
- */
+import java.sql.Date;
+import java.sql.Timestamp;
+
 public class Drogaria {
-    private int idDrogaria;
+
+    private int codigoDrogaria;
     private String nomeDrogaria;
-    private String cnpj;
-    private String rua;
-    private int numero;
-    private String complemento;
-    private String bairro;
-    private String cep;
-    private String cidade;
-    private String estado;
+    private String ieDrogaria;
+    private String estadoDrogaria;
+    private String cidadeDrogaria;
+    private String cepDrogaria;
+    private String numeroDrogaria;
+    private String complementoDrogaria;
+    private String ruaDrogaria;
+    private String bairroDrogaria;
+    private String cnpjDrogaria;
+    private Date dataCadastroDrogaria;
+    private String statusDrogaria;
+    private String imagemDrogaria;
+    private Timestamp dataExclusaoDrogaria;
+    private String usuarioExclusaoDrogaria;
+    private String justificativaExclusaoDrogaria;
 
-    /**
-     * @return the id
-     */
-    
+    public int getCodigoDrogaria() {
+        return codigoDrogaria;
+    }
 
-    /**
-     * @return the nomeDrogaria
-     */
+    public void setCodigoDrogaria(int codigoDrogaria) {
+        this.codigoDrogaria = codigoDrogaria;
+    }
+
     public String getNomeDrogaria() {
         return nomeDrogaria;
     }
 
-    /**
-     * @param nomeDrogaria the nomeDrogaria to set
-     */
     public void setNomeDrogaria(String nomeDrogaria) {
         this.nomeDrogaria = nomeDrogaria;
     }
 
-    /**
-     * @return the cnpj
-     */
-    public String getCnpj() {
-        return cnpj;
+    public String getIeDrogaria() {
+        return ieDrogaria;
     }
 
-    /**
-     * @param cnpj the cnpj to set
-     */
-    public void setCnpj(String cnpj) {
-        this.cnpj = cnpj;
+    public void setIeDrogaria(String ieDrogaria) {
+        this.ieDrogaria = ieDrogaria;
     }
 
-    /**
-     * @return the rua
-     */
-    public String getRua() {
-        return rua;
+    public String getEstadoDrogaria() {
+        return estadoDrogaria;
     }
 
-    /**
-     * @param rua the rua to set
-     */
-    public void setRua(String rua) {
-        this.rua = rua;
+    public void setEstadoDrogaria(String estadoDrogaria) {
+        this.estadoDrogaria = estadoDrogaria;
     }
 
-    /**
-     * @return the numero
-     */
-    public int getNumero() {
-        return numero;
+    public String getCidadeDrogaria() {
+        return cidadeDrogaria;
     }
 
-    /**
-     * @param numero the numero to set
-     */
-    public void setNumero(int numero) {
-        this.numero = numero;
+    public void setCidadeDrogaria(String cidadeDrogaria) {
+        this.cidadeDrogaria = cidadeDrogaria;
     }
 
-    /**
-     * @return the complemento
-     */
-    public String getComplemento() {
-        return complemento;
+    public String getCepDrogaria() {
+        return cepDrogaria;
     }
 
-    /**
-     * @param complemento the complemento to set
-     */
-    public void setComplemento(String complemento) {
-        this.complemento = complemento;
+    public void setCepDrogaria(String cepDrogaria) {
+        this.cepDrogaria = cepDrogaria;
     }
 
-    /**
-     * @return the bairro
-     */
-    public String getBairro() {
-        return bairro;
+    public String getNumeroDrogaria() {
+        return numeroDrogaria;
     }
 
-    /**
-     * @param bairro the bairro to set
-     */
-    public void setBairro(String bairro) {
-        this.bairro = bairro;
+    public void setNumeroDrogaria(String numeroDrogaria) {
+        this.numeroDrogaria = numeroDrogaria;
     }
 
-    /**
-     * @return the cep
-     */
-    public String getCep() {
-        return cep;
+    public String getComplementoDrogaria() {
+        return complementoDrogaria;
     }
 
-    /**
-     * @param cep the cep to set
-     */
-    public void setCep(String cep) {
-        this.cep = cep;
+    public void setComplementoDrogaria(String complementoDrogaria) {
+        this.complementoDrogaria = complementoDrogaria;
     }
 
-    /**
-     * @return the cidade
-     */
-    public String getCidade() {
-        return cidade;
+    public String getRuaDrogaria() {
+        return ruaDrogaria;
     }
 
-    /**
-     * @param cidade the cidade to set
-     */
-    public void setCidade(String cidade) {
-        this.cidade = cidade;
+    public void setRuaDrogaria(String ruaDrogaria) {
+        this.ruaDrogaria = ruaDrogaria;
     }
 
-    /**
-     * @return the estado
-     */
-    public String getEstado() {
-        return estado;
+    public String getBairroDrogaria() {
+        return bairroDrogaria;
     }
 
-    /**
-     * @param estado the estado to set
-     */
-    public void setEstado(String estado) {
-        this.estado = estado;
+    public void setBairroDrogaria(String bairroDrogaria) {
+        this.bairroDrogaria = bairroDrogaria;
     }
 
-    /**
-     * @return the idDrogaria
-     */
-    public int getIdDrogaria() {
-        return idDrogaria;
+    public String getCnpjDrogaria() {
+        return cnpjDrogaria;
     }
 
-    /**
-     * @param idDrogaria the idDrogaria to set
-     */
-    public void setIdDrogaria(int idDrogaria) {
-        this.idDrogaria = idDrogaria;
+    public void setCnpjDrogaria(String cnpjDrogaria) {
+        this.cnpjDrogaria = cnpjDrogaria;
+    }
+
+    public Date getDataCadastroDrogaria() {
+        return dataCadastroDrogaria;
+    }
+
+    public void setDataCadastroDrogaria(Date dataCadastroDrogaria) {
+        this.dataCadastroDrogaria = dataCadastroDrogaria;
+    }
+
+    public String getStatusDrogaria() {
+        return statusDrogaria;
+    }
+
+    public void setStatusDrogaria(String statusDrogaria) {
+        this.statusDrogaria = statusDrogaria;
+    }
+
+    public String getImagemDrogaria() {
+        return imagemDrogaria;
+    }
+
+    public void setImagemDrogaria(String imagemDrogaria) {
+        this.imagemDrogaria = imagemDrogaria;
+    }
+
+    public Timestamp getDataExclusaoDrogaria() {
+        return dataExclusaoDrogaria;
+    }
+
+    public void setDataExclusaoDrogaria(Timestamp dataExclusaoDrogaria) {
+        this.dataExclusaoDrogaria = dataExclusaoDrogaria;
+    }
+
+    public String getUsuarioExclusaoDrogaria() {
+        return usuarioExclusaoDrogaria;
+    }
+
+    public void setUsuarioExclusaoDrogaria(String usuarioExclusaoDrogaria) {
+        this.usuarioExclusaoDrogaria = usuarioExclusaoDrogaria;
+    }
+
+    public String getJustificativaExclusaoDrogaria() {
+        return justificativaExclusaoDrogaria;
+    }
+
+    public void setJustificativaExclusaoDrogaria(String justificativaExclusaoDrogaria) {
+        this.justificativaExclusaoDrogaria = justificativaExclusaoDrogaria;
+    }
+
+    @Override
+    public String toString() {
+        return nomeDrogaria;
     }
 }

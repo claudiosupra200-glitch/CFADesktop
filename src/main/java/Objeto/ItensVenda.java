@@ -1,108 +1,68 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Objeto;
 
-/**
- *
- * @author arthur.mpenteado
- */
 public class ItensVenda {
-    public class ItensCompra {
-    
-    private int idItemVenda;
-    private int idVenda;
-    private int idMedicamento;
-    private int quantidade;
-    private Double valorUnitario;
-    private Double valorTotal;
 
-        /**
-         * @return the idItemVenda
-         */
-        public int getIdItemVenda() {
-            return idItemVenda;
-        }
+    private int codigoItemVenda;
+    private int codigoNotaVenda;
+    private int codigoMedicamento;
+    private int qtdMedicamento;
+    private double valorUnitMedicamento;
+    private double valorTotMedicamento;
+    private String nomeMedicamento;
 
-        /**
-         * @param idItemVenda the idItemVenda to set
-         */
-        public void setIdItemVenda(int idItemVenda) {
-            this.idItemVenda = idItemVenda;
-        }
+    public String getNomeMedicamento() {
+        return nomeMedicamento;
+    }
 
-        /**
-         * @return the idVenda
-         */
-        public int getIdVenda() {
-            return idVenda;
-        }
+    public void setNomeMedicamento(String nomeMedicamento) {
+        this.nomeMedicamento = nomeMedicamento;
+    }
 
-        /**
-         * @param idVenda the idVenda to set
-         */
-        public void setIdVenda(int idVenda) {
-            this.idVenda = idVenda;
-        }
+    public int getCodigoItemVenda() {
+        return codigoItemVenda;
+    }
 
-        /**
-         * @return the idMedicamento
-         */
-        public int getIdMedicamento() {
-            return idMedicamento;
-        }
+    public void setCodigoItemVenda(int codigoItemVenda) {
+        this.codigoItemVenda = codigoItemVenda;
+    }
 
-        /**
-         * @param idMedicamento the idMedicamento to set
-         */
-        public void setIdMedicamento(int idMedicamento) {
-            this.idMedicamento = idMedicamento;
-        }
+    public int getCodigoNotaVenda() {
+        return codigoNotaVenda;
+    }
 
-        /**
-         * @return the quantidade
-         */
-        public int getQuantidade() {
-            return quantidade;
-        }
+    public void setCodigoNotaVenda(int codigoNotaVenda) {
+        this.codigoNotaVenda = codigoNotaVenda;
+    }
 
-        /**
-         * @param quantidade the quantidade to set
-         */
-        public void setQuantidade(int quantidade) {
-            this.quantidade = quantidade;
-        }
+    public int getCodigoMedicamento() {
+        return codigoMedicamento;
+    }
 
-        /**
-         * @return the valorUnitario
-         */
-        public Double getValorUnitario() {
-            return valorUnitario;
-        }
+    public void setCodigoMedicamento(int codigoMedicamento) {
+        this.codigoMedicamento = codigoMedicamento;
+    }
 
-        /**
-         * @param valorUnitario the valorUnitario to set
-         */
-        public void setValorUnitario(Double valorUnitario) {
-            this.valorUnitario = valorUnitario;
-        }
+    public int getQtdMedicamento() {
+        return qtdMedicamento;
+    }
 
-        /**
-         * @return the valorTotal
-         */
-        public Double getValorTotal() {
-            return valorTotal;
-        }
+    public void setQtdMedicamento(int qtdMedicamento) {
+        this.qtdMedicamento = qtdMedicamento;
+    }
 
-        /**
-         * @param valorTotal the valorTotal to set
-         */
-        public void setValorTotal(Double valorTotal) {
-            this.valorTotal = valorTotal;
-        }
+    public double getValorUnitMedicamento() {
+        return valorUnitMedicamento;
+    }
 
-   
-}
+    public void setValorUnitMedicamento(double valorUnitMedicamento) {
+        this.valorUnitMedicamento = valorUnitMedicamento;
+    }
 
+    public double getValorTotMedicamento() {
+        return valorTotMedicamento;
+    }
+
+    public void setValorTotMedicamento(double valorTotMedicamento) {
+        this.valorTotMedicamento = valorTotMedicamento;
+    }
 }

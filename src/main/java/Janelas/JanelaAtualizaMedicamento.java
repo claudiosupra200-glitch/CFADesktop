@@ -7,7 +7,6 @@ package Janelas;
 import DAO.MedicamentoDAO;
 import Objeto.Medicamento;
 import Model.MedicamentoTableModel;
-import Janelas.PaginaInicial;
 
 /**
  *
@@ -23,6 +22,7 @@ public class JanelaAtualizaMedicamento extends javax.swing.JFrame {
      */
     public JanelaAtualizaMedicamento() {
         initComponents();
+        setLocationRelativeTo(null);
 
     }
 
@@ -38,13 +38,17 @@ public class JanelaAtualizaMedicamento extends javax.swing.JFrame {
         initComponents();
         this.modelo = modelo;
 
-        m.setIdMedicamento(medicamento.getIdMedicamento());
+        m.setCodigoMedicamento(medicamento.getCodigoMedicamento());
 
-        jTDescricaoMed.setText(medicamento.getDescricao());
-        jTDataCompraMed.setText(medicamento.getDataUltimaCompra());
-        jTQuantidadeMed.setText(String.valueOf(medicamento.getQuantidadeEstoque()));
-        jTValorCompraMed.setText(String.valueOf(medicamento.getValorCusto()));
-        jTValorVendaMed.setText(String.valueOf(medicamento.getValorVenda()));
+        jTNomeMed.setText(medicamento.getNomeMedicamento());
+        jTDescricaoMed.setText(medicamento.getDescricaoMedicamento());
+        jTDataCompraMed.setText(String.valueOf(medicamento.getDataUltimaCompraMedicamento()));
+        jTQuantidadeMed.setText(String.valueOf(medicamento.getQtdEstoqueMedicamento()));
+        jTValorCompraMed.setText(String.valueOf(medicamento.getValorCustoMedicamento()));
+        jTValorVendaMed.setText(String.valueOf(medicamento.getValorVendaMedicamento()));
+        jTCatalogoMed.setText(String.valueOf(medicamento.getCodigoCatalogoMedicamento()));
+        jTImagemMed.setText(medicamento.getImagemMedicamento());
+        jTStatusMed.setText(medicamento.getStatusMedicamento());
 
     }
 
@@ -69,6 +73,14 @@ public class JanelaAtualizaMedicamento extends javax.swing.JFrame {
         jTValorVendaMed = new javax.swing.JTextField();
         jTValorCompraMed = new javax.swing.JTextField();
         jBSalvarMed = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
+        jTNomeMed = new javax.swing.JTextField();
+        jLabel8 = new javax.swing.JLabel();
+        jTCatalogoMed = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        jTImagemMed = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        jTStatusMed = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -90,6 +102,18 @@ public class JanelaAtualizaMedicamento extends javax.swing.JFrame {
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel6.setText("Valor Venda:");
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel7.setText("Nome:");
+
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel8.setText("Catálogo:");
+
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel9.setText("Imagem:");
+
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel10.setText("Status:");
 
         jTDescricaoMed.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -135,6 +159,20 @@ public class JanelaAtualizaMedicamento extends javax.swing.JFrame {
                             .addComponent(jTValorVendaMed, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE))))
                 .addContainerGap())
             .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel7)
+                    .addComponent(jLabel8)
+                    .addComponent(jLabel9)
+                    .addComponent(jLabel10))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jTNomeMed)
+                    .addComponent(jTCatalogoMed)
+                    .addComponent(jTImagemMed)
+                    .addComponent(jTStatusMed))
+                .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
                 .addGap(174, 174, 174)
                 .addComponent(jBSalvarMed)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -160,7 +198,23 @@ public class JanelaAtualizaMedicamento extends javax.swing.JFrame {
                     .addComponent(jLabel6)
                     .addComponent(jTValorVendaMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jTValorCompraMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(52, 52, 52)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel7)
+                    .addComponent(jTNomeMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(13, 13, 13)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel8)
+                    .addComponent(jTCatalogoMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(13, 13, 13)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel9)
+                    .addComponent(jTImagemMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(13, 13, 13)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel10)
+                    .addComponent(jTStatusMed, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
                 .addComponent(jBSalvarMed)
                 .addContainerGap(81, Short.MAX_VALUE))
         );
@@ -175,11 +229,15 @@ public class JanelaAtualizaMedicamento extends javax.swing.JFrame {
     private void jBSalvarMedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jBSalvarMedActionPerformed
         MedicamentoDAO dao = new MedicamentoDAO();
 
-        m.setDescricao(jTDescricaoMed.getText());
-        m.setDataUltimaCompra(jTDataCompraMed.getText());
-        m.setQuantidadeEstoque(Integer.parseInt(jTQuantidadeMed.getText()));
-        m.setValorCusto(Double.parseDouble(jTValorCompraMed.getText().replace(",", ".")));
-        m.setValorVenda(Double.parseDouble(jTValorVendaMed.getText().replace(",", ".")));
+        m.setNomeMedicamento(jTNomeMed.getText());
+        m.setDescricaoMedicamento(jTDescricaoMed.getText());
+        m.setDataUltimaCompraMedicamento(java.sql.Date.valueOf(jTDataCompraMed.getText()));
+        m.setQtdEstoqueMedicamento(Integer.parseInt(jTQuantidadeMed.getText()));
+        m.setValorCustoMedicamento(Double.parseDouble(jTValorCompraMed.getText().replace(",", ".")));
+        m.setValorVendaMedicamento(Double.parseDouble(jTValorVendaMed.getText().replace(",", ".")));
+        m.setCodigoCatalogoMedicamento(Integer.parseInt(jTCatalogoMed.getText()));
+        m.setImagemMedicamento(jTImagemMed.getText());
+        m.setStatusMedicamento(jTStatusMed.getText());
 
         dao.update(m);
         modelo.recarregaTabela();
@@ -233,8 +291,16 @@ public class JanelaAtualizaMedicamento extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JTextField jTDataCompraMed;
     private javax.swing.JTextField jTDescricaoMed;
+    private javax.swing.JTextField jTNomeMed;
+    private javax.swing.JTextField jTCatalogoMed;
+    private javax.swing.JTextField jTImagemMed;
+    private javax.swing.JTextField jTStatusMed;
     private javax.swing.JTextField jTQuantidadeMed;
     private javax.swing.JTextField jTValorCompraMed;
     private javax.swing.JTextField jTValorVendaMed;

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Model;
 
 import DAO.MedicamentoDAO;
@@ -10,14 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
-/**
- *
- * @author claudio.ncjunior
- */
 public class MedicamentoTableModel extends AbstractTableModel {
 
     public List<Medicamento> dados = new ArrayList<>();
-    private String[] colunas = {"Descrição", "DataCompra", "Estoque", "ValorCusto", "ValorVenda"};
+    private String[] colunas = {"Código", "Nome", "Fornecedor", "Quantidade em estoque", "Valor de Compra", "Valor de Venda", "Status"};
 
     @Override
     public String getColumnName(int column) {
@@ -36,45 +28,50 @@ public class MedicamentoTableModel extends AbstractTableModel {
 
     @Override
     public Object getValueAt(int linha, int coluna) {
+        Medicamento m = dados.get(linha);
         switch (coluna) {
-
             case 0:
-                return dados.get(linha).getDescricao();
+                return m.getCodigoMedicamento();
             case 1:
-                return dados.get(linha).getDataUltimaCompra();
+                return m.getNomeMedicamento();
             case 2:
-                return dados.get(linha).getQuantidadeEstoque();
+                return m.getCodigoCatalogoMedicamento(); // Representa o Fornecedor
             case 3:
-                return dados.get(linha).getValorCusto();
+                return m.getQtdEstoque();
             case 4:
-                return dados.get(linha).getValorVenda();
+                return String.format("R$ %.2f", m.getValorCompra());
             case 5:
-                return dados.get(linha).getFornecedor();
+                return String.format("R$ %.2f", m.getValorVenda());
+            case 6:
+                return m.getStatusMedicamento();
         }
         return null;
     }
 
     @Override
     public void setValueAt(Object valor, int linha, int coluna) {
+        Medicamento m = dados.get(linha);
         switch (coluna) {
-
+            case 0:
+                m.setCodigoMedicamento((int) valor);
+                break;
             case 1:
-                dados.get(linha).setDescricao((String) valor);
+                m.setNomeMedicamento((String) valor);
                 break;
             case 2:
-                dados.get(linha).setDataUltimaCompra((String) valor);
+                m.setCodigoCatalogoMedicamento((int) valor);
                 break;
             case 3:
-                dados.get(linha).setQuantidadeEstoque(Integer.parseInt((String) valor));
+                m.setQtdEstoque((int) valor);
                 break;
             case 4:
-                dados.get(linha).setValorCusto(Double.parseDouble((String) valor));
+                m.setValorCompra((double) valor);
                 break;
             case 5:
-                dados.get(linha).setValorVenda(Double.parseDouble((String) valor));
+                m.setValorVenda((double) valor);
                 break;
             case 6:
-                dados.get(linha).setFornecedor(Integer.parseInt((String) valor));
+                m.setStatusMedicamento((String) valor);
                 break;
         }
         this.fireTableRowsUpdated(linha, linha);
@@ -95,11 +92,12 @@ public class MedicamentoTableModel extends AbstractTableModel {
     }
 
     private void lerDados() {
-        MedicamentoDAO mdao = new MedicamentoDAO();
-
-        for (Medicamento m : mdao.read()) {
-            this.addLinha(m);
-
+        MedicamentoDAO dao = new MedicamentoDAO();
+        List<Medicamento> lista = dao.read();
+        if (lista != null) {
+            for (Medicamento m : lista) {
+                this.addLinha(m);
+            }
         }
         this.fireTableDataChanged();
     }
@@ -109,5 +107,4 @@ public class MedicamentoTableModel extends AbstractTableModel {
         lerDados();
         this.fireTableDataChanged();
     }
-
 }

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Model;
 
 import DAO.ItensComprasDAO;
@@ -10,14 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
-/**
- *
- * @author arthur.mpenteado
- */
 public class ItensCompraTableModel extends AbstractTableModel {
 
     private final List<ItensCompra> dados = new ArrayList<>();
-    private String[] colunas = {"IdCompra", "Descrição", "Quantidade", "Valor Total"};
+    private String[] colunas = {"Medicamento", "Quantidade", "Valor Unitário", "Valor Total"};
 
     @Override
     public String getColumnName(int column) {
@@ -37,22 +29,14 @@ public class ItensCompraTableModel extends AbstractTableModel {
     @Override
     public Object getValueAt(int linha, int coluna) {
         switch (coluna) {
-
             case 0:
-                return dados.get(linha).getIdItemCompra();
+                return dados.get(linha).getNomeMedicamento() != null ? dados.get(linha).getNomeMedicamento() : dados.get(linha).getCodigoMedicamento();
             case 1:
-                return dados.get(linha).getIdCompra();
+                return dados.get(linha).getQtdMedicamento();
             case 2:
-                return dados.get(linha).getIdMedicamento();
+                return dados.get(linha).getValorUnitMedicamento();
             case 3:
-                return dados.get(linha).getDescricao();
-            case 4:
-                return dados.get(linha).getQuantidade();
-            case 5:
-                return dados.get(linha).getValorUnitario();
-            case 6:
-                return dados.get(linha).getValorTotal();
-
+                return dados.get(linha).getValorTotMedicamento();
         }
         return null;
     }
@@ -60,26 +44,23 @@ public class ItensCompraTableModel extends AbstractTableModel {
     @Override
     public void setValueAt(Object valor, int linha, int coluna) {
         switch (coluna) {
+            case 0:
+                dados.get(linha).setCodigoItemCompra((int) valor);
+                break;
             case 1:
-                dados.get(linha).setIdItemCompra(Integer.parseInt((String) valor));
+                dados.get(linha).setCodigoNotaCompra((int) valor);
                 break;
             case 2:
-                dados.get(linha).setIdCompra(Integer.parseInt((String) valor));
+                dados.get(linha).setCodigoMedicamento((int) valor);
                 break;
             case 3:
-                dados.get(linha).setIdMedicamento(Integer.parseInt((String) valor));
+                dados.get(linha).setQtdMedicamento((int) valor);
                 break;
             case 4:
-                dados.get(linha).setDescricao((String) valor);
+                dados.get(linha).setValorUnitMedicamento((double) valor);
                 break;
             case 5:
-                dados.get(linha).setQuantidade(Integer.parseInt((String) valor));
-                break;
-            case 6:
-                dados.get(linha).setValorUnitario(Double.parseDouble((String) valor));
-                break;
-            case 7:
-                dados.get(linha).setValorTotal(Double.parseDouble((String) valor));
+                dados.get(linha).setValorTotMedicamento((double) valor);
                 break;
         }
         this.fireTableRowsUpdated(linha, linha);
@@ -99,19 +80,13 @@ public class ItensCompraTableModel extends AbstractTableModel {
         return dados.get(linha);
     }
 
-    private void lerDados() {
-        ItensComprasDAO dao = new ItensComprasDAO();
-
-        for (ItensCompra itc : dao.read()) {
-            this.addLinha(itc);
-
-        }
-        this.fireTableDataChanged();
-    }
-
-    public void recarregaTabela() {
+    public void recarregaTabela(int codigoNotaCompra) {
         this.dados.clear();
-        lerDados();
+        ItensComprasDAO dao = new ItensComprasDAO();
+        List<ItensCompra> lista = dao.readByNota(codigoNotaCompra);
+        if (lista != null) {
+            this.dados.addAll(lista);
+        }
         this.fireTableDataChanged();
     }
 }

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package DAO;
 
 import BD.Conexao;
@@ -14,10 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author claudio.ncjunior
- */
 public class MedicamentoDAO {
 
     public List<Medicamento> read() {
@@ -27,26 +19,36 @@ public class MedicamentoDAO {
         List<Medicamento> medicamentos = new ArrayList<>();
 
         try {
-            stmt = con.prepareStatement("SELECT * FROM tbl_medicamento");
+            stmt = con.prepareStatement("SELECT * FROM Medicamento");
             rs = stmt.executeQuery();
 
             while (rs.next()) {
                 Medicamento m = new Medicamento();
-                m.setIdMedicamento(rs.getInt("idMedicamento"));
-                m.setDescricao(rs.getString("descricao"));
-                m.setDataUltimaCompra(rs.getString("dataUltimaCompra"));
-                m.setQuantidadeEstoque(rs.getInt("quantidadeEstoque"));
-                m.setValorCusto(rs.getDouble("valorCusto"));
+                m.setCodigoMedicamento(rs.getInt("codigoMedicamento"));
+                m.setDescricaoMedicamento(rs.getString("descricaoMedicamento"));
+                m.setNomeMedicamento(rs.getString("nomeMedicamento"));
+                m.setCodigoCatalogoMedicamento(rs.getInt("codigoCatalogoMedicamento"));
+                m.setDataUltimaCompra(rs.getDate("dataUltimaCompra"));
+                m.setDataUltimaVenda(rs.getDate("dataUltimaVenda"));
+                m.setQtdEstoque(rs.getInt("qtdEstoque"));
+                m.setValorCompra(rs.getDouble("valorCompra"));
                 m.setValorVenda(rs.getDouble("valorVenda"));
-                m.setFornecedor(rs.getInt("idFornecedor"));
+                m.setDataCadastroMedicamento(rs.getDate("dataCadastroMedicamento"));
+                m.setStatusMedicamento(rs.getString("statusMedicamento"));
+                m.setImagemMedicamento(rs.getString("imagemMedicamento"));
+                m.setDataExclusaoMedicamento(rs.getTimestamp("dataExclusaoMedicamento"));
+                m.setUsuarioExclusaoMedicamento(rs.getString("usuarioExclusaoMedicamento"));
+                m.setJustificativaExclusaoMedicamento(rs.getString("justificativaExclusaoMedicamento"));
                 medicamentos.add(m);
             }
+            return medicamentos;
+
         } catch (SQLException e) {
-            JOptionPane.showConfirmDialog(null, "Falha ao obter dados: " + e);
+            JOptionPane.showMessageDialog(null, "Falha ao obter dados: " + e);
         } finally {
             Conexao.closeConnection(con, stmt, rs);
         }
-        return medicamentos;
+        return null;
     }
 
     public void create(Medicamento m) {
@@ -54,13 +56,14 @@ public class MedicamentoDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("INSERT INTO tbl_medicamento (descricao, dataUltimaCompra, quantidadeEstoque, valorCusto, valorVenda, idFornecedor) VALUES (?,?,?,?,?,?)");
-            stmt.setString(1, m.getDescricao());
-            stmt.setString(2, m.getDataUltimaCompra());
-            stmt.setInt(3, m.getQuantidadeEstoque());
-            stmt.setDouble(4, m.getValorCusto());
-            stmt.setDouble(5, m.getValorVenda());
-            stmt.setInt(6, m.getFornecedor());
+            stmt = con.prepareStatement("INSERT INTO Medicamento (descricaoMedicamento, nomeMedicamento, codigoCatalogoMedicamento, qtdEstoque, valorCompra, valorVenda, imagemMedicamento) VALUES (?,?,?,?,?,?,?)");
+            stmt.setString(1, m.getDescricaoMedicamento());
+            stmt.setString(2, m.getNomeMedicamento());
+            stmt.setInt(3, m.getCodigoCatalogoMedicamento());
+            stmt.setInt(4, m.getQtdEstoque());
+            stmt.setDouble(5, m.getValorCompra());
+            stmt.setDouble(6, m.getValorVenda());
+            stmt.setString(7, m.getImagemMedicamento());
 
             stmt.execute();
             JOptionPane.showMessageDialog(null, "Medicamento cadastrado com sucesso!");
@@ -77,15 +80,18 @@ public class MedicamentoDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("UPDATE tbl_medicamento set descricao = ?, dataUltimaCompra = ?, quantidadeEstoque = ?, valorCusto = ?, valorVenda = ? where idMedicamento = ?");
-            stmt.setString(1, m.getDescricao());
-            stmt.setString(2, m.getDataUltimaCompra());
-            stmt.setInt(3, m.getQuantidadeEstoque());
-            stmt.setDouble(4, m.getValorCusto());
-            stmt.setDouble(5, m.getValorVenda());
-            stmt.setInt(6, m.getIdMedicamento());
-
-            stmt.execute();
+            stmt = con.prepareStatement("UPDATE Medicamento SET descricaoMedicamento = ?, nomeMedicamento = ?, codigoCatalogoMedicamento = ?, qtdEstoque = ?, valorCompra = ?, valorVenda = ?, statusMedicamento = ?, imagemMedicamento = ? WHERE codigoMedicamento = ?");
+            stmt.setString(1, m.getDescricaoMedicamento());
+            stmt.setString(2, m.getNomeMedicamento());
+            stmt.setInt(3, m.getCodigoCatalogoMedicamento());
+            stmt.setInt(4, m.getQtdEstoque());
+            stmt.setDouble(5, m.getValorCompra());
+            stmt.setDouble(6, m.getValorVenda());
+            stmt.setString(7, m.getStatusMedicamento());
+            stmt.setString(8, m.getImagemMedicamento());
+            stmt.setInt(9, m.getCodigoMedicamento());
+            stmt.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Medicamento atualizado com sucesso!");
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Falha ao atualizar: " + e);
@@ -99,17 +105,18 @@ public class MedicamentoDAO {
         PreparedStatement stmt = null;
 
         try {
-            stmt = con.prepareStatement("DELETE FROM tbl_medicamento where idMedicamento = ?");
-            stmt.setInt(1, m.getIdMedicamento());
+            stmt = con.prepareStatement("UPDATE Medicamento SET statusMedicamento = 'INATIVO', dataExclusaoMedicamento = CURRENT_TIMESTAMP, usuarioExclusaoMedicamento = ?, justificativaExclusaoMedicamento = ? WHERE codigoMedicamento = ?");
+            stmt.setString(1, m.getUsuarioExclusaoMedicamento());
+            stmt.setString(2, m.getJustificativaExclusaoMedicamento());
+            stmt.setInt(3, m.getCodigoMedicamento());
 
-            stmt.execute();
-            JOptionPane.showMessageDialog(null, "Medicamento removido com sucesso!");
+            stmt.executeUpdate();
+            JOptionPane.showMessageDialog(null, "Medicamento inativado com sucesso!");
 
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "Falha ao remover: " + e);
+            JOptionPane.showMessageDialog(null, "Falha ao inativar: " + e);
         } finally {
             Conexao.closeConnection(con, stmt);
         }
     }
-
 }

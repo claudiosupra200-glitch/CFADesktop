@@ -1,106 +1,98 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Objeto;
 
-/**
- *
- * @author claudio.ncjunior
- */
+import java.sql.Date;
+import java.sql.Timestamp;
+
 public class Compra {
-    
-    private int idCompra;
-    private int numeroNotaFiscal;
-    private String dataCompra;
-    private String dataEntrega;
-    private String totalNota;
+
+    private int codigoNotaCompra;
+    private Date dataCompra;
+    private double totalCompra;
+    private String statusCompra;
+    private int codigoFornecedor;
     private String formaPagamento;
+    private Timestamp dataExclusaoNotaCompra;
+    private String usuarioExclusaoNotaCompra;
+    private String justificativaExclusaoNotaCompra;
+    private String nomeFornecedor;
 
-    /**
-     * @return the idCompra
-     */
-    public int getIdCompra() {
-        return idCompra;
+    public String getNomeFornecedor() {
+        return nomeFornecedor;
     }
 
-    /**
-     * @param idCompra the idCompra to set
-     */
-    public void setIdCompra(int idCompra) {
-        this.idCompra = idCompra;
+    public void setNomeFornecedor(String nomeFornecedor) {
+        this.nomeFornecedor = nomeFornecedor;
     }
 
-    /**
-     * @return the numeroNotaFiscal
-     */
-    public int getNumeroNotaFiscal() {
-        return numeroNotaFiscal;
+    public int getCodigoNotaCompra() {
+        return codigoNotaCompra;
     }
 
-    /**
-     * @param numeroNotaFiscal the numeroNotaFiscal to set
-     */
-    public void setNumeroNotaFiscal(int numeroNotaFiscal) {
-        this.numeroNotaFiscal = numeroNotaFiscal;
+    public void setCodigoNotaCompra(int codigoNotaCompra) {
+        this.codigoNotaCompra = codigoNotaCompra;
     }
 
-    /**
-     * @return the dataCompra
-     */
-    public String getDataCompra() {
+    public Date getDataCompra() {
         return dataCompra;
     }
 
-    /**
-     * @param dataCompra the dataCompra to set
-     */
-    public void setDataCompra(String dataCompra) {
+    public void setDataCompra(Date dataCompra) {
         this.dataCompra = dataCompra;
     }
 
-    /**
-     * @return the dataEntrega
-     */
-    public String getDataEntrega() {
-        return dataEntrega;
+    public double getTotalCompra() {
+        return totalCompra;
     }
 
-    /**
-     * @param dataEntrega the dataEntrega to set
-     */
-    public void setDataEntrega(String dataEntrega) {
-        this.dataEntrega = dataEntrega;
+    public void setTotalCompra(double totalCompra) {
+        this.totalCompra = totalCompra;
     }
 
-    /**
-     * @return the totalNota
-     */
-    public String getTotalNota() {
-        return totalNota;
+    public String getStatusCompra() {
+        return statusCompra;
     }
 
-    /**
-     * @param totalNota the totalNota to set
-     */
-    public void setTotalNota(String totalNota) {
-        this.totalNota = totalNota;
+    public void setStatusCompra(String statusCompra) {
+        this.statusCompra = statusCompra;
     }
 
-    /**
-     * @return the formaPagamento
-     */
+    public int getCodigoFornecedor() {
+        return codigoFornecedor;
+    }
+
+    public void setCodigoFornecedor(int codigoFornecedor) {
+        this.codigoFornecedor = codigoFornecedor;
+    }
+
     public String getFormaPagamento() {
         return formaPagamento;
     }
 
-    /**
-     * @param formaPagamento the formaPagamento to set
-     */
     public void setFormaPagamento(String formaPagamento) {
         this.formaPagamento = formaPagamento;
     }
-    
-    
-    
+
+    public Timestamp getDataExclusaoNotaCompra() {
+        return dataExclusaoNotaCompra;
+    }
+
+    public void setDataExclusaoNotaCompra(Timestamp dataExclusaoNotaCompra) {
+        this.dataExclusaoNotaCompra = dataExclusaoNotaCompra;
+    }
+
+    public String getUsuarioExclusaoNotaCompra() {
+        return usuarioExclusaoNotaCompra;
+    }
+
+    public void setUsuarioExclusaoNotaCompra(String usuarioExclusaoNotaCompra) {
+        this.usuarioExclusaoNotaCompra = usuarioExclusaoNotaCompra;
+    }
+
+    public String getJustificativaExclusaoNotaCompra() {
+        return justificativaExclusaoNotaCompra;
+    }
+
+    public void setJustificativaExclusaoNotaCompra(String justificativaExclusaoNotaCompra) {
+        this.justificativaExclusaoNotaCompra = justificativaExclusaoNotaCompra;
+    }
 }

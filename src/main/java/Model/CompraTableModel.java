@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Model;
 
 import DAO.CompraDAO;
@@ -10,14 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
-/**
- *
- * @author claudio.ncjunior
- */
 public class CompraTableModel extends AbstractTableModel {
 
     private final List<Compra> dados = new ArrayList<>();
-    private String[] colunas = {"Nota Fiscal", "Data Compra", "Data Entrega", "Total Nota", "Forma Pagamento"};
+    private String[] colunas = {"Código Nota de Compra", "Data de Compra", "Valor Total", "Status", "Nome Fornecedor"};
 
     @Override
     public String getColumnName(int column) {
@@ -37,18 +29,16 @@ public class CompraTableModel extends AbstractTableModel {
     @Override
     public Object getValueAt(int linha, int coluna) {
         switch (coluna) {
-
             case 0:
-                return dados.get(linha).getNumeroNotaFiscal();
+                return dados.get(linha).getCodigoNotaCompra();
             case 1:
                 return dados.get(linha).getDataCompra();
             case 2:
-                return dados.get(linha).getDataEntrega();
+                return dados.get(linha).getTotalCompra();
             case 3:
-                return dados.get(linha).getTotalNota();
+                return dados.get(linha).getStatusCompra();
             case 4:
-                return dados.get(linha).getFormaPagamento();
-
+                return dados.get(linha).getNomeFornecedor();
         }
         return null;
     }
@@ -56,20 +46,23 @@ public class CompraTableModel extends AbstractTableModel {
     @Override
     public void setValueAt(Object valor, int linha, int coluna) {
         switch (coluna) {
+            case 0:
+                dados.get(linha).setCodigoNotaCompra((int) valor);
+                break;
             case 1:
-                dados.get(linha).setNumeroNotaFiscal(Integer.parseInt((String) valor));
+                dados.get(linha).setCodigoFornecedor((int) valor);
                 break;
             case 2:
-                dados.get(linha).setDataCompra((String) valor);
+                dados.get(linha).setDataCompra((java.sql.Date) valor);
                 break;
             case 3:
-                dados.get(linha).setDataEntrega((String) valor);
+                dados.get(linha).setTotalCompra((double) valor);
                 break;
             case 4:
-                dados.get(linha).setTotalNota((String) valor);
+                dados.get(linha).setFormaPagamento((String) valor);
                 break;
             case 5:
-                dados.get(linha).setFormaPagamento((String) valor);
+                dados.get(linha).setStatusCompra((String) valor);
                 break;
         }
         this.fireTableRowsUpdated(linha, linha);
@@ -91,10 +84,11 @@ public class CompraTableModel extends AbstractTableModel {
 
     private void lerDados() {
         CompraDAO dao = new CompraDAO();
-
-        for (Compra c : dao.read()) {
-            this.addLinha(c);
-
+        List<Compra> lista = dao.read();
+        if (lista != null) {
+            for (Compra c : lista) {
+                this.addLinha(c);
+            }
         }
         this.fireTableDataChanged();
     }
