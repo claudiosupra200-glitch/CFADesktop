@@ -57,6 +57,7 @@ Objeto\Medicamento.class
 Janelas\PaginaInicial$9.class
 DAO\FornecedorDAO.class
 Janelas\JanelaAtualizaFornecedor.class
+Janelas\JanelaAtualizarDrogaria$2.class
 Janelas\JanelaUsuario.class
 Janelas\JanelaCadastroFornecedor$1.class
 Janelas\PaginaInicial$18.class

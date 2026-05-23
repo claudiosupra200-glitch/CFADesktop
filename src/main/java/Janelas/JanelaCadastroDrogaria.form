@@ -184,10 +184,7 @@
                                                   <Component id="jLabel10" min="-2" max="-2" attributes="0"/>
                                                   <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                                               </Group>
-                                              <Group type="102" alignment="1" attributes="0">
-                                                  <EmptySpace max="32767" attributes="0"/>
-                                                  <Component id="jTUF" min="-2" pref="82" max="-2" attributes="0"/>
-                                              </Group>
+                                              <Component id="jTUF" alignment="1" min="-2" pref="82" max="-2" attributes="0"/>
                                           </Group>
                                       </Group>
                                   </Group>
@@ -302,7 +299,7 @@
             <Component class="javax.swing.JComboBox" name="jCStatusDrog">
               <Properties>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.RADConnectionPropertyEditor">
-                  <Connection code="new javax.swing.DefaultComboBoxModel&lt;&gt;(&#xa;    new String[] {&#xa;        &quot;ATIVA&quot;,&#xa;        &quot;INATIVA&quot;,&#xa;        &quot;EM ANALISE&quot;,&#xa;        &quot;BLOQUEADA&quot;&#xa;    }&#xa;)" type="code"/>
+                  <Connection code="new javax.swing.DefaultComboBoxModel&lt;&gt;(&#xa;    new String[] {&#xa;        &quot;ATIVA&quot;,&#xa;        &quot;INATIVO&quot;,&#xa;        &quot;EM ANALISE&quot;,&#xa;        &quot;BLOQUEADA&quot;&#xa;    }&#xa;)" type="code"/>
                 </Property>
               </Properties>
               <AuxValues>
